@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in OOS/OOT Investigation Planner • AI for Pharmaceutical QA</title>
+<meta name="description" content="A free private planning worksheet for defining a limited AI support task in OOS/OOT investigations, evidence checks, and human review.">
+<link rel="canonical" href="https://www.aiforqa.org/tools/oos-oot-investigation-planner.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../styles.css?v=20261128">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI in OOS/OOT Investigation Planner">
+<meta property="og:description" content="Scope an AI support task for an OOS/OOT investigation with evidence checks and human oversight.">
+<meta property="og:url" content="https://www.aiforqa.org/tools/oos-oot-investigation-planner.html">
+</head>
+<body class="articlePage">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="bg"><div class="grid"></div><div class="lines" aria-hidden="true"></div></div>
+<header class="topbar">
+<a class="brand" href="../index.html"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+<nav class="nav" id="mainNav" aria-label="Primary">
+<a href="../articles.html">Articles</a><a href="index.html" aria-current="page">Tools</a><a href="../references.html">References</a><a href="../tags.html">Tags</a><a href="../about.html">About</a>
+</nav>
+<div class="actions"><a class="btn ghost" href="index.html">All Tools</a><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+</header>
+<main class="wrap articleWrap" id="main">
+<article class="article">
+<h1 class="articleTitle">AI in OOS/OOT Investigation Planner</h1>
+<div class="articleMeta"><div class="pill small">Free private planning aid</div><div class="metaLine"><span>Runs in your browser</span><span class="sep">&bull;</span><span>No AI model or upload</span></div></div>
+<div class="articleContent">
+<p>Plan a narrowly defined AI support task for an OOS/OOT investigation. Organize what the tool might do, what evidence a person must check, and who owns the quality decision.</p>
+<p class="builderNote"><strong>Important:</strong> This page does not analyze lab data, call an AI model, assign a cause, invalidate results, or decide batch disposition. It builds a planning summary. Nothing you enter is sent or saved by this tool.</p>
+<p><strong>Protect your information:</strong> Use a generic event ID and nonconfidential notes. Do not enter patient information, proprietary details, raw results, or controlled records into a public browser tool.</p>
+<div class="builderLayout">
+<form class="builderForm" id="investigationForm">
+<label for="eventId">Generic event ID (no batch or patient details)</label><input id="eventId" name="eventId" placeholder="Example: LAB-2026-014">
+<label for="resultType">What kind of signal is being reviewed?</label><select id="resultType" name="resultType"><option>OOS result</option><option>OOT signal</option><option>Potential laboratory discrepancy</option><option>Not yet determined</option></select>
+<label for="stage">What stage is the review at?</label><select id="stage" name="stage"><option>Initial laboratory review</option><option>Expanded investigation</option><option>Trend review</option><option>Planning only</option></select>
+<label for="aiTask">What limited task might AI support?</label><select id="aiTask" name="aiTask"><option>Organize a chronology from approved records</option><option>Check a packet for expected document types</option><option>Draft a neutral summary with source links</option><option>List unanswered questions for reviewers</option><option>Other / not decided</option></select>
+<label for="facts">Brief, generic facts already confirmed</label><textarea id="facts" name="facts" placeholder="Use a short summary with no confidential or personal information"></textarea>
+<label for="questions">Open questions the human team still needs to answer</label><textarea id="questions" name="questions" placeholder="Separate unknowns from established facts"></textarea>
+<fieldset><legend>Evidence a reviewer should consider</legend>
+<label><input type="checkbox" name="evidence" data-label="Original result, raw data, metadata, and audit trail"> Original result, raw data, metadata, and audit trail</label>
+<label><input type="checkbox" name="evidence" data-label="Approved method, calculations, sample handling, standards, and reagents"> Approved method, calculations, sample handling, standards, and reagents</label>
+<label><input type="checkbox" name="evidence" data-label="Instrument sequence, calibration, maintenance, and system records"> Instrument sequence, calibration, maintenance, and system records</label>
+<label><input type="checkbox" name="evidence" data-label="Analyst notes, interviews, and procedure adherence"> Analyst notes, interviews, and procedure adherence</label>
+<label><input type="checkbox" name="evidence" data-label="Potentially related results, lots, batches, or events"> Potentially related results, lots, batches, or events</label>
+<label><input type="checkbox" name="evidence" data-label="Manufacturing/process records and product impact, if the investigation expands"> Manufacturing/process records and product impact, if the investigation expands</label>
+</fieldset>
+<fieldset><legend>People who may need to review</legend>
+<label><input type="checkbox" name="roles" data-label="Laboratory analyst or supervisor"> Laboratory analyst or supervisor</label>
+<label><input type="checkbox" name="roles" data-label="Quality Unit / QA"> Quality Unit / QA</label>
+<label><input type="checkbox" name="roles" data-label="Manufacturing or process owner"> Manufacturing or process owner</label>
+<label><input type="checkbox" name="roles" data-label="Analytical development or subject-matter expert"> Analytical development or subject-matter expert</label>
+<label><input type="checkbox" name="roles" data-label="Validation / IT system owner"> Validation / IT system owner</label>
+</fieldset>
+<label for="owner">Who is accountable for the next human decision?</label><input id="owner" name="owner" placeholder="Role or function, not a person's private details">
+<label for="nextStep">What is the next action under the approved procedure?</label><textarea id="nextStep" name="nextStep" placeholder="Record the next review step; do not decide invalidation or disposition here"></textarea>
+<div class="builderActions"><button class="btn" type="submit">Build planning summary</button><button class="btn ghost" type="button" id="clearInvestigation">Clear entries</button></div>
+</form>
+<section class="builderOutput" aria-labelledby="outputHeading"><h2 id="outputHeading">Planning summary</h2><p id="outputIntro">Fill in the form and choose “Build planning summary.”</p><pre id="investigationOutput" aria-live="polite"></pre><div class="builderActions"><button class="btn ghost" type="button" id="copyInvestigation" disabled>Copy summary</button><button class="btn ghost" type="button" id="printInvestigation">Print / save as PDF</button></div></section>
+</div>
+<h2>Decision boundary</h2>
+<p>AI may help organize evidence and suggest questions. It must not decide whether to invalidate an original result, choose retesting or resampling, assign root cause, determine product impact, or disposition a batch. Follow applicable regulations and approved procedures; authorized people make and document those decisions.</p>
+<h2>Related article</h2><p><a class="link" href="../articles/ai-oos-oot-investigation-triage.html">AI in OOS and OOT Investigations: A Safe, Human-Led Workflow</a></p>
+<h2>Official references</h2><ol class="references"><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/investigating-out-specification-oos-test-results-pharmaceutical-production-level-2-revision" target="_blank" rel="noopener noreferrer">FDA, Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production (May 2022, final guidance)</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-I/section-211.160" target="_blank" rel="noopener noreferrer">21 CFR 211.160 — General requirements for laboratory controls</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.192" target="_blank" rel="noopener noreferrer">21 CFR 211.192 — Production record review and investigation of unexplained discrepancies or failures</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-I/section-211.194" target="_blank" rel="noopener noreferrer">21 CFR 211.194 — Laboratory records</a></li></ol><p class="footNote">References are provided for context. They do not certify a process or replace local procedures. <a class="link" href="../references.html">Browse the Regulatory Reference Library</a>.</p>
+</div>
+</article>
+</main>
+<footer class="footer"><div class="footInner"><div><div class="footBrand"><span class="brandMark small" aria-hidden="true"></span>AI for QA</div><div class="footNote">Educational content only. Not regulatory or legal advice.</div></div><div class="footNote"><a class="link" href="../about.html">About</a> <span class="sep">&bull;</span> <a class="link" href="../references.html">Regulatory References</a> <span class="sep">&bull;</span> <a class="link" href="../privacy-policy.html">Privacy</a> <span class="sep">&bull;</span> <a class="link" href="../disclaimer.html">Disclaimer</a></div></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<style>@media print{.topbar,.footer,.bg,.skip-link,.builderForm,.builderActions{display:none!important}body{background:#fff!important;color:#000!important}.articleWrap{max-width:100%!important}.builderLayout{display:block!important}.builderOutput{box-shadow:none!important;border:1px solid #999!important}.articleContent{max-width:none!important}}</style>
+<script src="../script.js?v=20261128"></script>
+<script>
+const form=document.getElementById('investigationForm'),output=document.getElementById('investigationOutput'),copy=document.getElementById('copyInvestigation'),intro=document.getElementById('outputIntro');
+const selected=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(x=>x.dataset.label);
+const pending=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:not(:checked)')).map(x=>x.dataset.label);
+form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),records=selected('evidence'),roles=selected('roles');const lines=[
+'OOS/OOT AI SUPPORT PLANNING SUMMARY',
+'Generic event ID: '+(d.get('eventId')||'Not provided'),
+'Signal: '+d.get('resultType'),
+'Review stage: '+d.get('stage'),
+'Possible limited AI task: '+d.get('aiTask'),
+'',
+'Confirmed facts (human supplied): '+(d.get('facts')||'Not provided'),
+'Open questions (human supplied): '+(d.get('questions')||'Not provided'),
+'',
+'Evidence marked for reviewer consideration:',
+...(records.length?records.map(x=>'[x] '+x):['No evidence items marked']),
+'',
+'Evidence prompts not yet marked:',
+...(pending('evidence').length?pending('evidence').map(x=>'[ ] '+x):['None']),
+'',
+'Functions marked for review:',
+...(roles.length?roles.map(x=>'- '+x):['No functions marked']),
+'Accountable human decision owner: '+(d.get('owner')||'Not identified'),
+'Next step under approved procedure: '+(d.get('nextStep')||'Not provided'),
+'',
+'BOUNDARY: This worksheet does not analyze results, invalidate data, select retests, assign cause, determine product impact, or disposition a batch. Qualified people follow approved procedures and make the quality decision.'
+];output.textContent=lines.join('\n');intro.textContent='Review, correct, and verify this planning summary before using it.';copy.disabled=false});
+document.getElementById('clearInvestigation').addEventListener('click',()=>{form.reset();output.textContent='';intro.textContent='Fill in the form and choose “Build planning summary.”';copy.disabled=true});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy summary',1400)}catch{intro.textContent='Copy is unavailable here. Select the summary text and copy it manually.'}});
+document.getElementById('printInvestigation').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>
