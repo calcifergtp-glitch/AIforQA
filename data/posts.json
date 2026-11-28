@@ -1,5 +1,20 @@
 [
   {
+    "slug": "ai-oos-oot-investigation-triage",
+    "title": "AI in OOS and OOT Investigations: A Safe, Human-Led Workflow",
+    "summary": "A practical guide to using AI to organize OOS/OOT investigation evidence while protecting data integrity and human quality decisions.",
+    "category": "Compliance",
+    "date": "2026-11-28",
+    "readingTime": "5 min read",
+    "published": true,
+    "tags": [
+      "GMP",
+      "Data Integrity",
+      "Risk Assessment",
+      "CAPA"
+    ]
+  },
+  {
     "slug": "ai-service-provider-assessment-gmp",
     "title": "Assessing AI Service Providers for GMP Use: Questions for Pharmaceutical QA",
     "summary": "Practical due diligence on intended use, data handling, service changes, evidence, responsibilities, and oversight for AI services in GMP work.",
