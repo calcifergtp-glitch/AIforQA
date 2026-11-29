@@ -37,6 +37,7 @@ Static website publishing practical content about artificial intelligence in pha
 2. Add a visible article card to `articles.html`.
 3. Add or update the article's record in `data/posts.json`, including `slug`, `title`, `summary`, `category`, `date`, `readingTime`, `published`, and relevant `tags`.
 4. Add the canonical article URL to `sitemap.xml`.
+5. Keep `tags.html` synchronized with published records in `data/posts.json`. Display only topics used by at least two published articles, and make sure each topic's count, section, and links match those records.
 5. If the article has a downloadable companion, place it under `tools/` and link it from the article. Do not add a broken download link.
 
 ## Publishing a downloadable tool
