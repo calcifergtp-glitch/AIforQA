@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.aiforqa.org/</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://www.aiforqa.org/tools/</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://www.aiforqa.org/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/gmp-ai-risk-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-audit-trail-review-checklist.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-change-control-impact-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
@@ -54,4 +54,7 @@
   <url><loc>https://www.aiforqa.org/learn.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/glossary.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/case-studies.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/practice-guides.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-deviation-investigation-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/deviation-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

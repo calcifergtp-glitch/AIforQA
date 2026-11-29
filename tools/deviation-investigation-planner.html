@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GMP Deviation Investigation Planner • AI for QA</title>
+  <meta name="description" content="A private, browser-based GMP deviation investigation planning tool to organize scope, evidence, impact questions, owners, and follow-up.">
+  <link rel="canonical" href="https://www.aiforqa.org/tools/deviation-investigation-planner.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../styles.css?v=20261129">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GMP Deviation Investigation Planner">
+  <meta property="og:description" content="Organize an investigation planning summary. No information is sent or saved by this tool.">
+  <meta property="og:url" content="https://www.aiforqa.org/tools/deviation-investigation-planner.html">
+  <style>
+    .plannerGrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr);gap:1.2rem;align-items:start}
+    .plannerForm,.plannerOutput{background:#fff;border:1px solid var(--stroke);border-radius:18px;padding:1.2rem;box-shadow:var(--shadow2)}
+    .plannerForm>label{display:block;font-weight:700;color:var(--ink);margin:.9rem 0 .3rem}
+    .plannerForm input[type=text],.plannerForm input[type=date],.plannerForm select,.plannerForm textarea{width:100%;font:inherit;padding:.65rem .75rem;border:1px solid rgba(20,54,64,.24);border-radius:10px;background:#fff;color:var(--ink)}
+    .plannerForm textarea{min-height:5.5rem;resize:vertical}
+    .plannerForm fieldset{border:1px solid var(--stroke);border-radius:12px;padding:.85rem;margin:.9rem 0}
+    .plannerForm legend{font-weight:760;padding:0 .3rem}
+    .plannerForm fieldset label{display:flex;gap:.55rem;align-items:flex-start;margin:.42rem 0;color:var(--muted)}
+    .plannerForm input[type=checkbox]{accent-color:#1d8278;margin-top:.35rem}
+    .plannerActions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+    .plannerOutput{position:sticky;top:6.2rem}
+    .plannerOutput pre{white-space:pre-wrap;overflow-wrap:anywhere;font: .92rem/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);background:#f4f7f4;border-radius:12px;padding:1rem;min-height:12rem}
+    @media(max-width:820px){.plannerGrid{grid-template-columns:1fr}.plannerOutput{position:static}}
+    @media print{.topbar,.footer,.bg,.skip-link,.plannerForm,.plannerActions,.plannerIntro{display:none!important}body{background:#fff!important}.articleWrap{max-width:100%!important}.plannerGrid{display:block}.plannerOutput{box-shadow:none;border:0;padding:0}.plannerOutput pre{background:#fff}}
+  </style>
+</head>
+<body class="articlePage">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="bg"><div class="grid"></div><div class="lines" aria-hidden="true"></div></div>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+  <nav class="nav" id="mainNav" aria-label="Primary"><a href="../articles.html">Articles</a><a href="index.html" aria-current="page">Tools</a><a href="../references.html">References</a><a href="../tags.html">Tags</a><a href="../about.html">About</a><a href="../search.html">Search</a><a href="../learn.html">Explore</a></nav>
+  <div class="actions"><a class="btn ghost" href="../practice-guides.html">QA Guides</a><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+</header>
+<main class="wrap articleWrap" id="main">
+<article class="article">
+  <h1 class="articleTitle">GMP Deviation Investigation Planner</h1>
+  <div class="articleMeta"><div class="pill small">Free planning aid</div><div class="metaLine"><span>Runs in your browser</span><span class="sep">•</span><span>No account, upload, or AI model</span></div></div>
+  <div class="articleContent plannerIntro">
+    <p>Use this worksheet to organize questions for an investigation under your site's approved procedure. It creates a working summary from the items you select.</p>
+    <p class="notice"><strong>This is not a decision tool.</strong> It does not determine root cause, product impact, reportability, batch disposition, or whether an investigation is complete. Qualified staff must verify the evidence and make decisions through the approved quality system.</p>
+    <p><strong>Protect confidential information:</strong> Use only a generic event ID and nonconfidential notes. Do not enter patient information, batch details, proprietary records, or controlled documents. The page processes entries in your browser and does not transmit or save them.</p>
+  </div>
+  <div class="plannerGrid">
+  <form class="plannerForm" id="plannerForm">
+    <label for="eventId">Generic event ID</label><input id="eventId" name="eventId" type="text" placeholder="Example: DEV-2026-014" autocomplete="off">
+    <label for="eventType">Event area</label><select id="eventType" name="eventType"><option>Process or procedure</option><option>Equipment or utility</option><option>Documentation or data integrity</option><option>Material or supplier</option><option>Environmental monitoring</option><option>Training or human factors</option><option>Other / not yet known</option></select>
+    <label for="eventSummary">Short neutral description (generic only)</label><textarea id="eventSummary" name="eventSummary" placeholder="What was expected, and what was observed? Keep the wording factual."></textarea>
+    <label for="owner">Investigation owner (role only)</label><input id="owner" name="owner" type="text" placeholder="Example: QA investigator" autocomplete="off">
+    <fieldset><legend>Evidence reviewed or located</legend>
+      <label><input type="checkbox" name="evidence" data-label="Approved procedure and effective version"> Approved procedure and effective version</label>
+      <label><input type="checkbox" name="evidence" data-label="Contemporaneous records and timeline"> Contemporaneous records and timeline</label>
+      <label><input type="checkbox" name="evidence" data-label="Equipment status, alarms, calibration, or maintenance"> Equipment status, alarms, calibration, or maintenance</label>
+      <label><input type="checkbox" name="evidence" data-label="Material, component, or supplier records"> Material, component, or supplier records</label>
+      <label><input type="checkbox" name="evidence" data-label="Electronic records and applicable audit trail"> Electronic records and applicable audit trail</label>
+      <label><input type="checkbox" name="evidence" data-label="Training, role assignment, and relevant interviews"> Training, role assignment, and relevant interviews</label>
+      <label><input type="checkbox" name="evidence" data-label="Related events, batches, products, or prior CAPA"> Related events, batches, products, or prior CAPA</label>
+    </fieldset>
+    <fieldset><legend>Impact questions considered</legend>
+      <label><input type="checkbox" name="impact" data-label="Potentially affected batch, lot, or material scope"> Potentially affected batch, lot, or material scope</label>
+      <label><input type="checkbox" name="impact" data-label="Other associated batches, products, or time periods"> Other associated batches, products, or time periods</label>
+      <label><input type="checkbox" name="impact" data-label="Patient, market, or distribution considerations, if applicable"> Patient, market, or distribution considerations, if applicable</label>
+      <label><input type="checkbox" name="impact" data-label="Equipment, system, validated state, or data integrity"> Equipment, system, validated state, or data integrity</label>
+      <label><input type="checkbox" name="impact" data-label="Need for escalation under the approved procedure"> Need for escalation under the approved procedure</label>
+    </fieldset>
+    <label for="openQuestions">Open questions or evidence gaps</label><textarea id="openQuestions" name="openQuestions" placeholder="List what still needs to be checked."></textarea>
+    <label for="nextAction">Next action under the approved procedure</label><textarea id="nextAction" name="nextAction" placeholder="Describe the next review, containment, or escalation step."></textarea>
+    <label for="effectiveness">How will action effectiveness be checked?</label><textarea id="effectiveness" name="effectiveness" placeholder="Define a future check, owner, and success signal if applicable."></textarea>
+    <div class="plannerActions"><button class="btn" type="submit">Build my summary</button><button class="btn ghost" type="reset">Clear entries</button></div>
+  </form>
+  <section class="plannerOutput" aria-labelledby="outputTitle">
+    <h2 id="outputTitle">Your planning summary</h2>
+    <p id="outputStatus" aria-live="polite">Complete the fields that apply, then build a summary.</p>
+    <pre id="summaryOutput">Your summary will appear here.</pre>
+    <div class="plannerActions"><button class="btn ghost" type="button" id="copySummary" disabled>Copy summary</button><button class="btn ghost" type="button" id="printSummary">Print / save as PDF</button></div>
+  </section>
+  </div>
+  <div class="articleContent">
+    <h2>Use this alongside the guide</h2><p><a class="link" href="../articles/gmp-deviation-investigation-workflow.html">GMP Deviation Investigations: An Evidence-First Workflow</a> explains the steps and common investigation traps.</p>
+    <h2>Official references</h2><ul class="references"><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-F/section-211.100" target="_blank" rel="noopener noreferrer">21 CFR 211.100 — Written procedures; deviations</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.192" target="_blank" rel="noopener noreferrer">21 CFR 211.192 — Production record review and investigation</a></li></ul>
+  </div>
+</article>
+</main>
+<footer class="footer"><div class="footInner"><div><div class="footBrand"><span class="brandMark small" aria-hidden="true"></span>AI for QA</div><div class="footNote">Educational content only. Not regulatory or legal advice.</div></div><div class="footNote"><a class="link" href="../about.html">About</a><span class="sep">•</span><a class="link" href="../references.html">References</a><span class="sep">•</span><a class="link" href="../privacy-policy.html">Privacy Policy</a><span class="sep">•</span><a class="link" href="../disclaimer.html">Disclaimer</a></div></div></footer>
+<script src="../script.js?v=20261129"></script>
+<script>
+const form=document.getElementById('plannerForm'),output=document.getElementById('summaryOutput'),copy=document.getElementById('copySummary'),status=document.getElementById('outputStatus');
+const checked=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(x=>x.dataset.label);
+const unchecked=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:not(:checked)')).map(x=>x.dataset.label);
+const textValue=name=>(new FormData(form).get(name)||'').toString().trim();
+const section=(title,items)=>[title,...(items.length?items.map(x=>'- '+x):['- None selected'])];
+form.addEventListener('submit',event=>{
+  event.preventDefault();
+  const evidence=checked('evidence'),impact=checked('impact');
+  const lines=[
+    'GMP DEVIATION INVESTIGATION PLANNING SUMMARY',
+    'Generic event ID: '+(textValue('eventId')||'Not provided'),
+    'Event area: '+textValue('eventType'),
+    'Investigation owner: '+(textValue('owner')||'Not assigned'),
+    '',
+    'Neutral event description: '+(textValue('eventSummary')||'Not provided'),
+    '',
+    ...section('Evidence marked as reviewed or located:',evidence),
+    ...section('Impact questions marked as considered:',impact),
+    '',
+    'Open questions or evidence gaps: '+(textValue('openQuestions')||'Not provided'),
+    'Next action under approved procedure: '+(textValue('nextAction')||'Not provided'),
+    'Effectiveness check plan: '+(textValue('effectiveness')||'Not provided'),
+    '',
+    'Prompts not yet marked for consideration:',
+    ...unchecked('evidence').map(x=>'- Evidence: '+x),
+    ...unchecked('impact').map(x=>'- Impact question: '+x),
+    '',
+    'Reminder: This summary does not establish investigation completeness, cause, impact, reportability, or disposition. Verify source records, follow approved procedures, and document decisions in the quality system.'
+  ];
+  output.textContent=lines.join('\n');status.textContent='Summary built. Review every item against source evidence and your approved procedure.';copy.disabled=false;
+});
+form.addEventListener('reset',()=>{setTimeout(()=>{output.textContent='Your summary will appear here.';status.textContent='Complete the fields that apply, then build a summary.';copy.disabled=true},0)});
+copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent);status.textContent='Summary copied to clipboard.'}catch(error){status.textContent='Copy was blocked by the browser. Select the summary text and copy it manually.'}});
+document.getElementById('printSummary').addEventListener('click',()=>window.print());
+</script>
+</body>
+</html>

@@ -44,7 +44,7 @@ const articleSearch=document.querySelector('[data-article-search]'),articleCateg
 
 // Sitewide discovery links: available on all pages that load the shared script.
 if (mainNav) {
-  const discoveryLinks = [['/search.html', 'Search'], ['/learn.html', 'Explore']];
+  const discoveryLinks = [['/practice-guides.html', 'QA Guides'], ['/search.html', 'Search'], ['/learn.html', 'Explore']];
   discoveryLinks.forEach(([href, label]) => {
     if (!mainNav.querySelector('a[href="' + href + '"]')) {
       const link = document.createElement('a');
