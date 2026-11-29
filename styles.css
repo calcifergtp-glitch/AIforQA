@@ -873,3 +873,9 @@ body{background:var(--bg);line-height:1.62}
 .practicePage .articleContent{max-width:none}
 .practicePage .articleContent .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.practicePage .articleContent .cards{grid-template-columns:1fr}}
+
+/* Keep the QA guide starter cards balanced on wide screens. */
+.practicePage .article{max-width:1120px;margin:0 auto}
+.practicePage .articleContent{max-width:none}
+.practicePage .articleContent .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:620px){.practicePage .articleContent .cards{grid-template-columns:1fr}}
