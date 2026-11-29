@@ -1,60 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://www.aiforqa.org/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/about.html</loc><lastmod>2026-03-07</lastmod></url>
+  <url><loc>https://www.aiforqa.org/affiliate-disclosure.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/21-cfr-part-11-ai-pharmaceutical-compliance.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-and-gmp-knowledge-management.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-and-pharmaceutical-technology-transfer.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-assisted-deviation-investigations-pharma.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-assisted-root-cause-analysis-pharmaceutical-investigations.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-change-control-risk-assessment.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-data-integrity-alcoa-plus.html</loc><lastmod>2026-03-10</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-environmental-monitoring-predicting-contamination.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-equipment-qualification-iq-oq-pq.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-for-batch-record-review-by-exception.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-for-change-control-impact-assessments.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-for-pharmaceutical-risk-management-ich-q9.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-for-supplier-quality-management-in-pharmaceuticals.html</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-gmp-document-review-and-approval-workflows.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-complaint-trending-and-signal-detection.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-maintenance-and-calibration-programs.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-quality-assurance.html</loc><lastmod>2026-03-10</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-training-systems.html</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-in-stability-programs-and-shelf-life-monitoring.html</loc><lastmod>2026-05-29</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-integration-pharmaceutical-quality-management.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-oos-oot-investigation-triage.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-reduce-human-error-gmp-manufacturing.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/ai-service-provider-assessment-gmp.html</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/capa-effectiveness-check-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/capa-systems-ai-machine-intelligence.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/computer-system-validation-ai-software.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/equipment-calibration-out-of-tolerance-investigation.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-audit-readiness-record-review.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-deviation-investigation-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-impact-assessment-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/how-ai-could-improve-fda-inspection-readiness.html</loc><lastmod>2026-05-01</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/how-ai-could-support-continued-process-verification-cpv.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/preparing-fda-inspections-ai.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/using-ai-for-regulatory-intelligence.html</loc><lastmod>2026-05-31</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/validating-ai-systems-pharma.html</loc><lastmod>2026-03-14</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/what-happens-when-ai-makes-a-gmp-mistake.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/case-studies.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/cookie-policy.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/disclaimer.html</loc><lastmod>2026-03-07</lastmod></url>
+  <url><loc>https://www.aiforqa.org/glossary.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/learn.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/practice-guides.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/privacy-policy.html</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://www.aiforqa.org/references.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tags.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/terms-and-conditions.html</loc><lastmod>2026-03-07</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/tools/gmp-ai-risk-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-audit-trail-review-checklist.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-change-control-impact-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-generated-content-review-checklist.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-governance-sop-outline.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-prompt-review-and-approval-form.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-use-case-prioritization-matrix.html</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/ai-use-case-scoping-builder.html</loc><lastmod>2026-11-27</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-validation-readiness-assessment.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/chatgpt-ai-use-log-for-qa-teams.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/tags.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/about.html</loc><lastmod>2026-03-07</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-maintenance-and-calibration-programs.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/what-happens-when-ai-makes-a-gmp-mistake.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/how-ai-could-support-continued-process-verification-cpv.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-for-change-control-impact-assessments.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-gmp-document-review-and-approval-workflows.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-complaint-trending-and-signal-detection.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/using-ai-for-regulatory-intelligence.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-assisted-root-cause-analysis-pharmaceutical-investigations.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-for-batch-record-review-by-exception.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-and-gmp-knowledge-management.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-for-pharmaceutical-risk-management-ich-q9.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-and-pharmaceutical-technology-transfer.html</loc><lastmod>2026-05-31</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-for-supplier-quality-management-in-pharmaceuticals.html</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-in-stability-programs-and-shelf-life-monitoring.html</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-training-systems.html</loc><lastmod>2026-05-29</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-data-integrity-alcoa-plus.html</loc><lastmod>2026-03-10</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-in-pharmaceutical-quality-assurance.html</loc><lastmod>2026-03-10</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/21-cfr-part-11-ai-pharmaceutical-compliance.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/computer-system-validation-ai-software.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/validating-ai-systems-pharma.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-equipment-qualification-iq-oq-pq.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-integration-pharmaceutical-quality-management.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-change-control-risk-assessment.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/preparing-fda-inspections-ai.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/capa-systems-ai-machine-intelligence.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-assisted-deviation-investigations-pharma.html</loc><lastmod>2026-03-14</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-reduce-human-error-gmp-manufacturing.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/how-ai-could-improve-fda-inspection-readiness.html</loc><lastmod>2026-05-01</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-environmental-monitoring-predicting-contamination.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/privacy-policy.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/cookie-policy.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/disclaimer.html</loc><lastmod>2026-03-07</lastmod></url>
-  <url><loc>https://www.aiforqa.org/terms-and-conditions.html</loc><lastmod>2026-03-07</lastmod></url>
-<url><loc>https://www.aiforqa.org/articles/ai-service-provider-assessment-gmp.html</loc><lastmod>2026-11-27</lastmod></url><url><loc>https://www.aiforqa.org/tools/ai-use-case-scoping-builder.html</loc><lastmod>2026-11-27</lastmod></url>  <url><loc>https://www.aiforqa.org/references.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/ai-oos-oot-investigation-triage.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/tools/oos-oot-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/learn.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/glossary.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/case-studies.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/practice-guides.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/gmp-deviation-investigation-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/deviation-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/gmp-ai-risk-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/oos-oot-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
 </urlset>

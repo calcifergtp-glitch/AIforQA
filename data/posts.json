@@ -1,5 +1,69 @@
 [
   {
+    "slug": "gmp-impact-assessment-workflow",
+    "title": "How to Write a GMP Impact Assessment: A Practical Workflow",
+    "summary": "A practical method for defining event boundaries, checking affected products and records, documenting evidence, and explaining impact conclusions.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-28",
+    "published": true,
+    "readingTime": "8 min read",
+    "tags": [
+      "GMP",
+      "Impact Assessment",
+      "Deviation Investigation",
+      "Quality Assurance",
+      "21 CFR 211.192"
+    ]
+  },
+  {
+    "slug": "capa-effectiveness-check-workflow",
+    "title": "How to Check Whether a CAPA Worked: Effectiveness Checks That Measure Results",
+    "summary": "How to set a meaningful CAPA effectiveness check with a clear failure mode, observation window, sample, success criteria, and response if recurrence appears.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-28",
+    "published": true,
+    "readingTime": "8 min read",
+    "tags": [
+      "CAPA",
+      "GMP",
+      "Effectiveness Check",
+      "Quality Systems",
+      "ICH Q10"
+    ]
+  },
+  {
+    "slug": "equipment-calibration-out-of-tolerance-investigation",
+    "title": "Out-of-Tolerance Calibration in a GMP Facility: What QA Should Review",
+    "summary": "A structured review of an out-of-tolerance calibration result, from immediate controls and as-found data to affected work, uncertainty, and documented disposition.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-28",
+    "published": true,
+    "readingTime": "9 min read",
+    "tags": [
+      "Calibration",
+      "Equipment",
+      "GMP",
+      "Impact Assessment",
+      "21 CFR 211.68"
+    ]
+  },
+  {
+    "slug": "gmp-audit-readiness-record-review",
+    "title": "GMP Audit Readiness: A Practical Routine for Records and Follow-Up",
+    "summary": "A repeatable day-to-day routine for retrieving records, checking traceability, tracking open actions, and presenting evidence without last-minute reconstruction.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-28",
+    "published": true,
+    "readingTime": "8 min read",
+    "tags": [
+      "GMP",
+      "Audit Readiness",
+      "Records",
+      "Data Integrity",
+      "Quality Assurance"
+    ]
+  },
+  {
     "slug": "gmp-deviation-investigation-workflow",
     "title": "GMP Deviation Investigations: An Evidence-First Workflow",
     "summary": "A practical, human-led sequence for defining a GMP event, gathering records, assessing scope and impact, evaluating causes, and documenting effective follow-up.",
