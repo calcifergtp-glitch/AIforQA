@@ -13,7 +13,7 @@
 <meta content="ca-pub-8632401241613937" name="google-adsense-account"/>
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8632401241613937"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>AI and Audit Trail Review: The Next Evolution of Data Integrity &bull; AI for QA</title>
+<title>AI Audit-Trail Review for GMP Data Integrity | AI for QA</title>
 <meta content="A practical guide to AI-assisted audit-trail review, with limits on anomaly flags, record integrity, and human decisions." name="description"/>
   <meta name="robots" content="index, follow" />
 <link href="https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html" rel="canonical"/>
@@ -116,6 +116,28 @@
 <p><strong>Illustrative only; this is not a real company or reported result.</strong> A reviewer asks a tool to find repeated edits to one result field. The tool links several events to the source records. The reviewer checks the sequence and sees that some edits were permitted corrections while one needs a documented explanation. The reviewer follows the approved review procedure. AI grouped events; the reviewer assessed them.</p>
 <h2>Controls to consider</h2>
 <ul><li>Use approved, complete event data and verify system, user, time, and record identifiers.</li><li>Keep source links, original values, changed values, and context visible.</li><li>Test for missed events and false alarms using representative records.</li><li>Control access, configuration changes, model versions, and records of human decisions.</li><li>Assess privacy and confidentiality before using third-party AI services.</li></ul>
+<h2>Turn an alert into a reviewable record</h2>
+<p>Before a reviewer acts on a flag, the display should make the original evidence easy to check. At minimum, keep the source system and record identifier, affected field or event type, user or service account, timestamp and time zone, prior and new value when available, stated reason, and a direct link to the source event. If any field is missing or the export is incomplete, label the review as incomplete rather than letting a model fill the gap.</p>
+<ul>
+<li><strong>Confirm the record:</strong> match the event to the correct batch, sample, result, or controlled record.</li>
+<li><strong>Reconstruct the sequence:</strong> compare the event with related entries and the procedure in force at that time.</li>
+<li><strong>Check the explanation:</strong> determine whether a reason is present and whether it is consistent with the approved workflow.</li>
+<li><strong>Assess impact:</strong> follow the applicable quality procedure to decide whether additional review, escalation, or investigation is needed.</li>
+<li><strong>Document disposition:</strong> preserve who reviewed the flag, the evidence considered, the conclusion, and any follow-up.</li>
+</ul>
+<p>These checks support the record review; they do not create a universal list of events that must be reviewed. Define the scope, frequency, and escalation rules for the actual record and system under the organization’s procedures. For the regulatory background, see <a href="21-cfr-part-11-ai-pharmaceutical-compliance.html">21 CFR Part 11 and AI</a>; for broader record-integrity principles, see <a href="ai-data-integrity-alcoa-plus.html">ALCOA+ and AI data integrity</a>.</p>
+<h2>Test the method before relying on flags</h2>
+<p>A review model or rules engine should be challenged with representative records before routine use and after material changes. Include ordinary corrections, repeated edits, late entries, different user roles, missing reasons, and cases where the event looks unusual but has an approved explanation. Have qualified reviewers label the expected outcome, then compare the tool’s flags with those judgments.</p>
+<p>Track both missed events and unnecessary alerts. A high alert count can overwhelm reviewers; a low count may conceal missed patterns. Document the data period, event types, test cases, known limitations, acceptance rationale, and any actions taken when the tool changes. Keep the source evidence available so reviewers can reproduce the review without relying on a generated summary.</p>
+<h2>Illustrative review questions</h2>
+<ul>
+<li>Does the event belong to the right record and the right process step?</li>
+<li>Are the timestamps, user identities, original values, and changed values complete and consistent with the source system?</li>
+<li>Does the applicable procedure explain the event, and is the required review or approval documented?</li>
+<li>Could the event affect a result, product decision, or another record that needs assessment under the site procedure?</li>
+<li>Is the next step documented, including the reason for escalation or for taking no further action?</li>
+</ul>
+<p>Use these as prompts for a controlled review, not as an automatic disposition checklist. The <a href="../tools/ai-audit-trail-review-checklist.html">audit-trail review checklist</a> can be used to organize a human-led review.</p>
 <h2>Key takeaway</h2>
 <p>AI may help reviewers find events in large records. It cannot establish intent or replace record controls and human review. Keep the original evidence intact and document decisions through the approved quality system.</p>
 <h2>Primary sources</h2><ol class="references"><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68">21 CFR 211.68, Automatic, mechanical, and electronic equipment.</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11">21 CFR Part 11, Electronic Records; Electronic Signatures.</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application">FDA, Part 11: Scope and Application</a> (guidance).</li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers">FDA, Data Integrity and Compliance With Drug CGMP: Questions and Answers</a> (2018 guidance).</li></ol>
