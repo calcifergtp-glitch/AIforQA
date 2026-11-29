@@ -879,3 +879,6 @@ body{background:var(--bg);line-height:1.62}
 .practicePage .articleContent{max-width:none}
 .practicePage .articleContent .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:620px){.practicePage .articleContent .cards{grid-template-columns:1fr}}
+
+/* Keep the homepage title on one clear line at common desktop widths. */
+.heroInner .title{font-size:clamp(1.85rem,2.1vw + 1rem,2.8rem);line-height:1.08}
