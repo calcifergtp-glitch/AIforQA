@@ -1,5 +1,31 @@
 [
   {
+    "slug": "gmp-change-control-before-implementation",
+    "title": "GMP Change Control: What QA Should Check Before Implementation",
+    "summary": "Scope a proposed change, identify affected records, and define the evidence QA needs before release.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-30",
+    "published": true,
+    "readingTime": "4 min read",
+    "tags": [
+      "GMP",
+      "Change Control"
+    ]
+  },
+  {
+    "slug": "gmp-capa-plan-writing",
+    "title": "How to Write a GMP CAPA Plan That Addresses the Cause",
+    "summary": "Turn investigation evidence into actions with clear owners, closure evidence, and measurable follow-up.",
+    "category": "GMP Practice Guides",
+    "date": "2026-11-30",
+    "published": true,
+    "readingTime": "4 min read",
+    "tags": [
+      "GMP",
+      "CAPA"
+    ]
+  },
+  {
     "slug": "gmp-impact-assessment-workflow",
     "title": "How to Write a GMP Impact Assessment: A Practical Workflow",
     "summary": "A practical method for defining event boundaries, checking affected products and records, documenting evidence, and explaining impact conclusions.",
