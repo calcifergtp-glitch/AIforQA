@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GMP Change Control: What QA Should Check Before Implementation | AI for QA</title>
+  <meta name="description" content="Scope a proposed change, identify affected records, and define the evidence QA needs before release.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.aiforqa.org/articles/gmp-change-control-before-implementation.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261128">
+  <meta name="google-adsense-account" content="ca-pub-8632401241613937">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8632401241613937" crossorigin="anonymous"></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "GMP Change Control: What QA Should Check Before Implementation", "description": "Scope a proposed change, identify affected records, and define the evidence QA needs before release.", "url": "https://www.aiforqa.org/articles/gmp-change-control-before-implementation.html", "datePublished": "2026-11-30", "author": {"@type": "Person", "name": "Salvatore Tumbiolo", "url": "https://www.aiforqa.org/about.html"}, "publisher": {"@type": "Organization", "name": "AI for QA", "logo": {"@type": "ImageObject", "url": "https://www.aiforqa.org/assets/favicon.svg"}}}</script>
+</head>
+<body class="articlePage">
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+  <nav class="nav" id="mainNav" aria-label="Primary"><a href="../articles.html">Articles</a><a href="../tools/index.html">Tools</a><a href="../practice-guides.html">QA Guides</a><a href="../references.html">References</a><a href="../search.html">Search</a></nav>
+  <div class="actions"><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+</header>
+<main class="wrap articleWrap" id="main">
+  <article class="article">
+    <a class="pill small" href="../practice-guides.html">GMP Practice Guides</a>
+    <h1 class="articleTitle">GMP Change Control: What QA Should Check Before Implementation</h1>
+    <div class="articleContent">
+
+<p>A change record should let a reviewer answer three questions: what will be different, what could that difference affect, and what evidence will allow the change to go live? Use the <a href="../tools/gmp-change-control-review-builder.html">change control review builder</a> to turn those questions into a review brief.</p>
+<h2>1. Describe the change so another reviewer can reproduce the comparison</h2>
+<p>Write the current state, proposed state, reason, and implementation boundary. Name the equipment or system, relevant configuration or document version, and each location where the change applies. Record which product families and shifts use the current workflow. If the effect is still unknown, name the person who will confirm it.</p>
+<h2>2. Map the evidence to the risk</h2>
+<table><thead><tr><th scope="col">Review area</th><th scope="col">Question to ask</th><th scope="col">Evidence to request</th></tr></thead><tbody>
+<tr><td>Product and process</td><td>What material, process parameter, or quality attribute could change?</td><td>Approved specifications, process maps, and a rationale for the proposed tests.</td></tr>
+<tr><td>Equipment and systems</td><td>Does the change alter how a system performs, records, or transfers a critical result?</td><td>Current qualification or validation scope, interface mapping, and targeted test results.</td></tr>
+<tr><td>Documents and people</td><td>Could someone still follow the superseded workflow on go-live day?</td><td>Effective document versions, training status, and the plan for retiring outdated instructions.</td></tr>
+<tr><td>Regulatory commitments</td><td>Could the change affect an approved filing or a customer commitment?</td><td>A documented determination by the responsible function and any applicable timing constraints.</td></tr>
+</tbody></table>
+<h2>3. Write go-live criteria that someone can check</h2>
+<p>Assign an owner and evidence reference to each prerequisite. If a test fails or a prerequisite is late, define who can stop the change and what a safe interim state looks like. Document whether a rollback is practical and who would authorize it. Keep the eventual implementation decision and its evidence in the approved quality system.</p>
+<h2>Worked example: Replacing a label printer</h2>
+<p>A site proposes replacing the printer used for one packaging line. The team confirms the same approved label artwork will be used, then identifies print readability, barcode scanning, template selection, and configuration access as review areas. It defines an approved challenge set for the relevant label types, documents the results, and plans how line staff will identify which printer is authorized during cutover.</p>
+<p>A reviewer receives a note that the printer “passed testing.” <strong>What is still missing?</strong> The reviewer needs the test record and its acceptance criteria, the label types covered, the tested configuration, and evidence of any prerequisites that affect go-live. The claim alone does not show which risks were tested.</p>
+<h2>4. Decide what to check after implementation</h2>
+<p>Define who will review the first applicable production runs or another justified set of observations. State what signal would trigger escalation, such as a repeatable barcode read failure or unexpected template selection. Record the observation window and evidence source before closing the change.</p>
+<p><a class="btn primary" href="../tools/gmp-change-control-review-builder.html">Build a change review brief</a> <a class="btn ghost" href="gmp-impact-assessment-workflow.html">Read the impact assessment guide</a></p>
+<h2>Sources</h2><ul><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q10-pharmaceutical-quality-system">FDA ICH Q10 Pharmaceutical Quality System</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/quality-systems-approach-pharmaceutical-current-good-manufacturing-practice-regulations">FDA Quality Systems Approach to Pharmaceutical CGMP Regulations</a></li></ul>
+    </div>
+  </article>
+</main>
+<footer class="footer"><div class="footInner"><div class="footNote">AI for QA · Educational use</div><nav aria-label="Footer"><a class="link" href="../about.html">About</a> · <a class="link" href="../privacy-policy.html">Privacy</a> · <a class="link" href="../cookie-policy.html">Cookies</a></nav></div></footer>
+<script src="../script.js?v=20261129"></script>
+</body>
+</html>

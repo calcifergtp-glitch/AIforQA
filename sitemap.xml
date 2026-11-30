@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.aiforqa.org/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/about.html</loc><lastmod>2026-03-07</lastmod></url>
   <url><loc>https://www.aiforqa.org/affiliate-disclosure.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/21-cfr-part-11-ai-pharmaceutical-compliance.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/ai-and-gmp-knowledge-management.html</loc><lastmod>2026-05-31</lastmod></url>
@@ -28,13 +28,13 @@
   <url><loc>https://www.aiforqa.org/articles/ai-oos-oot-investigation-triage.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/ai-reduce-human-error-gmp-manufacturing.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/ai-service-provider-assessment-gmp.html</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/capa-effectiveness-check-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/capa-effectiveness-check-workflow.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/capa-systems-ai-machine-intelligence.html</loc><lastmod>2026-03-14</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/computer-system-validation-ai-software.html</loc><lastmod>2026-11-26</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/equipment-calibration-out-of-tolerance-investigation.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/gmp-audit-readiness-record-review.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/gmp-deviation-investigation-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/articles/gmp-impact-assessment-workflow.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-impact-assessment-workflow.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/how-ai-could-improve-fda-inspection-readiness.html</loc><lastmod>2026-05-01</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/how-ai-could-support-continued-process-verification-cpv.html</loc><lastmod>2026-05-31</lastmod></url>
   <url><loc>https://www.aiforqa.org/articles/preparing-fda-inspections-ai.html</loc><lastmod>2026-03-14</lastmod></url>
@@ -46,10 +46,10 @@
   <url><loc>https://www.aiforqa.org/disclaimer.html</loc><lastmod>2026-03-07</lastmod></url>
   <url><loc>https://www.aiforqa.org/glossary.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/learn.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/practice-guides.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/practice-guides.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/privacy-policy.html</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://www.aiforqa.org/references.html</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://www.aiforqa.org/tags.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/references.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tags.html</loc><lastmod>2026-11-30</lastmod></url>
   <url><loc>https://www.aiforqa.org/terms-and-conditions.html</loc><lastmod>2026-03-07</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/ai-audit-trail-review-checklist.html</loc><lastmod>2026-06-02</lastmod></url>
@@ -64,4 +64,8 @@
   <url><loc>https://www.aiforqa.org/tools/deviation-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/gmp-ai-risk-assessment-template.html</loc><lastmod>2026-06-02</lastmod></url>
   <url><loc>https://www.aiforqa.org/tools/oos-oot-investigation-planner.html</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-change-control-before-implementation.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.aiforqa.org/articles/gmp-capa-plan-writing.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.aiforqa.org/tools/gmp-change-control-review-builder.html</loc><lastmod>2026-11-30</lastmod></url>
+  <url><loc>https://www.aiforqa.org/news.html</loc><lastmod>2026-11-30</lastmod></url>
 </urlset>
