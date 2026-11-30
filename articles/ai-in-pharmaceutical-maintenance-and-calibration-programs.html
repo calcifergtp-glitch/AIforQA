@@ -37,6 +37,7 @@
   "headline": "AI in Pharmaceutical Maintenance and Calibration Programs",
   "description": "Practical guidance on AI-assisted maintenance and calibration planning, including equipment records, interval controls, and human review.",
   "datePublished": "2026-05-31",
+  "dateModified": "2026-11-30",
   "dateModified": "2026-11-26",
   "author": {
     "@type": "Organization",
@@ -46,7 +47,9 @@
   "publisher": {
     "@type": "Organization",
     "name": "AI for Pharmaceutical QA",
-    "url": "https://www.aiforqa.org/"
+    "url": "https://www.aiforqa.org/",
+    "@id": "https://www.aiforqa.org/#organization",
+    "logo": "https://www.aiforqa.org/assets/favicon.svg"
   },
   "mainEntityOfPage": "https://www.aiforqa.org/articles/ai-in-pharmaceutical-maintenance-and-calibration-programs.html",
   "articleSection": "GxP &amp; Validation",
@@ -88,9 +91,9 @@
 <div class="metaLine">
 <span>Published 2026-05-31</span>
 <span class="sep">&bull;</span>
-<span>Reviewed 2026-11-26</span>
+<span>Updated 2026-11-30</span>
 <span class="sep">&bull;</span>
-<span>3 min read</span>
+<span>4 min read</span>
 </div>
 </div>
 <div class="articleTags">
@@ -114,6 +117,15 @@
 <p>Maintenance addresses equipment condition and function. Calibration checks whether a measuring device performs within defined accuracy limits. A model that sees fewer breakdowns does not show that a calibration interval can be extended. Any schedule change must follow the organization’s approved process and be supported by appropriate technical evidence and quality review. A model should not silently change due dates, place equipment in service, or close a required record.</p>
 <h2>Illustrative example</h2>
 <p><strong>Illustrative only; this is not a real company or reported result.</strong> A planner asks an AI tool to group work orders for one filling line. It links several “intermittent sensor” notes and points to recent alarms. An engineer checks the original records and finds that one note belongs to a different sensor. The engineer inspects the correct device and records the outcome under the existing procedure. The tool helped locate records; the engineer verified the equipment and chose what to do.</p>
+<h2>Worked example: review an out-of-tolerance result</h2>
+<p>Suppose a laboratory balance fails an as-found calibration check at 100 g and passes after adjustment. The metrologist preserves both sets of readings and handles the failed result under the approved procedure. The as-left pass shows how the balance performed after adjustment. The as-found failure is the evidence the team needs to assess earlier use.</p>
+<ol>
+  <li><strong>Confirm the result.</strong> Compare the asset ID, test point, tolerance, as-found reading, and calibration record with the approved procedure. For example, 100.08 g at a 100.00 g test point is 0.08 g high, outside a hypothetical ±0.05 g tolerance.</li>
+  <li><strong>Define the period to review.</strong> Check the last acceptable calibration and any documented interim checks. Reviewers use reliable evidence about the failure mode and timing to decide whether the window can be narrowed.</li>
+  <li><strong>Reconcile use records.</strong> Compare the equipment log with worksheets or electronic records for that period. If the records show a use missing from the AI summary, include it in the assessment. Flag entries where the balance ID cannot be confirmed.</li>
+  <li><strong>Document the quality decision.</strong> Evaluate affected uses against their required accuracy and the available evidence. Record the source records checked, gaps, conclusions, and follow-up under the applicable quality procedure.</li>
+</ol>
+<p>An AI tool can draft a list of potentially affected records with citations to the equipment log. A qualified reviewer checks the list for omissions and owns the impact assessment. See the <a href="gmp-deviation-investigation-workflow.html">GMP deviation investigation workflow</a> for guidance on documenting scope and evidence.</p>
 <h2>A controlled way to use AI</h2>
 <ol><li>Pick one narrow task, such as finding repeated work-order descriptions for an asset.</li><li>Use approved records and confirm asset and instrument identifiers.</li><li>Require source links for material statements and let reviewers open the records.</li><li>Have the responsible engineer or metrologist verify alerts and document decisions.</li><li>Assess access, changes, data connections, and applicable system controls for the intended use.</li></ol>
 <h2>Key takeaway</h2>
