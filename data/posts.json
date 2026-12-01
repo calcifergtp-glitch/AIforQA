@@ -1,5 +1,39 @@
 [
   {
+    "slug": "fda-warning-letter-ai-gmp-documents",
+    "title": "FDA Warning Letter: Review Controls for AI-Generated GMP Documents",
+    "summary": "What FDA’s warning letter says about AI-assisted specifications and procedures, and a practical review workflow for controlled GMP documents.",
+    "category": "Compliance",
+    "date": "2026-12-01",
+    "readingTime": "6 min read",
+    "published": true,
+    "tags": [
+      "FDA",
+      "GMP",
+      "AI Governance",
+      "Document Control",
+      "Human Oversight",
+      "Compliance"
+    ]
+  },
+  {
+    "slug": "ai-gmp-pilot-readiness-checklist",
+    "title": "Before an AI Pilot Enters a GMP Workflow: A QA Readiness Checklist",
+    "summary": "Ten questions to define intended use, test meaningful failure modes, preserve accountable review, and set stop criteria for an AI pilot.",
+    "category": "GxP & Validation",
+    "date": "2026-12-01",
+    "readingTime": "7 min read",
+    "published": true,
+    "tags": [
+      "GMP",
+      "AI Governance",
+      "Risk Assessment",
+      "Validation",
+      "Human Oversight",
+      "Quality Assurance"
+    ]
+  },
+  {
     "slug": "gmp-change-control-before-implementation",
     "title": "GMP Change Control: What QA Should Check Before Implementation",
     "summary": "Scope a proposed change, identify affected records, and define the evidence QA needs before release.",

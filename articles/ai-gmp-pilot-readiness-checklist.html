@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H34JX0MFZ4"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-H34JX0MFZ4');</script>
+  <meta name="google-adsense-account" content="ca-pub-8632401241613937">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8632401241613937" crossorigin="anonymous"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI GMP Pilot Readiness Checklist | AI for QA</title>
+  <meta name="description" content="Use ten QA questions to scope an AI pilot in GMP work, evaluate failure modes, preserve human accountability, and define stop criteria.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.aiforqa.org/articles/ai-gmp-pilot-readiness-checklist.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI for Pharmaceutical QA">
+  <meta property="og:title" content="Before an AI Pilot Enters a GMP Workflow: A QA Readiness Checklist">
+  <meta property="og:description" content="Ten questions to define intended use, test failure modes, keep review accountable, and know when to stop an AI pilot.">
+  <meta property="og:url" content="https://www.aiforqa.org/articles/ai-gmp-pilot-readiness-checklist.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Before an AI Pilot Enters a GMP Workflow: A QA Readiness Checklist","description":"Ten questions to define intended use, test failure modes, keep review accountable, and know when to stop an AI pilot.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"Salvatore Tumbiolo","url":"https://www.aiforqa.org/about.html"},"publisher":{"@type":"Organization","name":"AI for Pharmaceutical QA","url":"https://www.aiforqa.org/","logo":"https://www.aiforqa.org/assets/favicon.svg"},"mainEntityOfPage":"https://www.aiforqa.org/articles/ai-gmp-pilot-readiness-checklist.html"}
+  </script>
+</head>
+<body class="articlePage">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="bg"><div class="grid"></div><div class="lines" aria-hidden="true"></div></div>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+  <nav class="nav" id="mainNav" aria-label="Primary"><a href="../articles.html">Articles</a><a href="../tools/index.html">Tools</a><a href="../practice-guides.html">QA Guides</a><a href="../references.html">References</a><a href="../news.html">News</a><a href="../about.html">About</a></nav>
+  <div class="actions"><a class="btn ghost" href="../articles.html">All Articles</a><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+</header>
+<main class="wrap articleWrap" id="main"><article class="article">
+<h1 class="articleTitle">Before an AI Pilot Enters a GMP Workflow: A QA Readiness Checklist</h1>
+<div class="articleTags"><span class="pill small">GMP</span><span class="pill small">Risk assessment</span><span class="pill small">Validation</span><span class="pill small">Human oversight</span></div>
+<div class="articleContent">
+<p>An AI pilot should begin with a narrow question about a defined workflow. Before a team connects a model to GMP records or relies on its output, Quality should understand what the system will do, how errors could matter, and what evidence would justify continuing.</p>
+<p>This checklist is a planning aid, not a substitute for applicable regulations or site procedures. FDA and EMA’s January 2026 good-practice principles call for a fit-for-use, risk-based approach across the AI lifecycle. EMA’s October 2026 Annex 22 workshop report records expert discussion of validation evidence, guardrails, oversight, monitoring, incident response, and supplier controls. Neither publication alone approves a specific use.</p>
+<ol>
+<li><strong>What exact task is in scope?</strong> Describe the input, output, user, and workflow step. Replace “use AI for deviations” with a bounded task such as organizing evidence references for investigator review.</li>
+<li><strong>What decision could the output influence?</strong> Identify whether it informs a regulated record, quality decision, product decision, or administrative task. Trace the path from output to action.</li>
+<li><strong>What data will enter the system?</strong> Identify confidential, personal, proprietary, or regulated data and confirm the approved environment, access model, retention, and data-handling terms before use.</li>
+<li><strong>What errors matter most?</strong> List plausible failure modes: omitted evidence, incorrect extraction, fabricated citations, outdated requirements, inconsistent output, or a misleading summary. Include consequences and who could detect each failure.</li>
+<li><strong>How will performance be tested?</strong> Build a representative, controlled test set that includes difficult and adverse cases. Define acceptance criteria before reviewing results; do not rely on a few successful demonstrations.</li>
+<li><strong>What must the human reviewer do?</strong> Define the reviewer’s competence, required source checks, escalation path, and authority to reject the output. Make review meaningful rather than a click-through approval.</li>
+<li><strong>What records will show what happened?</strong> Decide what to retain about the model/version, prompt or configuration, input references, output, corrections, reviewer, and approval, consistent with the system’s intended use and site procedures.</li>
+<li><strong>How will changes be handled?</strong> Identify who informs the site about model, vendor, retrieval, security, or configuration changes. Assess which changes require testing, approval, or suspension under change control.</li>
+<li><strong>What is the fallback?</strong> Specify how work continues if the tool is unavailable, produces an uncertain answer, or fails a check. The fallback must be operational before the pilot begins.</li>
+<li><strong>What are the stop criteria?</strong> Set measurable triggers such as a critical error, failed acceptance criterion, unexplained output shift, data-handling incident, or loss of required oversight. Name who can pause the pilot and who authorizes restart.</li>
+</ol>
+<h2>Make the go/no-go decision explicit</h2>
+<p>A pilot is not ready when the team cannot define its intended use, test important failures, protect its inputs, review outputs, or recover safely. Record open items with owners and due dates. If the risks cannot be reduced and monitored to an acceptable level for the proposed use, narrow the scope or do not proceed.</p>
+<p>For an initial planning pass, use the <a href="../tools/ai-use-case-scoping-builder.html">AI use-case scoping builder</a> and the <a href="../tools/ai-validation-readiness-assessment.html">AI validation readiness assessment</a>. Then apply your organization’s risk management, validation, data integrity, supplier, and change-control procedures.</p>
+<h2>Primary sources</h2>
+<ul>
+<li><a href="https://www.fda.gov/media/189581/download" target="_blank" rel="noopener noreferrer">FDA and EMA, Guiding Principles of Good AI Practice in Drug Development (January 2026)</a></li>
+<li><a href="https://www.ema.europa.eu/en/events/good-manufacturing-practice-multistakeholder-workshop-expert-contributions-artificial-intelligence-guidance-development-annex-22" target="_blank" rel="noopener noreferrer">EMA, Annex 22 workshop and report</a></li>
+<li><a href="https://dev.ich.org/reflection-papers/advanced-pharmaceutical-manufacturing/" target="_blank" rel="noopener noreferrer">ICH, Advanced Pharmaceutical Manufacturing reflection paper</a></li>
+</ul>
+<h2>Related reading and tools</h2>
+<ul>
+<li><a href="fda-warning-letter-ai-gmp-documents.html">FDA warning letter: review controls for AI-generated GMP documents</a></li>
+<li><a href="validating-ai-systems-pharma.html">Validating AI systems in pharma</a></li>
+<li><a href="../tools/gmp-ai-risk-assessment-template.html">GMP AI risk assessment template</a></li>
+<li><a href="../tools/ai-governance-sop-outline.html">AI governance SOP outline</a></li>
+<li><a href="../news.html">Follow QA and AI news</a></li>
+</ul>
+<p><em>Educational content only. This checklist is not legal or regulatory advice. Apply current requirements and approved site procedures to each proposed use.</em></p>
+</div></article></main>
+<footer class="footer"><div class="footInner"><div class="footNote">AI for QA · Educational use</div><nav aria-label="Footer"><a class="link" href="../about.html">About</a> · <a class="link" href="../references.html">References</a> · <a class="link" href="../privacy-policy.html">Privacy</a></nav></div></footer>
+<script src="../script.js"></script>
+</body></html>
