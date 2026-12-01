@@ -1,0 +1,150 @@
+[
+  {
+    "slug": "gmp-change-control-review-builder",
+    "title": "GMP Change Control Review Builder",
+    "summary": "Build a printable pre-implementation review brief for scope, evidence, approvals, go-live criteria, and follow-up.",
+    "tags": [
+      "GMP",
+      "Change Control",
+      "Impact Assessment",
+      "Pre-Implementation Review"
+    ]
+  },
+  {
+    "slug": "deviation-investigation-planner",
+    "title": "Deviation Investigation Planner",
+    "summary": "Organize event scope, evidence, impact questions, owners, and follow-up prompts for human review.",
+    "tags": [
+      "GMP",
+      "Deviation Investigation",
+      "CAPA",
+      "Root Cause Analysis",
+      "Evidence"
+    ]
+  },
+  {
+    "slug": "oos-oot-investigation-planner",
+    "title": "AI in OOS/OOT Investigation Planner",
+    "summary": "Scope a limited AI support task, evidence checks, and human reviewers for laboratory investigations.",
+    "tags": [
+      "GMP",
+      "OOS/OOT",
+      "CAPA",
+      "Data Integrity",
+      "Investigation"
+    ]
+  },
+  {
+    "slug": "ai-use-case-scoping-builder",
+    "title": "AI Use-Case Scoping Builder",
+    "summary": "Organize intended use, information, potential impact, and human oversight questions before planning a review.",
+    "tags": [
+      "AI Governance",
+      "Risk Assessment",
+      "Intended Use",
+      "GxP"
+    ]
+  },
+  {
+    "slug": "gmp-ai-risk-assessment-template",
+    "title": "GMP AI Risk Assessment Template",
+    "summary": "Document AI-related risks and controls for a proposed GMP use, with ratings supported by evidence and qualified review.",
+    "tags": [
+      "AI Governance",
+      "Risk Assessment",
+      "GMP",
+      "GxP"
+    ]
+  },
+  {
+    "slug": "ai-audit-trail-review-checklist",
+    "title": "AI Audit Trail Review Checklist",
+    "summary": "Compare AI-related audit-trail records with source evidence, local procedures, and applicable controls.",
+    "tags": [
+      "Audit Trail Review",
+      "Data Integrity",
+      "21 CFR Part 11",
+      "ALCOA+"
+    ]
+  },
+  {
+    "slug": "ai-change-control-impact-assessment-template",
+    "title": "AI Change Control Impact Assessment Template",
+    "summary": "Record the proposed AI-system change and questions to resolve through approved change control.",
+    "tags": [
+      "Change Control",
+      "Risk Assessment",
+      "Impact Assessment",
+      "GMP"
+    ]
+  },
+  {
+    "slug": "ai-generated-content-review-checklist",
+    "title": "AI-Generated Content Review Checklist",
+    "summary": "Compare AI-assisted drafts with source material and local review rules before a person approves the result.",
+    "tags": [
+      "AI Governance",
+      "Source Verification",
+      "Quality Review",
+      "Data Integrity"
+    ]
+  },
+  {
+    "slug": "ai-governance-sop-outline",
+    "title": "AI Governance SOP Outline",
+    "summary": "Draft a local procedure outline covering roles, oversight, and the AI-system lifecycle.",
+    "tags": [
+      "AI Governance",
+      "GMP",
+      "Quality Management System",
+      "Change Control"
+    ]
+  },
+  {
+    "slug": "ai-prompt-review-and-approval-form",
+    "title": "AI Prompt Review and Approval Form",
+    "summary": "Record a prompt’s purpose, owner, version, review, and changes within a controlled process.",
+    "tags": [
+      "AI Governance",
+      "Prompt Management",
+      "Change Control",
+      "Data Integrity"
+    ]
+  },
+  {
+    "slug": "ai-use-case-prioritization-matrix",
+    "title": "AI Use-Case Prioritization Matrix",
+    "summary": "Compare candidate AI uses across expected value, feasibility, risk, and regulatory questions for human review.",
+    "tags": [
+      "AI Governance",
+      "Risk Assessment",
+      "Strategy",
+      "Feasibility",
+      "GMP"
+    ]
+  },
+  {
+    "slug": "ai-validation-readiness-assessment",
+    "title": "AI Validation Readiness Assessment",
+    "summary": "Identify preparation gaps before system-specific, risk-based AI validation planning.",
+    "tags": [
+      "Validation",
+      "Computer System Validation",
+      "Risk Assessment",
+      "GxP",
+      "GMP"
+    ]
+  },
+  {
+    "slug": "chatgpt-ai-use-log-for-qa-teams",
+    "title": "ChatGPT / AI Use Log for QA Teams",
+    "summary": "Record selected AI uses, the human check performed, and follow-up while protecting sensitive information.",
+    "tags": [
+      "AI Governance",
+      "Data Integrity",
+      "Documentation",
+      "GMP",
+      "Training"
+    ]
+  }
+]
