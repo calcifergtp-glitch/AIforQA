@@ -67,19 +67,16 @@ code{
 }
 .brand{ display:flex; align-items:center; gap:.6rem; min-width: 200px; }
 .brandMark{
-  width: 28px; height: 28px; border-radius: 10px;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(255,255,255,.9), rgba(255,255,255,0) 55%),
-    linear-gradient(135deg, var(--c1), var(--c2));
-  box-shadow: 0 0 0 1px rgba(255,255,255,.85) inset, 0 0 18px rgba(0,229,255,.18);
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  border-radius: 0;
+  background: url("/assets/aq-monogram.svg") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(94, 62, 14, .22));
   position: relative;
 }
-.brandMark::after{
-  content:""; position:absolute; inset: 6px;
-  border-radius: 8px; border: 1px solid rgba(255,255,255,.8);
-  opacity: .75;
-}
-.brandMark.small{ width: 22px; height: 22px; border-radius: 8px; }
+.brandMark::after{ display: none; }
+.brandMark.small{ width: 24px; height: 24px; border-radius: 0; }
 .brandText{ font-weight: 760; letter-spacing: -0.01em; }
 
 .nav{ display:flex; gap: .9rem; align-items:center; justify-content:center; }
