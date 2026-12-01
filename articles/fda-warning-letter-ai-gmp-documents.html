@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FDA Warning Letter: AI-Generated GMP Documents | AI for QA</title>
+  <meta name="description" content="A practical review workflow for AI-assisted GMP documents, informed by an FDA warning letter and focused on qualified human review.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.aiforqa.org/articles/fda-warning-letter-ai-gmp-documents.html">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="AI for Pharmaceutical QA">
+  <meta property="og:title" content="FDA Warning Letter: Review Controls for AI-Generated GMP Documents">
+  <meta property="og:description" content="What FDA said about AI-assisted GMP documents and a practical, evidence-based review workflow for quality teams.">
+  <meta property="og:url" content="https://www.aiforqa.org/articles/fda-warning-letter-ai-gmp-documents.html">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"FDA Warning Letter: Review Controls for AI-Generated GMP Documents","description":"What FDA said about AI-assisted GMP documents and a practical, evidence-based review workflow for quality teams.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Person","name":"Salvatore Tumbiolo","url":"https://www.aiforqa.org/about.html"},"publisher":{"@type":"Organization","name":"AI for Pharmaceutical QA","url":"https://www.aiforqa.org/","logo":"https://www.aiforqa.org/assets/favicon.svg"},"mainEntityOfPage":"https://www.aiforqa.org/articles/fda-warning-letter-ai-gmp-documents.html"}
+  </script>
+</head>
+<body class="articlePage">
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="bg"><div class="grid"></div><div class="lines" aria-hidden="true"></div></div>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+  <nav class="nav" id="mainNav" aria-label="Primary"><a href="../articles.html">Articles</a><a href="../tools/index.html">Tools</a><a href="../practice-guides.html">QA Guides</a><a href="../references.html">References</a><a href="../news.html">News</a><a href="../about.html">About</a></nav>
+  <div class="actions"><a class="btn ghost" href="../articles.html">All Articles</a><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+</header>
+<main class="wrap articleWrap" id="main"><article class="article">
+<h1 class="articleTitle">FDA Warning Letter: Review Controls for AI-Generated GMP Documents</h1>
+<div class="articleTags"><span class="pill small">FDA</span><span class="pill small">GMP</span><span class="pill small">AI governance</span><span class="pill small">Document control</span></div>
+<div class="articleContent">
+<p><strong>Key point:</strong> Using AI to draft a controlled document does not transfer responsibility for its accuracy or GMP suitability. A qualified person still needs to verify the document against approved requirements and evidence before it enters an effective quality system.</p>
+<p>In an April 2, 2026 warning letter, FDA described a drug manufacturer’s use of AI agents to help prepare product specifications, procedures, and master production and control records. FDA stated that AI-assisted documents needed review for accuracy and actual CGMP compliance, and it cited the firm’s quality oversight failures. The letter is specific to the inspected firm. It is an enforcement example, not a new blanket prohibition on using AI to draft documents.</p>
+<p><a href="https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/purolea-cosmetics-lab-722591-04022026" target="_blank" rel="noopener noreferrer">Read the FDA warning letter</a>. For broader context, compare the agency’s <a href="https://www.fda.gov/media/189581/download" target="_blank" rel="noopener noreferrer">January 2026 good AI practice principles</a>, which are principles for drug development and are not a replacement for applicable regulations.</p>
+<h2>What QA should take from the case</h2>
+<p>The practical lesson is straightforward: an AI draft is source material for a controlled review, not approved GMP content. Fluency, formatting, or a confident answer cannot establish that a requirement is correct, current, complete, or applicable to the process.</p>
+<p>Apply the same document-control expectations your procedures require. The exact review design should fit the document’s intended use and potential impact. A draft checklist may need a different depth of review than a specification or master record that directs production.</p>
+<h2>A review workflow for AI-assisted documents</h2>
+<ol>
+<li><strong>Define the permitted task.</strong> State whether the system may summarize, propose wording, compare versions, or draft a section. Identify tasks it must not perform, such as approving a document or deciding product disposition.</li>
+<li><strong>Use controlled source material.</strong> Give the reviewer a traceable set of current approved procedures, specifications, and applicable requirements. Record what sources were used and check that the draft has not invented citations or requirements.</li>
+<li><strong>Verify every consequential statement.</strong> The reviewer checks each requirement, value, process step, acceptance criterion, and cross-reference against the authoritative source. A general read-through is not enough when a wrong detail could affect product quality or records.</li>
+<li><strong>Resolve gaps and conflicts visibly.</strong> Mark unsupported text, contradictory source material, missing context, and uncertain outputs. Correct them through the normal document revision process; do not let a plausible draft conceal an unresolved issue.</li>
+<li><strong>Keep approval and evidence in the established system.</strong> The authorized reviewer approves the final controlled document using the applicable workflow. Retain review comments, source references, version information, and any required validation or change-control records.</li>
+<li><strong>Reassess when the workflow changes.</strong> A change to the model, retrieval sources, prompt, configuration, or connected document repository may affect output. Assess it under the site’s approved change-control and system lifecycle procedures.</li>
+</ol>
+<h2>Questions to add to a local procedure</h2>
+<ul>
+<li>Which document types and sections may the tool assist with?</li>
+<li>What must the reviewer compare against the authoritative source?</li>
+<li>How are hallucinated requirements, stale references, and omitted steps detected?</li>
+<li>Which roles can review, approve, or release the document?</li>
+<li>What evidence is retained, and how are tool or source changes assessed?</li>
+</ul>
+<p>These questions help teams make the review reproducible. They do not replace site procedures, system assessment, or a qualified decision about a particular use.</p>
+<h2>Related resources</h2>
+<ul>
+<li><a href="ai-gmp-pilot-readiness-checklist.html">Before an AI pilot enters a GMP workflow: QA readiness checklist</a></li>
+<li><a href="what-happens-when-ai-makes-a-gmp-mistake.html">What happens when AI makes a GMP mistake?</a></li>
+<li><a href="../tools/ai-generated-content-review-checklist.html">AI-generated content review checklist</a></li>
+<li><a href="../tools/ai-validation-readiness-assessment.html">AI validation readiness assessment</a></li>
+<li><a href="../articles/21-cfr-part-11-ai-pharmaceutical-compliance.html">21 CFR Part 11 and AI in pharmaceutical systems</a></li>
+<li><a href="../news.html">More QA and AI regulatory updates</a></li>
+</ul>
+<p><em>Educational content only. This article is not legal or regulatory advice. Apply current requirements and approved site procedures to the specific system and document.</em></p>
+</div></article></main>
+<footer class="footer"><div class="footInner"><div class="footNote">AI for QA · Educational use</div><nav aria-label="Footer"><a class="link" href="../about.html">About</a> · <a class="link" href="../references.html">References</a> · <a class="link" href="../privacy-policy.html">Privacy</a></nav></div></footer>
+<script src="../script.js"></script>
+</body></html>
