@@ -126,7 +126,11 @@ if (mainNav) {
       cards.appendChild(makeCard(entry.item,href,kind));
     });
     section.append(header,cards);
-    var anchor = isArticle ? document.querySelector('#related') : document.querySelector('main article');
+    var articleAnchor = document.querySelector('#related');
+    if(isArticle && !articleAnchor){
+      articleAnchor = document.querySelector('main article') || document.querySelector('main');
+    }
+    var anchor = isArticle ? articleAnchor : document.querySelector('main article');
     if(anchor) anchor.insertAdjacentElement('afterend',section);
   }).catch(function(){ /* Keep the page readable if recommendation data is unavailable. */ });
 })();
