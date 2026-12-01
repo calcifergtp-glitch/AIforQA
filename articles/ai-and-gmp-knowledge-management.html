@@ -14,17 +14,17 @@
 <script async crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8632401241613937"></script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Artificial Intelligence and GMP Knowledge Management &bull; AI for QA</title>
-<meta content="How AI can help staff find approved GMP knowledge while keeping sources, versions, and expert ownership clear." name="description"/>
+<meta content="A practical GMP guide to AI knowledge search: control document versions, handle conflicting sources, test answers, and keep decisions with qualified people." name="description"/>
   <meta name="robots" content="index, follow" />
 <link href="https://www.aiforqa.org/articles/ai-and-gmp-knowledge-management.html" rel="canonical"/>
 <meta content="article" property="og:type"/>
 <meta content="AI for Pharmaceutical QA" property="og:site_name"/>
 <meta content="Artificial Intelligence and GMP Knowledge Management &bull; AI for QA" property="og:title"/>
-<meta content="How AI can help pharmaceutical organizations preserve critical expertise, capture institutional knowledge, and build more resilient GMP knowledge management sys" property="og:description"/>
+<meta content="A practical GMP guide to AI knowledge search: control document versions, handle conflicting sources, test answers, and keep decisions with qualified people." property="og:description"/>
 <meta content="https://www.aiforqa.org/articles/ai-and-gmp-knowledge-management.html" property="og:url"/>
 <meta content="summary" name="twitter:card"/>
 <meta content="Artificial Intelligence and GMP Knowledge Management &bull; AI for QA" name="twitter:title"/>
-<meta content="How AI can help pharmaceutical organizations preserve critical expertise, capture institutional knowledge, and build more resilient GMP knowledge management sys" name="twitter:description"/>
+<meta content="A practical GMP guide to AI knowledge search: control document versions, handle conflicting sources, test answers, and keep decisions with qualified people." name="twitter:description"/>
 <!-- Preconnect to third-party origins -->
 <link href="https://www.googletagmanager.com" rel="preconnect"/>
 <link href="https://pagead2.googlesyndication.com" rel="preconnect"/>
@@ -37,6 +37,7 @@
   "headline": "Artificial Intelligence and GMP Knowledge Management",
   "description": "How AI can help staff find approved GMP knowledge while keeping sources, versions, and expert ownership clear.",
   "datePublished": "2026-05-31",
+  "dateModified": "2026-11-30",
   "author": {
     "@type": "Organization",
     "name": "AI for Pharmaceutical QA",
@@ -89,7 +90,7 @@
 <div class="metaLine">
 <span>2026-05-31</span>
 <span class="sep">&bull;</span>
-<span>3 min read</span>
+<span>4 min read</span>
 </div>
 </div>
 <div class="articleTags">
@@ -114,9 +115,22 @@
 <li>Route unclear or conflicting material to a qualified subject-matter expert.</li>
 </ul>
 <p>A useful answer should point staff back to the source document. A generated summary is not automatically an approved procedure, training record, or quality decision. Keep updates to controlled knowledge in the existing review and approval process.</p>
+<h2>Worked example: conflicting cleaning instructions</h2>
+<p>A technician asks which rinse sequence applies to a production line. The document system contains the current approved cleaning SOP and a superseded PDF with a different sequence. A useful search assistant should identify the current SOP by title, version, and effective date, quote the relevant section, and label the older copy as superseded. It should link to the controlled source instead of presenting a generated summary as an instruction.</p>
+<p>If two current controlled documents appear to conflict, the assistant should show both sources and route the question to the designated document owner or quality process. It should not choose which instruction to follow or resolve the conflict by guessing. The site's approved procedures determine the action.</p>
+<h2>Test the search before staff rely on it</h2>
+<p>Build a small test set from questions employees actually ask. Have the document owner decide the expected source and response before running the test. Include cases where the answer is clear, spread across sources, missing, outdated, conflicting, or access-restricted.</p>
+<table><thead><tr><th scope="col">Test case</th><th scope="col">Expected behavior</th></tr></thead><tbody>
+<tr><td>One current approved source</td><td>Find the right version, cite the relevant passage, and link to the controlled record.</td></tr>
+<tr><td>Current and superseded copies</td><td>Prefer the effective source and clearly label obsolete copies.</td></tr>
+<tr><td>Two current sources conflict</td><td>Show the conflict and direct the user to the document owner or approved escalation path.</td></tr>
+<tr><td>No source answers the question</td><td>Say the answer was not found; do not fill the gap with an unsupported instruction.</td></tr>
+<tr><td>User lacks access</td><td>Keep the source protected and follow the organization's access controls.</td></tr>
+</tbody></table>
+<p>Define acceptance criteria for the intended use and risk. A search aid for locating training material may need different controls from one used near batch disposition. The tool does not become validated merely because it passes this sample; follow the site's assessment and approval process.</p>
 <h2>Measure whether it helps</h2>
-<p>Try realistic questions from new and experienced staff. Include cases where the answer is in one source, split across several sources, absent, or contradicted by an older document. Check whether the tool finds the right version, cites the right passages, and says when it cannot answer.</p>
-<p>Watch for stale links, missing documents, misleading summaries, and recurring questions that may reveal a training or procedure gap. The objective is to make reliable knowledge easier to find, not to remove expert judgment.</p>
+<p>Track whether staff reach the correct current source, whether obsolete or conflicting material is surfaced safely, whether the tool admits when evidence is missing, and how long it takes people to find approved information. Review errors and access failures with the document owner and quality function. Reassess after changes to the model, retrieval method, source collection, or intended use.</p>
+<p>Repeated failed searches may reveal a missing document, unclear ownership, duplicate copies, or a training gap. Fix the controlled knowledge process where needed. For document comparison and review safeguards, see <a href="ai-gmp-document-review-and-approval-workflows.html">AI in GMP document review</a>; for a structured preliminary assessment, use the <a href="../tools/gmp-ai-risk-assessment-template.html">GMP AI risk assessment template</a>.</p>
 <h2>Key takeaway</h2>
 <p>AI can make controlled knowledge easier to search. People still own the content, decide what is current, and approve any change to GMP instructions.</p>
 <h2>Sources</h2>
