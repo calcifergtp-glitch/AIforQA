@@ -29,7 +29,7 @@
 <link href="https://www.googletagmanager.com" rel="preconnect"/>
 <link href="https://pagead2.googlesyndication.com" rel="preconnect"/>
 <link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/>
-<link href="../styles.css?v=20261202-aq2" rel="stylesheet"/>
+<link href="../styles.css?v=20261202-flow1" rel="stylesheet"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -37,7 +37,7 @@
   "headline": "AI for Batch Record Review by Exception",
   "description": "A practical GMP guide to AI-assisted batch-record review, exception flags, required Quality Unit approval, data integrity, and human oversight.",
   "datePublished": "2026-05-31",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-12-02",
   "author": {
     "@type": "Organization",
     "name": "AI for Pharmaceutical QA",
@@ -90,7 +90,7 @@
 <div class="metaLine">
 <span>Published 2026-05-31</span>
 <span class="sep">&bull;</span>
-<span>Reviewed 2026-11-26</span>
+<span>Reviewed 2026-12-02</span>
 <span class="sep">&bull;</span>
 <span>6 min read</span>
 </div>
@@ -126,6 +126,16 @@
 <h2>Example: a signal that needs checking</h2>
 <p><strong>Illustrative example only; this is not a real company or reported result.</strong> During a review, an AI tool highlights that one batch had more equipment pauses than recent comparable batches. It links each pause to a timestamp and equipment log. A QA reviewer checks the logs, the approved batch record, and any related deviation. The pauses turn out to have different causes, and the reviewer follows the existing procedure to document the assessment. The AI identified a pattern to examine; it did not determine product impact or batch disposition.</p>
 <h2>A controlled review process</h2>
+<figure class="qaFlowFigure" aria-labelledby="qaFlowHeading">
+<h3 id="qaFlowHeading">Reviewer-led exception workflow</h3>
+<ol class="qaFlow">
+<li><span class="qaFlowTitle">AI surfaces a signal</span><p>It flags a possible missing entry, mismatch, or unusual value. This is a lead, not a finding.</p></li>
+<li><span class="qaFlowTitle">Reviewer checks sources</span><p>Open the original records and confirm the correct batch, equipment, and time period.</p></li>
+<li><span class="qaFlowTitle">Apply the procedure</span><p>Assess discrepancies and product impact under the approved quality process.</p></li>
+<li><span class="qaFlowTitle">Quality Unit decides</span><p>Document the review and make the authorized batch disposition.</p></li>
+</ol>
+<figcaption>A signal starts review; it never replaces source checks or the Quality Unit’s decision. No alert is not proof that no issue exists.</figcaption>
+</figure>
 <ol>
 <li><strong>Define the task.</strong> State exactly what the tool should flag or summarize. For example: “List missing attachments required by this approved checklist.”</li>
 <li><strong>Confirm the data.</strong> Check that the records belong to the correct product, batch, equipment, and time period. Identify missing or delayed data before interpreting an alert.</li>
