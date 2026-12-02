@@ -134,3 +134,62 @@ if (mainNav) {
     if(anchor) anchor.insertAdjacentElement('afterend',section);
   }).catch(function(){ /* Keep the page readable if recommendation data is unavailable. */ });
 })();
+/* Optional reader feedback and privacy-safe engagement events. */
+(function(){
+  var pathname=window.location.pathname;
+  var isArticle=/^\/articles\/[^/]+\.html$/.test(pathname);
+  var isTool=/^\/tools\/[^/]+\.html$/.test(pathname)&&pathname!=='/tools/index.html';
+  if(!isArticle&&!isTool)return;
+  var main=document.querySelector('main');
+  if(!main||document.getElementById('readerFeedback'))return;
+  var kind=isArticle?'article':'tool';
+  var style=document.createElement('style');
+  style.textContent='.readerFeedback{margin:2rem auto}.readerFeedbackCard{padding:1.25rem;border:1px solid rgba(181,139,56,.35);border-radius:1rem;background:rgba(255,255,255,.94)}.readerFeedbackCard h2{margin:.1rem 0 .5rem}.readerFeedbackIntro{margin:.4rem 0 1rem;color:rgba(11,16,32,.72)}.feedbackFieldset{border:0;padding:0;margin:1rem 0}.feedbackFieldset legend{font-weight:700;margin-bottom:.45rem}.feedbackChoices{display:flex;flex-wrap:wrap;gap:.6rem}.feedbackChoice{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .8rem;border:1px solid rgba(11,16,32,.16);border-radius:.8rem;background:#fff;cursor:pointer}.feedbackChoice:focus-within{outline:3px solid rgba(181,139,56,.35)}.feedbackTopic{min-height:2.8rem;max-width:100%;padding:.55rem .7rem;border:1px solid rgba(11,16,32,.2);border-radius:.65rem;background:#fff;color:#19283d;font:inherit}.feedbackDisclosure{font-size:.88rem;color:rgba(11,16,32,.7)}.feedbackStatus{min-height:1.4em;font-weight:650;color:#24446d}';
+  document.head.appendChild(style);
+  var section=document.createElement('section');
+  section.className='section tight readerFeedback';
+  section.id='readerFeedback';
+  section.setAttribute('aria-labelledby','readerFeedbackTitle');
+  var card=document.createElement('div');card.className='readerFeedbackCard';
+  var heading=document.createElement('h2');heading.id='readerFeedbackTitle';heading.textContent='Help us improve this resource';
+  var intro=document.createElement('p');intro.className='readerFeedbackIntro';intro.textContent='Two quick optional choices help us prioritize useful content and tools.';
+  var form=document.createElement('form');form.id='readerFeedbackForm';
+  var ratingSet=document.createElement('fieldset');ratingSet.className='feedbackFieldset';
+  var legend=document.createElement('legend');legend.textContent='Was this resource useful?';ratingSet.appendChild(legend);
+  [['helpful','Yes'],['partly_helpful','Somewhat'],['not_helpful','No']].forEach(function(option){
+    var label=document.createElement('label');label.className='feedbackChoice';
+    var input=document.createElement('input');input.type='radio';input.name='resource_rating';input.value=option[0];input.required=true;
+    var text=document.createElement('span');text.textContent=option[1];label.append(input,text);ratingSet.appendChild(label);
+  });
+  var topicLabel=document.createElement('label');topicLabel.className='feedbackFieldset';topicLabel.appendChild(document.createTextNode('What should we cover next? '));
+  var select=document.createElement('select');select.name='topic';select.className='feedbackTopic';
+  [['','Optional'],['ai_governance','AI governance'],['validation','Validation and CSV'],['data_integrity','Data integrity'],['gmp_workflows','Practical GMP workflows'],['other','Other topic']].forEach(function(item){var option=document.createElement('option');option.value=item[0];option.textContent=item[1];select.appendChild(option)});
+  topicLabel.appendChild(select);
+  var disclosure=document.createElement('p');disclosure.className='feedbackDisclosure';
+  var privacyLink=document.createElement('a');privacyLink.href='/privacy-policy.html';privacyLink.textContent='Privacy details';
+  disclosure.append(document.createTextNode('Optional. When you submit, your rating and selected topic are sent to Google Analytics with this page’s URL. No name, email, or written comment is requested. Do not include patient, company, proprietary, or quality-record information. '),privacyLink,document.createTextNode('.'));
+  var submit=document.createElement('button');submit.type='submit';submit.className='btn';submit.textContent='Send optional feedback';
+  var status=document.createElement('p');status.className='feedbackStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+  form.append(ratingSet,topicLabel,disclosure,submit,status);card.append(heading,intro,form);section.appendChild(card);main.appendChild(section);
+  form.addEventListener('submit',function(event){
+    event.preventDefault();
+    var selected=form.querySelector('input[name="resource_rating"]:checked');
+    if(!selected)return;
+    if(typeof window.gtag==='function'){
+      window.gtag('event',kind+'_feedback_'+selected.value);
+      if(select.value)window.gtag('event','reader_topic_'+select.value);
+    }
+    form.querySelectorAll('input,select,button').forEach(function(control){control.disabled=true});
+    status.textContent='Thank you. Your choices have been sent to Google Analytics where your browser and privacy settings allow.';
+  });
+  main.addEventListener('click',function(event){
+    var link=event.target.closest('a[href]');
+    if(link&&link.origin===window.location.origin&&link.pathname!==pathname&&typeof window.gtag==='function'){
+      window.gtag('event','related_resource_click');
+    }
+    var button=event.target.closest('button');
+    if(isTool&&button&&/print|save as pdf/i.test(button.textContent||'')&&typeof window.gtag==='function'){
+      window.gtag('event','tool_print_requested');
+    }
+  },true);
+})();
