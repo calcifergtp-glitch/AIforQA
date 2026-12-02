@@ -817,7 +817,7 @@ body{background:var(--bg);line-height:1.62;color:var(--ink)}
 .bg::after{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.72))}
 .bg::before{opacity:.05}
 .topbar{padding:.85rem clamp(1rem,3vw,2.2rem);background:rgba(255,255,255,.95);border-bottom-color:rgba(23,36,58,.12)}
-.brandMark{background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),transparent 55%),linear-gradient(135deg,#294c78,#514475);box-shadow:0 0 0 1px rgba(255,255,255,.85) inset}
+.brandMark{background:url("/assets/aq-monogram.svg") center/contain no-repeat;box-shadow:none;filter:drop-shadow(0 2px 3px rgba(94,62,14,.22))}
 .nav{gap:.5rem}
 .nav a{color:rgba(23,36,58,.78)}
 .nav a:hover{background:rgba(183,139,59,.09);box-shadow:0 0 0 1px rgba(183,139,59,.20) inset}
