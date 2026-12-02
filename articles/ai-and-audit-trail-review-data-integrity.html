@@ -37,7 +37,7 @@
   "headline": "AI and Audit Trail Review: The Next Evolution of Data Integrity",
   "description": "A practical guide to AI-assisted audit-trail review, with limits on anomaly flags, record integrity, and human decisions.",
   "datePublished": "2026-05-29",
-  "dateModified": "2026-11-26",
+  "dateModified": "2026-12-02",
   "author": {
     "@type": "Organization",
     "name": "AI for Pharmaceutical QA",
@@ -90,7 +90,7 @@
 <div class="metaLine">
 <span>Published 2026-05-29</span>
 <span class="sep">&bull;</span>
-<span>Reviewed 2026-11-29</span>
+<span>Updated 2026-12-02</span>
 <span class="sep">&bull;</span>
 <span>6 min read</span>
 </div>
@@ -140,6 +140,11 @@
 <li>Is the next step documented, including the reason for escalation or for taking no further action?</li>
 </ul>
 <p>Use these as prompts for a controlled review, not as an automatic disposition checklist. The <a href="../tools/ai-audit-trail-review-checklist.html">audit-trail review checklist</a> can be used to organize a human-led review.</p>
+<h2>Worked example: a changed result and a missing reason</h2>
+<p>In a fictional laboratory system, an alert shows a result was edited after the first review. Compare the original and revised values, the time and identity of the change, the linked reason, and the corresponding source record. If the reason is missing, document the evidence gap and route it according to the procedure. A timestamp alone cannot establish whether the change was authorized.</p>
+<h3>Audit trail review sequence</h3>
+<ol><li>Identify the affected record and applicable procedure.</li><li>Compare the original value, revised value, and source evidence.</li><li>Record the review outcome or route unresolved discrepancies.</li></ol>
+<p><a href="/tools/ai-audit-trail-review-checklist.html">Use the audit trail review checklist</a> to practice the sequence, or <a href="/articles/ai-for-batch-record-review-by-exception.html">see how exception review works for batch records</a>.</p>
 <h2>Key takeaway</h2>
 <p>AI may help reviewers find events in large records. It cannot establish intent or replace record controls and human review. Keep the original evidence intact and document decisions through the approved quality system.</p>
 <h2>Primary sources</h2><ol class="references"><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-D/section-211.68">21 CFR 211.68, Automatic, mechanical, and electronic equipment.</a></li><li><a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-A/part-11">21 CFR Part 11, Electronic Records; Electronic Signatures.</a></li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/part-11-electronic-records-electronic-signatures-scope-and-application">FDA, Part 11: Scope and Application</a> (guidance).</li><li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/data-integrity-and-compliance-drug-cgmp-questions-and-answers">FDA, Data Integrity and Compliance With Drug CGMP: Questions and Answers</a> (2018 guidance).</li></ol>

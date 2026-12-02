@@ -185,7 +185,7 @@ if (mainNav) {
   main.addEventListener('click',function(event){
     var link=event.target.closest('a[href]');
     if(link&&link.origin===window.location.origin&&link.pathname!==pathname&&typeof window.gtag==='function'){
-      window.gtag('event','related_resource_click');
+      window.gtag('event',link.hasAttribute('download')?'worksheet_download_click':'related_resource_click');
     }
     var button=event.target.closest('button');
     if(isTool&&button&&/print|save as pdf/i.test(button.textContent||'')&&typeof window.gtag==='function'){
