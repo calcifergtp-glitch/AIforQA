@@ -1,5 +1,103 @@
 [
   {
+    "slug": "gmp-batch-record-review-workflow",
+    "title": "GMP Batch Record Review: A Step-by-Step Workflow",
+    "summary": "A practical human-led batch record review sequence for completeness, discrepancies, supporting records, impact questions, and documented disposition.",
+    "category": "GMP Practice Guides",
+    "date": "2026-12-02",
+    "readingTime": "8 min read",
+    "published": true,
+    "tags": [
+      "GMP",
+      "Batch Records",
+      "Quality Assurance"
+    ]
+  },
+  {
+    "slug": "ai-output-verification-pharma-qa",
+    "title": "How to Verify an AI Output in Pharmaceutical QA",
+    "summary": "A repeatable reviewer method for checking AI claims against source records, documenting mismatches, and escalating uncertainty.",
+    "category": "AI Governance",
+    "date": "2026-12-02",
+    "readingTime": "7 min read",
+    "published": true,
+    "tags": [
+      "AI Governance",
+      "Human Oversight",
+      "Data Integrity"
+    ]
+  },
+  {
+    "slug": "ai-evaluation-test-cases-gmp",
+    "title": "Designing AI Evaluation Test Cases for GMP Workflows",
+    "summary": "Build risk-linked test cases with representative examples, boundary conditions, contradictory records, and human review criteria.",
+    "category": "GxP & Validation",
+    "date": "2026-12-02",
+    "readingTime": "8 min read",
+    "published": true,
+    "tags": [
+      "AI Validation",
+      "GMP",
+      "Risk Assessment"
+    ]
+  },
+  {
+    "slug": "ai-model-change-monitoring-gmp",
+    "title": "Monitoring AI Model Changes in a GMP Workflow",
+    "summary": "A lifecycle approach for vendor updates, configuration changes, drift signals, incident review, and controlled return to service.",
+    "category": "AI Governance",
+    "date": "2026-12-02",
+    "readingTime": "7 min read",
+    "published": true,
+    "tags": [
+      "Change Control",
+      "AI Governance",
+      "Lifecycle Management"
+    ]
+  },
+  {
+    "slug": "ai-data-lineage-source-traceability",
+    "title": "AI Data Lineage and Source Traceability for QA Teams",
+    "summary": "Practical controls for identifying input sources, record versions, transformations, outputs, and reviewer checks in AI-assisted work.",
+    "category": "GxP & Validation",
+    "date": "2026-12-02",
+    "readingTime": "7 min read",
+    "published": true,
+    "tags": [
+      "Data Integrity",
+      "AI Governance",
+      "Traceability"
+    ]
+  },
+  {
+    "slug": "ema-annex-22-2026-roadmap",
+    "title": "EMA’s GMP Roadmap Keeps AI Annex 22 in Focus",
+    "summary": "What EMA’s 2026–2028 program and Annex 22 workshop report say about the planned AI guidance—and what remains a proposal.",
+    "category": "Regulatory updates",
+    "date": "2026-12-02",
+    "readingTime": "6 min read",
+    "published": true,
+    "tags": [
+      "EMA",
+      "Annex 22",
+      "GMP"
+    ]
+  },
+  {
+    "slug": "ema-ai-observatory-report-2025",
+    "title": "EMA’s 2025 AI Observatory Report: What QA Teams Can Take From It",
+    "summary": "A practical reading of EMA and HMA’s 2025 report on AI activity, policy, applications, collaboration, and regulatory science.",
+    "category": "Regulatory updates",
+    "date": "2026-12-02",
+    "readingTime": "6 min read",
+    "published": true,
+    "tags": [
+      "EMA",
+      "AI Governance",
+      "Regulatory Intelligence"
+    ]
+  },
+  {
     "slug": "fda-warning-letter-ai-gmp-documents",
     "title": "FDA Warning Letter: Review Controls for AI-Generated GMP Documents",
     "summary": "What FDA’s warning letter says about AI-assisted specifications and procedures, and a practical review workflow for controlled GMP documents.",
