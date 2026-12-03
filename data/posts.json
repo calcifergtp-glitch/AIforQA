@@ -1,5 +1,31 @@
 [
   {
+    "slug": "qa-reviewer-disagreement-ai-output",
+    "title": "When QA Reviewers Disagree on an AI Summary",
+    "summary": "A worked example and decision log for resolving conflicting reviewer interpretations before an AI summary is reused.",
+    "category": "AI Governance",
+    "date": "2026-12-03",
+    "readingTime": "3 min read",
+    "published": true,
+    "tags": [
+      "AI Governance",
+      "Quality Assurance"
+    ]
+  },
+  {
+    "slug": "qa-ai-review-handoff-checklist",
+    "title": "QA Handoff Checklist for AI-Assisted Work",
+    "summary": "A checklist for handing an AI-assisted draft to another QA reviewer with enough context to reproduce the review.",
+    "category": "AI Governance",
+    "date": "2026-12-03",
+    "readingTime": "3 min read",
+    "published": true,
+    "tags": [
+      "AI Governance",
+      "Quality Assurance"
+    ]
+  },
+  {
     "slug": "gmp-batch-record-review-workflow",
     "title": "GMP Batch Record Review: A Step-by-Step Workflow",
     "summary": "A practical human-led batch record review sequence for completeness, discrepancies, supporting records, impact questions, and documented disposition.",
