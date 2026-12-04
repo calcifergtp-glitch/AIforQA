@@ -1,5 +1,19 @@
 [
   {
+    "slug": "gmp-deviation-scope-boundaries",
+    "title": "How to Set Scope Boundaries in a GMP Deviation",
+    "summary": "Use a fictional packaging incident to document the start and end of a deviation, which batches are in scope, and what would expand the review.",
+    "category": "GMP Practice Guides",
+    "date": "2026-12-04",
+    "readingTime": "4 min read",
+    "published": true,
+    "tags": [
+      "GMP",
+      "Deviations",
+      "Impact Assessment"
+    ]
+  },
+  {
     "slug": "qa-reviewer-disagreement-ai-output",
     "title": "When QA Reviewers Disagree on an AI Summary",
     "summary": "A worked example and decision log for resolving conflicting reviewer interpretations before an AI summary is reused.",
