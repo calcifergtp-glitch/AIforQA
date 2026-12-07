@@ -37,5 +37,16 @@
 <p><label for="field-1">Batch and record reference</label><br><textarea id="field-1" rows="3" style="width:100%"></textarea></p><p><label for="field-2">Flag and why it was raised</label><br><textarea id="field-2" rows="3" style="width:100%"></textarea></p><p><label for="field-3">Source records checked</label><br><textarea id="field-3" rows="3" style="width:100%"></textarea></p><p><label for="field-4">Evidence found or still missing</label><br><textarea id="field-4" rows="3" style="width:100%"></textarea></p><p><label for="field-5">Procedure and escalation owner</label><br><textarea id="field-5" rows="3" style="width:100%"></textarea></p><p><label for="field-6">Review decision and rationale</label><br><textarea id="field-6" rows="3" style="width:100%"></textarea></p>
 <button class="btn" type="button" onclick="window.print()">Print or save as PDF</button>
 </form>
+<h2>Practice case: a missing completion timestamp</h2>
+<p>In this fictional case, an exception report flags a blank completion timestamp for a packaging step. Use the entries below to practice separating the tool’s flag from the reviewer’s findings.</p>
+<dl>
+  <dt><strong>Batch and record reference</strong></dt><dd>Training batch PKG-042, packaging record step 7.</dd>
+  <dt><strong>Flag and reason</strong></dt><dd>The exception report shows a blank completion time for step 7.</dd>
+  <dt><strong>Source records checked</strong></dt><dd>Step 7 in the controlled electronic record and the corresponding source-system activity history.</dd>
+  <dt><strong>Evidence or gaps</strong></dt><dd>The activity history records step completion at 14:18. The report does not show that time. The cause of the mismatch remains open.</dd>
+  <dt><strong>Procedure and escalation owner</strong></dt><dd>Route the mismatch to the designated QA reviewer and system owner under the site's approved process. Record the source references and report version.</dd>
+  <dt><strong>Review decision and rationale</strong></dt><dd>Leave the exception open until QA determines whether the difference comes from report logic or a record issue. Document the evidence and who reviewed it.</dd>
+</dl>
+<p>Try it again with the activity history unavailable. Update the evidence field, state what remains unknown, and identify who will obtain the missing record.</p>
 <p>Continue with <a href="/articles/ai-for-batch-record-review-by-exception.html">the worked batch review example</a> or <a href="/tools/ai-audit-trail-review-checklist.html">the audit trail review checklist</a>.</p>
 </div></article></main><script src="/script.js?v=20261202-growth"></script></body></html>
