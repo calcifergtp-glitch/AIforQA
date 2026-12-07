@@ -110,24 +110,15 @@
       <a class="btn ghost" href="AI_Change_Control_Impact_Assessment_Template.pdf" download>Download PDF</a>
     </div>
 
-    <h2>Key Benefits</h2>
-    <ul>
-      <li><strong>Structured evaluation:</strong> Guides teams through a consistent framework for reviewing planned AI-related changes</li>
-      <li><strong>Risk-based:</strong> Supports GMP-aligned classification of changes based on quality, safety, and compliance impact</li>
-      <li><strong>Validation-focused:</strong> Helps identify validation impact comprehensively before implementation</li>
-      <li><strong>Compliance-aware:</strong> Surfaces potential regulatory gaps and notification considerations early</li>
-      <li><strong>Decision-ready:</strong> Supports clear, documented justification for approval, rejection, or escalation</li>
-    </ul>
-
-    <h2>What the Template Covers</h2>
-    <ul>
-      <li>Change classification and categorization</li>
-      <li>Impact on validated state assessment</li>
-      <li>Risk evaluation (patient safety, product quality, data integrity)</li>
-      <li>Regulatory notification requirements</li>
-      <li>Validation and testing requirements</li>
-      <li>Rollback and contingency planning</li>
-    </ul>
+    <h2>Worked example: updating an AI assistant for SOP search</h2>
+    <p>In this fictional case, a team proposes changing how its internal assistant ranks search results. Staff use the assistant to find controlled SOPs, then open the source document in the quality system. Use the example to see how a proposed change becomes a testable assessment in the template.</p>
+    <ol>
+      <li><strong>Describe the change and intended use.</strong> Record the current and proposed ranking versions. Identify the document collection, access settings, and users affected. State that the controlled quality system is the source staff use to confirm the current procedure.</li>
+      <li><strong>Identify what could go wrong.</strong> A newer ranking version could surface a superseded revision or omit the correct SOP when two titles are similar. Record who will verify the available document versions and whether access controls are affected.</li>
+      <li><strong>Define the evidence before running the test.</strong> Include queries for similar titles, a recently superseded SOP, and a procedure that should be unavailable to the test user. For each query, record the expected document and revision or expected denial, the actual result, and the tested configuration. Route unexpected results for review before implementation.</li>
+      <li><strong>Record the decision and follow-up.</strong> Identify the approvers under the site's procedure, the previous configuration to restore if needed, and who will check for outdated or incorrect results after deployment.</li>
+    </ol>
+    <p><strong>Example assessment entry:</strong> “Revision 5 is the expected result for SOP-104. The test returned revision 4 first. The system owner will investigate document version filtering and repeat the affected checks. Implementation remains pending review of the retest evidence.”</p>
 
     <h2>Related Articles</h2>
     <ul>
