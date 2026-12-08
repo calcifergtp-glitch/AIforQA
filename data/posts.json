@@ -1,5 +1,20 @@
 [
   {
+    "slug": "gmp-packaging-deviation-evidence-exercise",
+    "title": "Follow the Missing Cartons: A GMP Deviation Exercise",
+    "summary": "Set your batch scope, uncover a late warehouse record, and revise your impact assessment and CAPA.",
+    "category": "GMP Practice Guides",
+    "date": "2026-12-08",
+    "readingTime": "8 min read",
+    "published": true,
+    "tags": [
+      "GMP",
+      "Deviations",
+      "Impact Assessment",
+      "CAPA"
+    ]
+  },
+  {
     "slug": "gmp-deviation-scope-boundaries",
     "title": "How to Set Scope Boundaries in a GMP Deviation",
     "summary": "Use a fictional packaging incident to document the start and end of a deviation, which batches are in scope, and what would expand the review.",
