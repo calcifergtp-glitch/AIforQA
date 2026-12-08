@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follow the Missing Cartons: A GMP Deviation Exercise • AI for QA</title>
+  <meta name="description" content="Investigate a fictional packaging deviation. Set your initial batch scope, uncover a late warehouse record, and revise your impact assessment and CAPA.">
+  <link rel="canonical" href="https://www.aiforqa.org/articles/gmp-packaging-deviation-evidence-exercise.html">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v=20261202-aq2">
+  <style>
+    details { margin: 1rem 0; padding: .75rem 1rem; border: 1px solid currentColor; border-radius: .5rem; }
+    summary { cursor: pointer; font-weight: 700; }
+    @media print { .topbar, .bg, .skip-link { display: none; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brandMark" aria-hidden="true"></span><span class="brandText">AI for QA</span></a>
+    <nav class="nav" id="mainNav" aria-label="Primary">
+      <a href="/practice-guides.html">QA Guides</a>
+      <a href="/case-studies.html">Case studies</a>
+      <a href="/about.html#contact">About &amp; contact</a>
+    </nav>
+    <div class="actions"><button class="menuBtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button></div>
+  </header>
+  <main class="wrap articleWrap" id="main">
+    <article class="article">
+      <h1 class="articleTitle">Follow the Missing Cartons</h1>
+      <div class="articleContent">
+        <p><strong>Fictional GMP deviation exercise</strong> · Published December 8, 2026</p>
+        <p>A carton check passes at startup. Two hours later, the check fails. The line report says all cartons are accounted for. A late warehouse record will change your investigation. Write down your decision at each stage before opening the worked response.</p>
+
+        <h2>1. Set your initial scope</h2>
+        <ul>
+          <li><strong>E1 · Challenge log:</strong> Line 4 rejects the wrong-carton challenge at 08:00 as expected. At 10:10 it accepts the wrong challenge carton. The operator stops the line.</li>
+          <li><strong>E2 · Batch log:</strong> Batch M-104 ran from 08:20 to 09:05. Batch M-105 ran from 09:20 until the stop. Both used Line 4. The status and physical location of packed units have yet to be verified.</li>
+          <li><strong>E3 · Line summary:</strong> All 600 cartons issued to M-105 are shown as accepted (570), rejected (10), or returned (20). The summary does not identify the current locations of accepted units.</li>
+        </ul>
+        <p>Which batches would you include? What would you ask the warehouse to verify, and what can you conclude from the balanced line count?</p>
+        <details>
+          <summary>Compare your initial scope</summary>
+          <p>Include M-104 and M-105 provisionally because both ran between the last documented passing challenge and the failed challenge. Check that the 08:00 test used the same relevant configuration. Trace where both batches went and have authorized personnel verify containment under the site procedure. The balanced total accounts for quantities in the line summary. It does not establish carton identity or physical location.</p>
+        </details>
+
+        <h2>2. Open the late warehouse record</h2>
+        <details>
+          <summary>Reveal evidence E4</summary>
+          <p><strong>E4 · Warehouse movement log:</strong> At 09:48, a tote of 40 accepted M-105 packs moved to staging lane B. Its destination status still reads “available.” Those 40 packs are already part of the 570 accepted on E3. The status does not establish that the packs shipped.</p>
+          <p>What changes in your assessment? Write one sentence that distinguishes the batch scope from the physical containment scope.</p>
+        </details>
+        <details>
+          <summary>Compare your revised assessment</summary>
+          <p>M-105 was already in batch scope. Add staging lane B and the transferred tote to the containment check. Use 530 at the line and 40 in staging as the expected split, then verify the actual counts and locations against the 570 total. Have the warehouse verify the tote ID, current location, inventory status, and any subsequent movements. Reopen the distribution question if movement records show the tote left controlled staging. Keep M-104 in scope until its independent evidence is reviewed.</p>
+        </details>
+
+        <h2>3. Document the decision in a worksheet</h2>
+        <div class="tableWrap">
+          <table class="table">
+            <caption>Completed training entries for case EX-104</caption>
+            <thead><tr><th scope="col">Item</th><th scope="col">Evidence and conclusion</th><th scope="col">Action and owner</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">M-104</th><td>E1 and E2 place the run inside the provisional window. Carton identity and inventory location remain to be verified.</td><td>Packaging and warehouse trace the units and provide evidence for QA review.</td></tr>
+              <tr><th scope="row">M-105</th><td>E3 balances by quantity. E4 identifies a separate location for 40 of the 570 accepted packs. Identity and later movement remain open.</td><td>Warehouse verifies the tote and movements. QA documents the evidence before disposition.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use the <a href="/tools/gmp-impact-assessment-worksheet.csv" download>blank impact assessment worksheet (CSV)</a> and add a row for the staging tote. Record an owner and a review deadline for each unresolved question.</p>
+
+        <h2>4. Choose the corrective action after testing the cause</h2>
+        <details>
+          <summary>Reveal the engineering test and compare the CAPA decision</summary>
+          <p><strong>E5 · Controlled engineering test:</strong> After restoring a stored Line 4 setup, the carton check is left disabled. Engineering reproduces that behavior in a controlled test using the same software revision. The audit trail shows a restore at 08:12. This supports a configuration failure and prompts a search for other uses of the restore function. It does not establish which cartons were packed.</p>
+          <p><strong>Worked response:</strong> Correct the affected configuration under approved controls. Evaluate a change that prevents production when the identity check is disabled after a restore. Test both a normal restore and a restore that leaves the check disabled. QA should define the effectiveness review population and period before implementation, then verify challenge records after representative restores and investigate any recurrence. Keep the batch assessment separate until identity and movement evidence supports a disposition.</p>
+        </details>
+
+        <h2>Continue the workflow</h2>
+        <ul>
+          <li><a href="/articles/gmp-deviation-scope-boundaries.html">Set and revise deviation scope boundaries</a></li>
+          <li><a href="/articles/gmp-impact-assessment-workflow.html">Write a GMP impact assessment</a></li>
+          <li><a href="/articles/capa-effectiveness-check-workflow.html">Plan a CAPA effectiveness check</a></li>
+        </ul>
+        <p>Regulatory context: <a href="https://www.ecfr.gov/current/title-21/section-211.192">21 CFR 211.192</a> addresses investigation of unexplained discrepancies and specification failures, including relevant related batches and products. The exercise details are fictional. Use your approved procedures and qualified review for actual investigations and disposition.</p>
+        <p><a href="/about.html#contact">About AI for QA and how to report a correction</a></p>
+      </div>
+    </article>
+  </main>
+  <script src="/script.js?v=20261129"></script>
+</body>
+</html>
