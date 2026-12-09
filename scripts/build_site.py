@@ -2,8 +2,9 @@
 import re
 import shutil
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -25,6 +26,44 @@ AD_LOADER = re.compile(
     r'adsbygoogle\.js[^"]*"[^>]*>\s*</script>\s*',
     re.I,
 )
+
+
+SITE = "https://www.aiforqa.org/"
+LINK_ATTRIBUTES = {"a": "href", "link": "href", "img": "src", "script": "src"}
+
+
+class PageLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+
+    def handle_starttag(self, tag, attrs):
+        value = dict(attrs).get(LINK_ATTRIBUTES.get(tag))
+        if value:
+            self.links.append(value)
+
+
+def public_target(output, url):
+    target = unquote(url.path).lstrip("/")
+    if not target or target.endswith("/"):
+        target += "index.html"
+    return output / target
+
+
+def verify_links(output):
+    missing = []
+    for page in sorted(output.rglob("*.html")):
+        relative = page.relative_to(output).as_posix()
+        parser = PageLinks()
+        parser.feed(page.read_text(encoding="utf-8"))
+        for link in parser.links:
+            url = urlsplit(urljoin(SITE + relative, link))
+            if url.hostname not in {"www.aiforqa.org", "aiforqa.org"}:
+                continue
+            if not public_target(output, url).is_file():
+                missing.append(f"{relative} links to missing {url.path}")
+    if missing:
+        raise ValueError("\n".join(missing))
 
 
 def build(output):
@@ -50,11 +89,9 @@ def build(output):
     sitemap = ElementTree.parse(output / "sitemap.xml")
     for loc in sitemap.getroot().findall(".//{*}loc"):
         url = urlsplit(loc.text)
-        target = unquote(url.path).lstrip("/")
-        if target == "" or target.endswith("/"):
-            target += "index.html"
-        if url.hostname != "www.aiforqa.org" or not (output / target).is_file():
+        if url.hostname != "www.aiforqa.org" or not public_target(output, url).is_file():
             raise ValueError(f"Sitemap URL missing from public output: {loc.text}")
+    verify_links(output)
     print(f"Verified public output: {len(paths)} files")
 
 
