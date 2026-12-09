@@ -82,6 +82,8 @@ def build(output):
             html = AD_LOADER.sub("", source.read_text(encoding="utf-8"))
             if "adsbygoogle.js" in html:
                 raise ValueError(f"Unexpected advertising loader: {source.name}")
+            if "googletagmanager.com/gtag/js" in html:
+                raise ValueError(f"Analytics must load through visitor preferences: {source.name}")
             destination.write_text(html, encoding="utf-8")
         else:
             shutil.copyfile(source, destination)
