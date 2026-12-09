@@ -6,6 +6,7 @@
   if(!input||!filter||!status||!results)return;
   const clean=value=>(value||'').toLocaleLowerCase().normalize('NFD');
   let items=[];
+  let incomplete=false;
   function render(item){
     const card=document.createElement('article');card.className='card';
     const meta=document.createElement('div');meta.className='cardMeta';
@@ -19,27 +20,35 @@
   }
   function update(){
     const query=clean(input.value.trim()),kind=filter.value;results.replaceChildren();
-    if(!query){status.textContent=items.length?'Search is ready. Type a word or phrase to find matching articles, tools, and news.':'No searchable resources were found.';return}
-    const terms=query.split(' ').filter(Boolean);
+    if(!query){
+      status.textContent=items.length?'Search is ready. Type a word or phrase to find matching articles, tools, and news.':'No searchable resources were found.';
+      if(incomplete)status.textContent+=' Some resource listings could not load.';
+      return;
+    }
+    const terms=query.split(/\s+/);
     const matches=items.map(item=>{const text=clean([item.title,item.summary,item.category,...(item.tags||[])].join(' '));const title=clean(item.title);const score=terms.reduce((n,term)=>n+(text.includes(term)?(title.includes(term)?3:1):0),0);return{item,score}})
       .filter(x=>x.score&&(kind==='all'||x.item.type===kind)).sort((a,b)=>b.score-a.score||a.item.title.localeCompare(b.item.title));
     matches.forEach(x=>render(x.item));
     status.textContent=matches.length?matches.length+(matches.length===1?' result':' results'):'No matches. Try a shorter or different search term.';
+    if(incomplete)status.textContent+=' Some resource listings could not load.';
   }
   input.value=new URLSearchParams(location.search).get('q')||'';
   input.addEventListener('input',update);filter.addEventListener('change',update);
-  Promise.all([
+  Promise.allSettled([
     fetch('/data/posts.json').then(response=>{if(!response.ok)throw Error('Article list unavailable');return response.json()}),
     fetch('/tools/index.html').then(response=>{if(!response.ok)throw Error('Tool list unavailable');return response.text()}),
-    fetch('/news.html').then(response=>response.ok?response.text():'').catch(()=>'')
-  ]).then(([posts,toolsHtml,newsHtml])=>{
-    items=posts.filter(post=>post.published).map(post=>({type:'article',title:post.title,summary:post.summary||'',category:post.category||'Article',tags:post.tags||[],url:'/articles/'+encodeURIComponent(post.slug)+'.html'}));
-    const doc=new DOMParser().parseFromString(toolsHtml,'text/html');
+    fetch('/news.html').then(response=>{if(!response.ok)throw Error('News list unavailable');return response.text()})
+  ]).then(lists=>{
+    if(lists.every(list=>list.status==='rejected'))throw Error('All listings unavailable');
+    incomplete=lists.some(list=>list.status==='rejected');
+    const [posts,toolsHtml,newsHtml]=lists.map(list=>list.status==='fulfilled'?list.value:null);
+    items=(posts||[]).filter(post=>post.published).map(post=>({type:'article',title:post.title,summary:post.summary||'',category:post.category||'Article',tags:post.tags||[],url:'/articles/'+encodeURIComponent(post.slug)+'.html'}));
+    const doc=new DOMParser().parseFromString(toolsHtml||'','text/html');
     doc.querySelectorAll('.cards .card').forEach(card=>{
       const anchor=card.matches('a[href]')?card:card.querySelector('a[href]');if(!anchor)return;
       items.push({type:'tool',title:card.querySelector('.cardTitle2,h2,h3')?.textContent.trim()||anchor.textContent.trim(),summary:card.querySelector('p')?.textContent.trim()||'',category:card.querySelector('.badge2,.badge')?.textContent.trim()||'Tool',tags:[],url:new URL(anchor.getAttribute('href'),location.origin+'/tools/').pathname});
     });
-    const news = new DOMParser().parseFromString(newsHtml, 'text/html');
+    const news = new DOMParser().parseFromString(newsHtml||'', 'text/html');
     for (const section of news.querySelectorAll('main .articleContent section[aria-labelledby]')) {
       const heading = section.querySelector('h3[id]');
       if (!heading) continue;
