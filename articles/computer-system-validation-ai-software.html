@@ -113,6 +113,10 @@
 <h2>Keep it in a controlled state</h2>
 <p>Set rules for changes to the model, prompts, configuration, source documents, and vendor service. Decide what changes require impact assessment or additional testing. Monitor performance and user-reported errors, and define when to suspend the feature. Keep the version and configuration used for important work identifiable.</p>
 <p>Vendor testing can help, but it does not prove the company’s own configured workflow is suitable. The company should retain enough evidence to explain how the system was assessed and why it is fit for its intended use.</p>
+<h2>Trace one workflow from input to controlled record</h2>
+<p><strong>Fictional walkthrough.</strong> A configured assistant drafts a deviation summary from an approved source library. Pick one draft and trace the source revision, user access, reviewer approval, and final record as a single chain.</p>
+<ol><li><strong>Access:</strong> Run the workflow under the intended user role and check that the assistant cannot retrieve a source restricted to another role.</li><li><strong>Handoff:</strong> Submit a draft with a missing source reference and check that the configured workflow routes it back for review before it reaches the controlled record.</li><li><strong>Reconstruction:</strong> Retrieve the saved record and show which source revision, configuration and reviewer decision applied at the time.</li></ol>
+<p>Keep that trace with the system evidence. Use the <a href="/articles/validating-ai-systems-pharma.html">AI performance guide</a> for a different question: whether the draft handles difficult inputs consistently.</p>
 <h2>Key takeaway</h2>
 <p>Validate the whole job the AI feature performs in your process: inputs, output, human check, recordkeeping, and system connections. Keep the scope focused on intended use and risk.</p>
 <h2>Sources</h2>

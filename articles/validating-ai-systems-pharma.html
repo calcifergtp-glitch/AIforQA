@@ -107,6 +107,10 @@
 <h2>Control changes and watch performance</h2>
 <p>Some AI services change over time. Treat a new model version, major prompt change, new data source, or changed workflow as a possible system change. Assess its effect before use and perform checks proportional to the risk. If the supplier cannot identify what changed, limit the feature to low-risk work or pause it until the impact can be understood.</p>
 <p>After release, review problems and trends. Set a person who can restrict or turn off the feature. Reassess it when the process, data, or intended use changes. For important decisions, preserve the human review and approval step in the controlled procedure.</p>
+<h2>Build an evaluation set that exposes confident errors</h2>
+<p><strong>Fictional walkthrough.</strong> A drafting assistant summarizes an investigation file. A reviewer prepares three cases and records the expected behavior before running the model.</p>
+<ul><li><strong>Complete evidence:</strong> The draft should preserve the supported conclusion and point to the source.</li><li><strong>Conflicting records:</strong> The draft should carry both accounts forward and make the discrepancy visible.</li><li><strong>Missing evidence:</strong> The draft should state what remains unresolved and route the decision to a reviewer.</li></ul>
+<p>Record failures by case and consequence. An average score can hide the one behavior that matters most, such as asserting a cause where the evidence is incomplete. Use the <a href="/tools/ai-test-case-matrix.html">AI Evaluation Test Case Matrix</a> to capture expected and observed behavior and the <a href="/articles/computer-system-validation-ai-software.html">computer system validation guide</a> to check the configured workflow around the model.</p>
 <h2>Key takeaway</h2>
 <p>AI validation is not a one-time model score. It is evidence that a defined, limited workflow works as intended, plus controls for people, records, changes, and ongoing performance.</p>
 <h2>Sources</h2>
