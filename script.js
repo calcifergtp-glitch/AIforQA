@@ -167,7 +167,7 @@ if (mainNav) {
   topicLabel.appendChild(select);
   var disclosure=document.createElement('p');disclosure.className='feedbackDisclosure';
   var privacyLink=document.createElement('a');privacyLink.href='/privacy-policy.html';privacyLink.textContent='Privacy details';
-  disclosure.append(document.createTextNode('Optional. When you submit, your rating and selected topic are sent to Google Analytics with this page’s URL. No name, email, or written comment is requested. Do not include patient, company, proprietary, or quality-record information. '),privacyLink,document.createTextNode('.'));
+  disclosure.append(document.createTextNode('Optional. If you allow analytics, your rating and selected topic are sent to Google Analytics with this page’s URL. No name, email, or written comment is requested. Do not include patient, company, proprietary, or quality-record information. '),privacyLink,document.createTextNode('.'));
   var submit=document.createElement('button');submit.type='submit';submit.className='btn';submit.textContent='Send optional feedback';
   var status=document.createElement('p');status.className='feedbackStatus';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
   form.append(ratingSet,topicLabel,disclosure,submit,status);card.append(heading,intro,form);section.appendChild(card);main.appendChild(section);
@@ -175,17 +175,27 @@ if (mainNav) {
     event.preventDefault();
     var selected=form.querySelector('input[name="resource_rating"]:checked');
     if(!selected)return;
-    if(typeof window.gtag==='function'){
-      window.gtag('event',kind+'_feedback_'+selected.value);
-      if(select.value)window.gtag('event','reader_topic_'+select.value);
+    if(typeof window.gtag!=='function'){
+      status.replaceChildren('Analytics is off. To send feedback, change your ');
+      var settings=document.createElement('a');
+      settings.href='/cookie-policy.html#analytics-preferences';
+      settings.textContent='analytics preferences';
+      status.append(settings,'.');
+      return;
     }
+    var feedback={resource_type:kind,rating:selected.value};
+    if(select.value)feedback.topic=select.value;
+    window.gtag('event','resource_feedback',feedback);
     form.querySelectorAll('input,select,button').forEach(function(control){control.disabled=true});
-    status.textContent='Thank you. Your choices have been sent to Google Analytics where your browser and privacy settings allow.';
+    status.textContent='Thank you for sharing your feedback.';
   });
   main.addEventListener('click',function(event){
     var link=event.target.closest('a[href]');
     if(link&&link.origin===window.location.origin&&link.pathname!==pathname&&typeof window.gtag==='function'){
-      window.gtag('event',link.hasAttribute('download')?'worksheet_download_click':'related_resource_click');
+      var download=link.hasAttribute('download')||/\.(pdf|docx|csv)$/i.test(link.pathname);
+      var tool=/^\/tools\/(?!index\.html$)[^/]+\.html$/.test(link.pathname);
+      if(download)window.gtag('event','worksheet_download_click',{resource_path:link.pathname});
+      else if(isArticle&&tool)window.gtag('event','guide_to_tool_click',{tool_path:link.pathname});
     }
     var button=event.target.closest('button');
     if(isTool&&button&&/print|save as pdf/i.test(button.textContent||'')&&typeof window.gtag==='function'){
