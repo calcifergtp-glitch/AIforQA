@@ -4,7 +4,9 @@ Use the December 8 Website Quality Transformation Master Plan (A1–A17) and its
 
 ## Release record
 
-December 11, 2026 — Expanded the existing audit trail article with an original two-source exercise, a controlled negative test and a two-row CSV. Inventory row 5 serves a decision about record linkage. Row 52 remains its companion for documenting a review. Preserve both URLs. See the commit and pull request history for deployment evidence. No new URL competes for the guide’s topic.
+December 10, 2026 (America/New_York) — Deployed at 8:14 p.m. EST, December 11 01:14 UTC, via PR #104. Expanded the existing audit trail article with an original two-source exercise, a controlled negative test and a two-row CSV. Inventory row 5 serves a decision about record linkage. Row 52 remains its companion for documenting a review. Preserve both URLs. See the commit and pull request history for deployment evidence. No new URL competes for the guide’s topic.
+
+December 10, 2026 (America/New_York) — Follow-up on discovery and release integrity. Explore links directly to the reconciliation exercise, Articles describes the decision and worksheet, and Tags points readers to term search or guided decisions. The custom public build omitted the linked CSV. The allowlist now includes this exact file. This maintenance pass shares the prior release’s Eastern date.
 
 ## Priorities and editorial queue
 
