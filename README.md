@@ -36,7 +36,7 @@ Static website publishing practical content about artificial intelligence in pha
 1. Create a complete, crawlable page at `/articles/<slug>.html`. Follow the current article template and include a descriptive title, summary, canonical URL, robots directive, references, and Article structured data where appropriate.
 2. Add a visible article card to `articles.html`.
 3. Add or update the article's record in `data/posts.json`, including `slug`, `title`, `summary`, `category`, `date`, `readingTime`, `published`, and relevant `tags`.
-4. Add the canonical article URL to `sitemap.xml`.
+4. Add the canonical article URL to `sitemap.xml`; set or update `lastmod` to the date of the latest substantial page change (not the build or deployment date).
 5. Keep `tags.html` synchronized with published records in `data/posts.json`. Display only topics used by at least two published articles, and make sure each topic's count, section, and links match those records.
 5. If the article has a downloadable companion, place it under `tools/` and link it from the article. Do not add a broken download link.
 
