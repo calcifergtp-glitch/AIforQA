@@ -8,6 +8,8 @@ December 10, 2026 (America/New_York) — Deployed at 8:14 p.m. EST, December 11 
 
 December 10, 2026 (America/New_York) — Follow-up on discovery and release integrity. Explore links directly to the reconciliation exercise, Articles describes the decision and worksheet, and Tags points readers to term search or guided decisions. The custom public build omitted the linked CSV. The allowlist now includes this exact file. This maintenance pass shares the prior release’s Eastern date.
 
+December 10 Eastern — Inventory row 52: the DOCX is for entering evidence and conclusions; the PDF is a tagged print reference. Both previously included a publisher-only appendix. Removed the appendix, repaired the title/section hierarchy and marked the outcome-table header. Verified seven reader-facing tables; all seven Word tables now repeat their header. PDF has five pages, selectable text and a tagged heading hierarchy. No native assistive-technology user test yet. Row 5’s CSV serves a different task: reconcile evidence from two source records.
+
 ## Priorities and editorial queue
 
 1. Branch build verified all 143 public files and internal links. At 320 and 412 CSS pixels, the Articles filter and Explore decision link led to the exercise, Enter opened the answer, and the CSV target contained the two expected samples. Tags jumped to its topic and Search found the guide. Next compare inventory row 52’s downloadable checklist with the exercise worksheet for task distinction and accessibility.
