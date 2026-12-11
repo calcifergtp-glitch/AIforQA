@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = """
 404.html CNAME about.html ads.txt affiliate-disclosure.html articles.html
 best-of.html case-studies.html cookie-policy.html disclaimer.html glossary.html
+downloads/audit-trail-reconciliation.csv
 index.html learn.html news.html post.html practice-guides.html privacy-policy.html
 qa-news.xml references.html resources.html robots.txt script.js search.html
 site-search.js sitemap.xml styles.css tags.html terms-and-conditions.html
