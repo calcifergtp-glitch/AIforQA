@@ -102,6 +102,11 @@ code{
   transition: transform .12s ease, box-shadow .12s ease;
   white-space: nowrap;
 }
+a.btn[download] {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
 .btn:hover{ transform: translateY(-1px); box-shadow: 0 16px 44px rgba(0,229,255,.12); }
 .btn:active{ transform: translateY(0px); }
 .btn.ghost{
