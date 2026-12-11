@@ -49,7 +49,7 @@
   <div class="plannerGrid">
   <form class="plannerForm" id="plannerForm">
     <label for="eventId">Generic event ID</label><input id="eventId" name="eventId" type="text" placeholder="Example: DEV-2026-014" autocomplete="off">
-    <label for="eventType">Event area</label><select id="eventType" name="eventType"><option>Process or procedure</option><option>Equipment or utility</option><option>Documentation or data integrity</option><option>Material or supplier</option><option>Environmental monitoring</option><option>Training or human factors</option><option>Other / not yet known</option></select>
+    <label for="eventType">Event area</label><select id="eventType" name="eventType"><option>Not specified</option><option>Process or procedure</option><option>Equipment or utility</option><option>Documentation or data integrity</option><option>Material or supplier</option><option>Environmental monitoring</option><option>Training or human factors</option><option>Other / not yet known</option></select>
     <label for="eventSummary">Short neutral description (generic only)</label><textarea id="eventSummary" name="eventSummary" placeholder="What was expected, and what was observed? Keep the wording factual."></textarea>
     <label for="owner">Investigation owner (role only)</label><input id="owner" name="owner" type="text" placeholder="Example: QA investigator" autocomplete="off">
     <fieldset><legend>Evidence reviewed or located</legend>
@@ -74,10 +74,10 @@
     <div class="plannerActions"><button class="btn" type="submit">Build my summary</button><button class="btn ghost" type="reset">Clear entries</button></div>
   </form>
   <section class="plannerOutput" aria-labelledby="outputTitle">
-    <h2 id="outputTitle">Your planning summary</h2>
+    <h2 tabindex="-1" id="outputTitle">Your planning summary</h2>
     <p id="outputStatus" aria-live="polite">Complete the fields that apply, then build a summary.</p>
     <pre id="summaryOutput">Your summary will appear here.</pre>
-    <div class="plannerActions"><button class="btn ghost" type="button" id="copySummary" disabled>Copy summary</button><button class="btn ghost" type="button" id="printSummary">Print / save as PDF</button></div>
+    <div class="plannerActions"><button class="btn ghost" type="button" id="copySummary" disabled>Copy summary</button><button class="btn ghost" type="button" id="printSummary" disabled>Print / save as PDF</button></div>
   </section>
   </div>
   <div class="articleContent">
@@ -119,11 +119,24 @@ form.addEventListener('submit',event=>{
     '',
     'Reminder: This summary does not establish investigation completeness, cause, impact, reportability, or disposition. Verify source records, follow approved procedures, and document decisions in the quality system.'
   ];
-  output.textContent=lines.join('\n');status.textContent='Summary built. Review every item against source evidence and your approved procedure.';copy.disabled=false;
+  output.textContent=lines.join('\n');status.textContent='Summary built. Review every item against source evidence and your approved procedure.';copy.disabled=false; printButton.disabled=false; resultHeading.focus();
 });
-form.addEventListener('reset',()=>{setTimeout(()=>{output.textContent='Your summary will appear here.';status.textContent='Complete the fields that apply, then build a summary.';copy.disabled=true},0)});
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent);status.textContent='Summary copied to clipboard.'}catch(error){status.textContent='Copy was blocked by the browser. Select the summary text and copy it manually.'}});
-document.getElementById('printSummary').addEventListener('click',()=>window.print());
+const printButton = document.getElementById('printSummary');
+const resultHeading = document.getElementById('outputTitle');
+const initialInstructions = status.textContent;
+
+function clearSummary(message) {
+  output.textContent = '';
+  status.textContent = message;
+  copy.disabled = true;
+  printButton.disabled = true;
+}
+form.addEventListener('input', () => {
+  if (!printButton.disabled) clearSummary('Entries changed. Build a new summary before copying or printing.');
+});
+form.addEventListener('reset', () => clearSummary(initialInstructions));
+printButton.addEventListener('click', () => window.print());
 </script>
 </body>
 </html>
