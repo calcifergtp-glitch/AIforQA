@@ -34,9 +34,9 @@
 <div class="builderLayout">
 <form class="builderForm" id="investigationForm">
 <label for="eventId">Generic event ID (no batch or patient details)</label><input id="eventId" name="eventId" placeholder="Example: LAB-2026-014">
-<label for="resultType">What kind of signal is being reviewed?</label><select id="resultType" name="resultType"><option>OOS result</option><option>OOT signal</option><option>Potential laboratory discrepancy</option><option>Not yet determined</option></select>
-<label for="stage">What stage is the review at?</label><select id="stage" name="stage"><option>Initial laboratory review</option><option>Expanded investigation</option><option>Trend review</option><option>Planning only</option></select>
-<label for="aiTask">What limited task might AI support?</label><select id="aiTask" name="aiTask"><option>Organize a chronology from approved records</option><option>Check a packet for expected document types</option><option>Draft a neutral summary with source links</option><option>List unanswered questions for reviewers</option><option>Other / not decided</option></select>
+<label for="resultType">What kind of signal is being reviewed?</label><select id="resultType" name="resultType"><option>Not specified</option><option>OOS result</option><option>OOT signal</option><option>Potential laboratory discrepancy</option><option>Not yet determined</option></select>
+<label for="stage">What stage is the review at?</label><select id="stage" name="stage"><option>Not specified</option><option>Initial laboratory review</option><option>Expanded investigation</option><option>Trend review</option><option>Planning only</option></select>
+<label for="aiTask">What limited task might AI support?</label><select id="aiTask" name="aiTask"><option>Not specified</option><option>Organize a chronology from approved records</option><option>Check a packet for expected document types</option><option>Draft a neutral summary with source links</option><option>List unanswered questions for reviewers</option><option>Other / not decided</option></select>
 <label for="facts">Brief, generic facts already confirmed</label><textarea id="facts" name="facts" placeholder="Use a short summary with no confidential or personal information"></textarea>
 <label for="questions">Open questions the human team still needs to answer</label><textarea id="questions" name="questions" placeholder="Separate unknowns from established facts"></textarea>
 <fieldset><legend>Evidence a reviewer should consider</legend>
@@ -58,7 +58,7 @@
 <label for="nextStep">What is the next action under the approved procedure?</label><textarea id="nextStep" name="nextStep" placeholder="Record the next review step; do not decide invalidation or disposition here"></textarea>
 <div class="builderActions"><button class="btn" type="submit">Build planning summary</button><button class="btn ghost" type="button" id="clearInvestigation">Clear entries</button></div>
 </form>
-<section class="builderOutput" aria-labelledby="outputHeading"><h2 id="outputHeading">Planning summary</h2><p id="outputIntro">Fill in the form and choose “Build planning summary.”</p><pre id="investigationOutput" aria-live="polite"></pre><div class="builderActions"><button class="btn ghost" type="button" id="copyInvestigation" disabled>Copy summary</button><button class="btn ghost" type="button" id="printInvestigation">Print / save as PDF</button></div></section>
+<section class="builderOutput" aria-labelledby="outputHeading"><h2 tabindex="-1" id="outputHeading">Planning summary</h2><p id="outputIntro">Fill in the form and choose “Build planning summary.”</p><pre id="investigationOutput" aria-live="polite"></pre><div class="builderActions"><button class="btn ghost" type="button" id="copyInvestigation" disabled>Copy summary</button><button class="btn ghost" type="button" id="printInvestigation" disabled>Print / save as PDF</button></div></section>
 </div>
 <h2>Decision boundary</h2>
 <p>AI may help organize evidence and suggest questions. It must not decide whether to invalidate an original result, choose retesting or resampling, assign root cause, determine product impact, or disposition a batch. Follow applicable regulations and approved procedures; authorized people make and document those decisions.</p>
@@ -97,10 +97,24 @@ form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())
 'Next step under approved procedure: '+(d.get('nextStep')||'Not provided'),
 '',
 'BOUNDARY: This worksheet does not analyze results, invalidate data, select retests, assign cause, determine product impact, or disposition a batch. Qualified people follow approved procedures and make the quality decision.'
-];output.textContent=lines.join('\n');intro.textContent='Review, correct, and verify this planning summary before using it.';copy.disabled=false});
-document.getElementById('clearInvestigation').addEventListener('click',()=>{form.reset();output.textContent='';intro.textContent='Fill in the form and choose “Build planning summary.”';copy.disabled=true});
+];output.textContent=lines.join('\n');intro.textContent='Review, correct, and verify this planning summary before using it.';copy.disabled=false; printButton.disabled=false; resultHeading.focus();});
+document.getElementById('clearInvestigation').addEventListener('click', () => form.reset());
 copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(output.textContent);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy summary',1400)}catch{intro.textContent='Copy is unavailable here. Select the summary text and copy it manually.'}});
-document.getElementById('printInvestigation').addEventListener('click',()=>window.print());
+const printButton = document.getElementById('printInvestigation');
+const resultHeading = document.getElementById('outputHeading');
+const initialInstructions = intro.textContent;
+
+function clearSummary(message) {
+  output.textContent = '';
+  intro.textContent = message;
+  copy.disabled = true;
+  printButton.disabled = true;
+}
+form.addEventListener('input', () => {
+  if (!printButton.disabled) clearSummary('Entries changed. Build a new summary before copying or printing.');
+});
+form.addEventListener('reset', () => clearSummary(initialInstructions));
+printButton.addEventListener('click', () => window.print());
 </script>
 </body>
 </html>
