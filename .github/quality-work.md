@@ -45,6 +45,11 @@ Reconciled inventory rows 77–80 and the final URL row 84 against the unchanged
 
 No baseline CSV changes. The three worksheet interaction checks are retained as functional evidence, not treated as print acceptance. Next test: with a working renderer, print blank and long-filled examples for rows 77–80 and inspect labels, values, writing space, and page breaks. Separately, recheck PR #126's head and run its exact build/link checks at the Dec 13 Eastern release gate. Overall implementation estimate remains approximately 40%; no full-register rescore.
 
+
+### Reader path check — December 12, 2026
+
+Supplier-evidence journey checked against current main (4a9058ee721797c0b3aadb9ab8a363c37bc066c9) and fresh production HTTP responses. The Articles index card for “Assessing AI Service Providers for GMP Use” exposes the article title, due-diligence summary, and “Open article” link; both index and article returned HTTP 200. In the article, “A practical first step” asks for a one-page scoping record covering intended use, information, impact, human reviewer, record impact, provider contacts, and open questions. There is no inline tool link in the body, but its Tools navigation leads to the Tools index, where the AI Use-Case Scoping Builder is described as organizing intended use, information, possible impact, and oversight questions. That tool and the GMP AI Risk Assessment Template both returned HTTP 200; the latter is a sensible follow-on for documenting risk questions and controls. This route is clear enough without an index promotion or extra link. Evidence is direct HTTP plus source/href inspection, not a browser-click or interactive tool test. No site change; PR #126 remains draft for the Dec 13 Eastern gate.
+
 ## Priorities and editorial queue
 
 1. Branch build verified all 143 public files and internal links. At 320 and 412 CSS pixels, the Articles filter and Explore decision link led to the exercise, Enter opened the answer, and the CSV target contained the two expected samples. Tags jumped to its topic and Search found the guide. Inventory row 52 reviewed in PR #106.
