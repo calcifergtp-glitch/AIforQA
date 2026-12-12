@@ -60,3 +60,27 @@ Supplier-evidence journey checked against current main (4a9058ee721797c0b3aadb9a
 6. Keep A4/A5 open. The readiness gate requires original decision support on candidate content pages, accessible working navigation, evidence of editorial review, appropriate placement exclusions and verified consent by applicable region. Keep ads paused and the review on hold. Google decides approval. Test analytics without sending production events. Compare GA4 separately before and after December 9.
 
 Policy basis: [AdSense page readiness](https://support.google.com/adsense/answer/7299563) and [Publisher inventory policy](https://support.google.com/publisherpolicies/answer/11112688).
+
+### A4 AdSense surface preflight — December 12, 2026
+
+This is a conservative template proposal, not an account-setting report or a determination that any URL is approved for ads. A1's 85-URL inventory still requires human URL-level dispositions. Google's current guidance says sites need valuable content, good user experience and navigation; its publisher policy does not allow Google-served ads on screens used for navigation or other behavioral purposes, or on screens without publisher content/with low-value content. Do not impose a minimum URL, article, traffic or word-count threshold.
+
+| Template / representative URL | Conservative proposal | Evidence and boundary |
+|---|---|---|
+| Editorial article — https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html | Review later as a content-page candidate; determine value and placement page by page. | The page has original instructional prose, a fictional reconciliation exercise, a worked answer and a worksheet link. This is not blanket eligibility for all articles. |
+| Directory/navigation — https://www.aiforqa.org/articles.html; https://www.aiforqa.org/tags.html; https://www.aiforqa.org/learn.html; https://www.aiforqa.org/tools/index.html | Exclude conservatively from ad placements. | These pages primarily route readers to other resources. Their presence in the sitemap or usefulness as navigation does not make them ad inventory. |
+| Search/action — https://www.aiforqa.org/search.html | Exclude. | Live text extraction on Dec. 12 shows a search input, resource-type filter, loading/results region, and says search runs in the browser against public listings. Current main source has no AdSense publisher meta tag or loader on this page. This is a navigation/action screen. |
+| Interactive workflow — https://www.aiforqa.org/tools/ai-use-case-scoping-builder.html | Exclude conservatively pending separate review; this is an internal reader-protection choice, not a claim that Google categorically bans every tool page. | Current main describes a browser-based planning tool with form, build/clear actions and generated summary; it cautions that output is not an approval or compliance decision. Keep ads away from the controls and task output. |
+| Legal / policy utility — https://www.aiforqa.org/privacy-policy.html; https://www.aiforqa.org/cookie-policy.html; https://www.aiforqa.org/affiliate-disclosure.html | Exclude conservatively. | These pages serve policy/disclosure tasks rather than the editorial content visitors came to read. |
+| Reference library — https://www.aiforqa.org/references.html | Ambiguous; review the actual page and placement separately. | It curates primary-source links with explanatory text; do not assume either that a source index is original editorial content or that it is automatically disallowed. |
+| Static worksheet download — https://www.aiforqa.org/downloads/audit-trail-reconciliation.csv | Exclude; no HTML ad-placement surface. | This is a CSV resource linked from an article/tool journey, not an ad-bearing page template. |
+
+Code/source boundary: current main 4ae4b74 includes a build rule in scripts/build_site.py that strips the Google ad loader and raises an error if it remains in emitted HTML. Representative current-main content/directory pages contain the AdSense account meta tag but not the loader; Search and the scoping-builder page have neither. This describes repository build code only. It does not confirm what Auto ads or site-level settings are configured in the AdSense account, and no such account state was accessed or changed.
+
+**Preflight pass criterion before any future ad activation:** classify each inventory URL into a reviewed template and record its proposed eligibility; confirm every Search, directory/navigation, policy/utility, and interactive-action page remains excluded in the actual deployment and any applicable account-level placement configuration; inspect rendered placements on mobile and desktop for individually reviewed content-page candidates so ads do not touch navigation, forms, downloads, or decisions. Reconcile source/build evidence with account configuration without changing settings in this preflight. Because the loader remains paused, actual ad rendering/placement cannot be tested now. No AdSense settings, consent behavior, public site files, or baseline inventory rows changed. Overall implementation estimate remains approximately 40%; no full-register rescore.
+
+Official guidance checked Dec. 12:
+- Google AdSense site readiness: https://support.google.com/adsense/answer/7299563
+- What to do when a site is not ready: https://support.google.com/adsense/answer/12176698
+- Publisher policy for screens without publisher content: https://support.google.com/publisherpolicies/answer/11112688
+
