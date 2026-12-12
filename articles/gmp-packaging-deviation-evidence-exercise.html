@@ -68,11 +68,19 @@
         </div>
         <p>Use the <a href="/tools/gmp-impact-assessment-worksheet.csv" download>blank impact assessment worksheet (CSV)</a> and add a row for the staging tote. Record an owner and a review deadline for each unresolved question.</p>
 
-        <h2>4. Choose the corrective action after testing the cause</h2>
+        <h2>4. Test the cause and choose a corrective action</h2>
         <details>
           <summary>Reveal the engineering test and compare the CAPA decision</summary>
           <p><strong>E5 · Controlled engineering test:</strong> After restoring a stored Line 4 setup, the carton check is left disabled. Engineering reproduces that behavior in a controlled test using the same software revision. The audit trail shows a restore at 08:12. This supports a configuration failure and prompts a search for other uses of the restore function. It does not establish which cartons were packed.</p>
           <p><strong>Worked response:</strong> Correct the affected configuration under approved controls. Evaluate a change that prevents production when the identity check is disabled after a restore. Test both a normal restore and a restore that leaves the check disabled. QA should define the effectiveness review population and period before implementation, then verify challenge records after representative restores and investigate any recurrence. Keep the batch assessment separate until identity and movement evidence supports a disposition.</p>
+        </details>
+
+        <details>
+          <summary>Alternate fictional branch: what if the controlled test does not reproduce the failure?</summary>
+          <p><strong>Alternate E5 result (use this instead of the result above):</strong> Engineering performs a controlled test using the recorded software revision and available setup information. The carton check remains enabled after the restore; the earlier disabled state is not reproduced. The test record does not establish whether the historical setup sequence and state were fully recreated.</p>
+          <p><strong>What can you conclude?</strong> The controlled test did not reproduce the event under the tested conditions. That result does not show that the earlier observed failure did not occur, and it does not establish a cause. Keep the event and configuration evidence in the investigation; do not attribute the discrepancy to operator error or close it solely because of this result.</p>
+          <p><strong>Next evidence to consider (teaching judgment, not a mandated test sequence):</strong> Have qualified engineering and QA compare the test setup and sequence with the 08:12 audit trail and saved Line 4 configuration. Review available event, alarm, setup-change, and restore records. Identify what remains uncertain and what controlled follow-up could distinguish the explanations. Record the rationale, evidence, and limits of each step. Keep the affected-batch assessment separate until identity, count, and movement evidence supports disposition.</p>
+          <p>For covered drug-product packaging records, <a href="https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.192">21 CFR 211.192</a> requires a thorough investigation of an unexplained discrepancy and a written record that includes conclusions and follow-up; it does not prescribe this particular retest sequence. This fictional branch is a teaching aid. Follow approved site procedures.</p>
         </details>
 
         <h2>Continue the workflow</h2>
