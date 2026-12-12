@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Follow the Missing Cartons: A GMP Deviation Exercise • AI for QA</title>
-  <meta name="description" content="Investigate a fictional packaging deviation. Set your initial batch scope, uncover a late warehouse record, and revise your impact assessment and CAPA.">
+  <meta name="description" content="Investigate a fictional packaging deviation. Set batch scope, assess a late record, and decide what to do when a controlled test does not reproduce a suspected failure.">
   <link rel="canonical" href="https://www.aiforqa.org/articles/gmp-packaging-deviation-evidence-exercise.html">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css?v=20261202-aq2">
@@ -29,7 +29,7 @@
     <article class="article">
       <h1 class="articleTitle">Follow the Missing Cartons</h1>
       <div class="articleContent">
-        <p><strong>Fictional GMP deviation exercise</strong> · Published December 8, 2026</p>
+        <p><strong>Fictional GMP deviation exercise</strong> · Published December 8, 2026 · Updated December 13, 2026</p>
         <p>A carton check passes at startup. Two hours later, the check fails. The line report says all cartons are accounted for. A late warehouse record will change your investigation. Write down your decision at each stage before opening the worked response.</p>
 
         <h2>1. Set your initial scope</h2>
@@ -75,7 +75,7 @@
           <p><strong>Worked response:</strong> Correct the affected configuration under approved controls. Evaluate a change that prevents production when the identity check is disabled after a restore. Test both a normal restore and a restore that leaves the check disabled. QA should define the effectiveness review population and period before implementation, then verify challenge records after representative restores and investigate any recurrence. Keep the batch assessment separate until identity and movement evidence supports a disposition.</p>
         </details>
 
-        <details>
+        <details id="non-reproduction-branch">
           <summary>Alternate fictional branch: what if the controlled test does not reproduce the failure?</summary>
           <p><strong>Alternate E5 result (use this instead of the result above):</strong> Engineering performs a controlled test using the recorded software revision and available setup information. The carton check remains enabled after the restore; the earlier disabled state is not reproduced. The test record does not establish whether the historical setup sequence and state were fully recreated.</p>
           <p><strong>Teaching interpretation, not a regulatory conclusion:</strong> The controlled test did not reproduce the event under the tested conditions. That result alone neither shows that the earlier observed failure did not occur nor establishes a cause. For this exercise, keep the event and configuration evidence in the investigation; do not attribute the discrepancy to operator error or close it solely because of this result.</p>
