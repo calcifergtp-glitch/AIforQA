@@ -30,6 +30,21 @@ The original 85-row CSV remains unchanged. Row numbers below are its index value
 
 No consolidation or user-facing defect is supported by this sample. Last established overall implementation estimate remains approximately 40%; no full-register rescore was performed. Next A1 candidates: reconcile baseline rows 30–34, first checking existing validation, calibration, record-review, and impact-workflow evidence so prior work is not repeated; row 33 is the first candidate without a completed disposition identified in these passes.
 
+
+### A1 follow-up — December 12, 2026
+
+Reconciled inventory rows 77–80 and the final URL row 84 against the unchanged 85-URL baseline and prior worksheet evidence. Row 84 is the final inventory URL (the CSV index column runs 0–84). Evidence labels below distinguish fresh direct production checks from earlier interaction testing and unverified print output.
+
+| Baseline row / URL | Reader task and status | Evidence and open check |
+|---|---|---|
+| 77 — https://www.aiforqa.org/tools/ai-output-review-record.html | Keep as a deliberately blank-printable record for documenting an AI output review. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered fictional review values and observed labeled controls. Print-to-PDF/page-break acceptance remains unverified; earlier print UI did not surface a preview. |
+| 78 — https://www.aiforqa.org/tools/ai-test-case-matrix.html | Keep as a blank test-case worksheet for expected behavior, observed result, evidence, finding, and retest. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered fictional test-case values and observed labels/controls. Print-to-PDF/page-break acceptance remains unverified. |
+| 79 — https://www.aiforqa.org/tools/ai-change-impact-planner.html | Keep as a blank impact-planning worksheet for recording a proposed change, risks, review, and pending disposition. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered a fictional supplier-change example and toggled checkboxes. Print-to-PDF/page-break acceptance remains unverified. |
+| 80 — https://www.aiforqa.org/tools/batch-review-exception-worksheet.html | Keep provisionally as a separate worksheet for practicing review of a missing completion timestamp in a batch record; it is not the AI output-review record or the test-case matrix. | Direct production HTTP 200 and page identity confirmed Dec 12; rendered-source inspection found the practice-case heading, six textareas, and a Print button. No runtime entry/keyboard or print-output check is recorded here. |
+| 84 — https://www.aiforqa.org/articles/gmp-packaging-deviation-evidence-exercise.html | Keep and extend. Existing exercise asks the reader to set batch scope, incorporate a late warehouse record, and use it in an impact assessment/CAPA. The missing decision is what to conclude and what evidence to seek when the controlled test does not reproduce the suspected failure. | Direct production HTTP 200 on Dec 12 still shows the original positive-reproduction branch. PR #126 is an unpublished draft alternate: preserve the observed event, leave cause unresolved, compare test conditions with the audit trail/configuration, and identify controlled follow-up evidence. Exact site build and print/rendered placement remain open; do not count it as shipped. |
+
+No baseline CSV changes. The three worksheet interaction checks are retained as functional evidence, not treated as print acceptance. Next test: with a working renderer, print blank and long-filled examples for rows 77–80 and inspect labels, values, writing space, and page breaks. Separately, recheck PR #126's head and run its exact build/link checks at the Dec 13 Eastern release gate. Overall implementation estimate remains approximately 40%; no full-register rescore.
+
 ## Priorities and editorial queue
 
 1. Branch build verified all 143 public files and internal links. At 320 and 412 CSS pixels, the Articles filter and Explore decision link led to the exercise, Enter opened the answer, and the CSV target contained the two expected samples. Tags jumped to its topic and Search found the guide. Inventory row 52 reviewed in PR #106.
