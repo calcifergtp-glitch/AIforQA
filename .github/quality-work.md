@@ -84,3 +84,18 @@ Official guidance checked Dec. 12:
 - What to do when a site is not ready: https://support.google.com/adsense/answer/12176698
 - Publisher policy for screens without publisher content: https://support.google.com/publisherpolicies/answer/11112688
 
+
+
+### A1 closeout evidence — December 13, 2026
+
+This checkpoint adds recent reader-path evidence; it does not mark the 85-URL A1 inventory complete.
+
+- **Audit-trail exercise — PR #129, merged at `a1fc79948a3d4395edbfd289d262dda6b9b8be80`.** Direct production browser/download verification confirmed the fiction labels on Articles, Explore, and beside the article download; the Explore fragment opened the intended reconciliation exercise, and the downloaded CSV remained unchanged. This confirms the labeling and route, not completion of the full URL inventory.
+- **About corrections route — PR #128, merged at `4ae4b74b145d010d547ad33fef7f027321eeb0fd`.** Direct production browser verification confirmed the disclosure explains the public GitHub Issues route, warns against including confidential or patient/company records, and the link reaches the AIforQA repository Issues page. The New issue path reaches GitHub sign-in; no issue was submitted.
+- **Site Search — `https://www.aiforqa.org/search.html`.** In a live browser, an unmatched query displayed the no-results status; keyboard clearing restored the prompt; searching “CAPA” returned results while focus stayed in the search field. This verifies visible feedback and keyboard recovery only. Screen-reader announcement of the changing status was not tested.
+
+**A1 coverage gap:** the acceptance target is a human disposition for each of the 85 inventory URLs, with the requested journey and evidence recorded. The existing register contains selected URL dispositions and release checks, but this checkpoint does not reconcile all 85 rows; completion and an exact remaining count are therefore unverified. Do not interpret these three reader-path checks as 85/85 approval or live testing.
+
+**Next test:** on the Search page, use a screen reader with keyboard-only input to test the same no-results → clear → “CAPA” recovery sequence. Confirm that each status change is announced once, understandable, and does not steal focus. Record the screen reader/browser combination and observed announcement; if it fails, capture the exact DOM/status behavior before proposing a fix. This closes a specific nonvisual recovery gap without repeating the already verified keyboard path.
+
+The overall implementation estimate remains approximately 40%; no full plan rescore was performed. PR #127 remains a documentation-only draft; this update touches only `.github/quality-work.md`. PR #126 remains unpublished pending its Dec 13 Eastern gate, and PR #124 remains draft pending narrow keyboard checks. No analytics, consent, privacy, ad setting, or AdSense review action was taken.
