@@ -86,7 +86,7 @@ Official guidance checked Dec. 12:
 
 
 
-### A1 closeout evidence — December 13, 2026
+### A1 closeout evidence — December 13, 2026 (UTC)
 
 This checkpoint adds recent reader-path evidence; it does not mark the 85-URL A1 inventory complete.
 
