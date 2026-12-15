@@ -215,7 +215,7 @@
   {
     "slug": "gmp-impact-assessment-workflow",
     "title": "How to Write a GMP Impact Assessment: A Practical Workflow",
-    "summary": "A practical method for defining event boundaries, checking affected products and records, documenting evidence, and explaining impact conclusions.",
+    "summary": "Define the affected period and batches after a late change. Work through the GMP impact assessment using event boundaries, affected records, evidence, and a documented conclusion.",
     "category": "GMP Practice Guides",
     "date": "2026-11-28",
     "published": true,
@@ -412,7 +412,7 @@
   {
     "slug": "ai-in-pharmaceutical-complaint-trending-and-signal-detection",
     "title": "AI in Pharmaceutical Complaint Trending and Signal Detection",
-    "summary": "A fictional case shows why possible individual safety concerns need qualified review even when an aggregate quality trend stays below its trigger.",
+    "summary": "A fictional case shows why possible individual safety concerns need qualified review even when an aggregate quality trend stays below its trigger. The guide distinguishes postmarketing reporting for serious, unexpected adverse drug experiences from aggregate complaint trending.",
     "category": "Compliance",
     "date": "2026-05-31",
     "readingTime": "5 min read",
