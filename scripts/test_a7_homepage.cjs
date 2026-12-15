@@ -4,9 +4,11 @@ const http = require('node:http');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
+const testLive = process.argv[2] === '--live';
+const publicSite = 'https://www.aiforqa.org';
 const publicRoot = path.resolve(process.argv[2] || '');
-if (!process.argv[2] || !fs.existsSync(path.join(publicRoot, 'index.html'))) {
-  throw new Error('Pass a built public directory containing index.html');
+if (!testLive && (!process.argv[2] || !fs.existsSync(path.join(publicRoot, 'index.html')))) {
+  throw new Error('Pass --live or a built public directory containing index.html');
 }
 
 const mimeTypes = {
@@ -183,15 +185,15 @@ async function checkMobileMenu(page, width) {
 }
 
 async function main() {
-  await new Promise((resolve, reject) => {
+  if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
     server.listen(0, '127.0.0.1', resolve);
   });
-  const address = server.address();
-  const origin = 'http://127.0.0.1:' + address.port;
-  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
-  console.log('A7 browser: Google Chrome ' + browser.version());
+  const origin = testLive ? publicSite : 'http://127.0.0.1:' + server.address().port;
+  let browser;
   try {
+    browser = await chromium.launch({ headless: true, channel: 'chrome' });
+    console.log('A7 browser: Google Chrome ' + browser.version() + (testLive ? ' (live Pages)' : ' (built Pages)'));
     for (const width of [320, 375, 412, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
       const externalRequests = [];
@@ -205,7 +207,8 @@ async function main() {
       });
 
       const page = await context.newPage();
-      await page.goto(origin + '/', { waitUntil: 'load' });
+      const response = await page.goto(origin + '/', { waitUntil: 'load', timeout: 15000 });
+      assert.ok(response?.ok(), 'homepage HTTP status ' + response?.status());
       await page.waitForTimeout(150);
 
       const metrics = await checkLayout(page, width);
@@ -233,8 +236,8 @@ async function main() {
       await context.close();
     }
   } finally {
-    await browser.close();
-    await new Promise(resolve => server.close(resolve));
+    if (browser) await browser.close();
+    if (server.listening) await new Promise(resolve => server.close(resolve));
   }
 }
 
