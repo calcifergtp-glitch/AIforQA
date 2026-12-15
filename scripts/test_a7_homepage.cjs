@@ -299,7 +299,8 @@ async function checkArticlesPage(context, origin, width) {
     );
 
     const targetPath = '/articles/equipment-calibration-out-of-tolerance-investigation.html';
-    const target = page.locator('[data-article-card][href="' + targetPath + '"]');
+    const targetHref = 'articles/equipment-calibration-out-of-tolerance-investigation.html';
+    const target = page.locator('[data-article-card][href="' + targetHref + '"]');
     assert.equal(await target.isVisible(), true, 'Articles search does not surface the expected calibration guide at ' + width + 'px');
     await page.keyboard.press('Tab');
     assert.equal((await activeElementInfo(page)).articleCategory, true,
@@ -344,7 +345,8 @@ async function checkArticlesPage(context, origin, width) {
     );
     assert.equal(await target.isVisible(), true, 'Articles did not recover after editing the query at ' + width + 'px');
     await assertVisibleFocus(page, 'Articles search input after recovery at ' + width + 'px');
-    assert.equal(await target.getAttribute('href'), targetPath, 'Articles target URL changed at ' + width + 'px');
+    assert.equal(new URL(await target.getAttribute('href'), origin).pathname, targetPath,
+      'Articles target URL changed at ' + width + 'px');
     const navigation = page.waitForNavigation({ waitUntil: 'load', timeout: 15000 });
     await target.click();
     const destinationResponse = await navigation;
