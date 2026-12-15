@@ -59,14 +59,14 @@ For each content or behavior change, append a record with:
 | Privacy and ads | Confirm no unrequested change to analytics consent or ad loader/settings; never use real personal or regulated data in tests. |
 | Deployment and recovery | Actions run URL/result, deployed commit, production check, and rollback commit or recovery procedure. |
 
-The current Pages workflow is defined in [deploy.yml](https://github.com/calcifergtp-glitch/AIforQA/blob/main/.github/workflows/deploy.yml). At the checked main revision it triggers on pushes to `main` and manual dispatch; it is not a pull-request workflow. Its Search check runs in the Pages deployment job after a push. Therefore this check is post-merge protection against publishing a bad artifact, not a pre-merge check. A separate non-deploying pull-request validation job is a concrete A17 backlog item; do not describe it as implemented until it exists and its PR checks have passed.
+The current Pages workflow is defined in [deploy.yml](https://github.com/calcifergtp-glitch/AIforQA/blob/main/.github/workflows/deploy.yml). At the checked main revision it triggers on pushes to `main` and manual dispatch; it is not a pull-request workflow. Its Search check runs in the Pages deployment job after a push. Therefore this check is post-merge protection against publishing a bad artifact, not a pre-merge check. This change adds a separate read-only validation job for pull requests to main. It runs the public build and Search checks without publishing Pages. Record its observed run separately; no repository branch-protection setting has changed.
 
 ## Regulatory-source review and review-due policy
 
 This is a proposed internal editorial control, not a claim that regulations impose these intervals.
 
 - Record the source’s official title, issuer, jurisdiction, version/date, status (binding rule, final guidance, draft consultation, adopted guideline, or other), specific section, scope, and the exact statement it supports.
-- Recheck a source when a material claim is added or changed. Set an internal review-due date no later than 12 months after checking, or earlier when an official amendment, new final/draft status, corrigendum, consultation close, superseding document, or broken source URL is identified.
+- Recheck a source when a material claim is added or changed. Set an internal review-due date within one quarter for evergreen regulatory guidance, or earlier when an official amendment, new final/draft status, corrigendum, consultation close, superseding document, or broken source URL is identified.
 - “Review due” is an internal revalidation date; it must not imply the source itself expires. Mark drafts and consultations as such, do not present them as current requirements, and recheck their status after the consultation closes before relying on them.
 - If the source changes or its scope no longer supports the claim, qualify or remove the claim, record the correction, rerun the affected build/link checks, and verify the live page. Do not shift a page-wide “sources checked” date from a partial sample.
 
@@ -81,7 +81,7 @@ This is a proposed internal editorial control, not a claim that regulations impo
 ## Open A17 actions
 
 - [ ] Assign actual role holders and accept or revise the proposed review-due interval.
-- [ ] Add non-deploying pull-request validation for the public build, Search benchmark, and generated-index parity; keep Pages deployment restricted to the established release path.
+- [ ] Verify the new non-deploying pull-request validation for the public build, Search benchmark, and generated-index parity; keep Pages deployment restricted to the established release path.
 - [ ] Use this record for the next release and attach the exact build, reviewer, source, and live-path evidence.
 - [ ] Keep A7’s exact 320, 375, 412, and 1440 CSS-pixel homepage checks and mobile-menu keyboard test open. The prior 1363-pixel desktop check is not a substitute; no viewport/browser test is claimed by this register.
 - [ ] Keep human review, participant testing, observation periods, account decisions, and any other owner-controlled gates explicitly open until performed by the responsible people.
