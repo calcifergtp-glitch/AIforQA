@@ -117,6 +117,8 @@ def build(output):
             if path.is_file() and path.suffix.lower() in extensions
         )
 
+    # Regenerate the public registry; the checked-in copy serves branch-backed Pages.
+    paths = [source for source in paths if source != ROOT / "data/search-index.json"]
     for source in paths:
         destination = output / source.relative_to(ROOT)
         destination.parent.mkdir(exist_ok=True)
