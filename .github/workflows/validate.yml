@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,10 +27,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 24
-      - name: Install pinned Playwright Chromium
+      - name: Install pinned Playwright client and verify runner Chrome
         run: |
           npm install --prefix "$RUNNER_TEMP/a7-playwright" --no-save --no-package-lock playwright@1.66.0
-          "$RUNNER_TEMP/a7-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          google-chrome --version
       - name: Check homepage reflow and mobile navigation
         env:
           NODE_PATH: ${{ runner.temp }}/a7-playwright/node_modules
