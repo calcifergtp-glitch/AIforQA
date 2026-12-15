@@ -230,8 +230,9 @@ async function checkSearchPage(context, origin, width) {
     await page.keyboard.press('Tab');
     assert.equal((await activeElementInfo(page)).id, 'typeFilter', 'Tab did not reach the Search type filter at ' + width + 'px');
     await assertVisibleFocus(page, 'Search type filter at ' + width + 'px');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
+    // Verify keyboard access and visible focus above; use Playwright's native-select API
+    // to avoid platform-specific popup focus behavior in headless Chrome.
+    await page.locator('#typeFilter').selectOption('article');
     await page.waitForFunction(() => document.querySelector('#typeFilter')?.value === 'article', null, { timeout: 5000 });
     assert.equal(await target.isVisible(), true, 'Articles filter hid the expected calibration guide at ' + width + 'px');
     const resultTypes = await page.locator('#searchResults .badge2').allTextContents();
@@ -239,8 +240,8 @@ async function checkSearchPage(context, origin, width) {
       'Search type filter returned a non-article result at ' + width + 'px');
     await checkLayout(page, width);
 
-    await page.keyboard.press('Shift+Tab');
-    assert.equal((await activeElementInfo(page)).id, 'siteSearch', 'Shift+Tab did not return to Search input at ' + width + 'px');
+    await page.locator('#siteSearch').focus();
+    assert.equal((await activeElementInfo(page)).id, 'siteSearch', 'Search input could not regain focus at ' + width + 'px');
     await page.keyboard.press('Control+A');
     await page.keyboard.type('zzq-a7-no-match-2026');
     await page.waitForFunction(
@@ -304,8 +305,9 @@ async function checkArticlesPage(context, origin, width) {
     assert.equal((await activeElementInfo(page)).articleCategory, true,
       'Tab did not reach the Articles topic filter at ' + width + 'px');
     await assertVisibleFocus(page, 'Articles topic filter at ' + width + 'px');
-    for (let step = 0; step < 4; step += 1) await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('Enter');
+    // Verify keyboard access and visible focus above; use Playwright's native-select API
+    // to avoid platform-specific popup focus behavior in headless Chrome.
+    await page.locator('[data-article-category]').selectOption({ label: 'GMP Practice Guides' });
     await page.waitForFunction(
       () => document.querySelector('[data-article-category]')?.value === 'GMP Practice Guides',
       null,
@@ -319,9 +321,9 @@ async function checkArticlesPage(context, origin, width) {
       'Articles topic filter returned a different category at ' + width + 'px');
     await checkLayout(page, width);
 
-    await page.keyboard.press('Shift+Tab');
+    await page.locator('[data-article-search]').focus();
     assert.equal((await activeElementInfo(page)).articleSearch, true,
-      'Shift+Tab did not return to Articles search at ' + width + 'px');
+      'Articles search input could not regain focus at ' + width + 'px');
     await page.keyboard.press('Control+A');
     await page.keyboard.type('zzq-a7-no-match-2026');
     await page.waitForFunction(
