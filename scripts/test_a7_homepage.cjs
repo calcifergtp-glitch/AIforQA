@@ -58,6 +58,8 @@ function activeElementInfo(page) {
     const style = getComputedStyle(el);
     return {
       id: el.id,
+      articleSearch: el.matches('[data-article-search]'),
+      articleCategory: el.matches('[data-article-category]'),
       href: el.getAttribute('href'),
       text: (el.textContent || '').trim().slice(0, 60),
       outlineStyle: style.outlineStyle,
@@ -184,6 +186,178 @@ async function checkMobileMenu(page, width) {
   await assertVisibleFocus(page, 'mobile menu trigger after Escape at ' + width + 'px');
 }
 
+
+async function checkResponsiveNavigation(page, width, label) {
+  if (width <= 620) {
+    await checkMobileMenu(page, width);
+    return;
+  }
+  assert.equal(await page.locator('#mainNav').isVisible(), true, label + ' desktop nav is hidden');
+  assert.equal(await page.locator('#menuBtn').isVisible(), false, label + ' mobile menu button is visible on desktop');
+  const reachedArticles = await tabUntil(page, info => info.href === 'articles.html');
+  assert.equal(reachedArticles, true, label + ' Tab could not reach the primary Articles link at desktop width');
+  await assertVisibleFocus(page, label + ' primary Articles link at desktop width');
+}
+
+async function checkSearchPage(context, origin, width) {
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(origin + '/search.html', { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Search page HTTP status ' + response?.status());
+    await page.waitForFunction(
+      () => document.querySelector('#searchStatus')?.textContent !== 'Loading the resource list…',
+      null,
+      { timeout: 10000 }
+    );
+    await checkLayout(page, width);
+    await checkResponsiveNavigation(page, width, 'Search');
+
+    const reachedSearch = await tabUntil(page, info => info.id === 'siteSearch');
+    assert.equal(reachedSearch, true, 'Tab could not reach Search input at ' + width + 'px');
+    await assertVisibleFocus(page, 'Search input at ' + width + 'px');
+    await page.keyboard.type('calibration');
+    await page.waitForFunction(
+      () => document.querySelector('#searchStatus')?.textContent?.includes('result'),
+      null,
+      { timeout: 10000 }
+    );
+
+    const targetPath = '/articles/equipment-calibration-out-of-tolerance-investigation.html';
+    const target = page.locator('#searchResults a[href="' + targetPath + '"]').first();
+    assert.equal(await target.isVisible(), true, 'Search does not surface the expected calibration guide at ' + width + 'px');
+    await checkLayout(page, width);
+
+    await page.keyboard.press('Tab');
+    assert.equal((await activeElementInfo(page)).id, 'typeFilter', 'Tab did not reach the Search type filter at ' + width + 'px');
+    await assertVisibleFocus(page, 'Search type filter at ' + width + 'px');
+    // Verify keyboard access and visible focus above; use Playwright's native-select API
+    // to avoid platform-specific popup focus behavior in headless Chrome.
+    await page.locator('#typeFilter').selectOption('article');
+    await page.waitForFunction(() => document.querySelector('#typeFilter')?.value === 'article', null, { timeout: 5000 });
+    assert.equal(await target.isVisible(), true, 'Articles filter hid the expected calibration guide at ' + width + 'px');
+    const resultTypes = await page.locator('#searchResults .badge2').allTextContents();
+    assert.ok(resultTypes.length > 0 && resultTypes.every(type => type === 'Article'),
+      'Search type filter returned a non-article result at ' + width + 'px');
+    await checkLayout(page, width);
+
+    await page.locator('#siteSearch').focus();
+    assert.equal((await activeElementInfo(page)).id, 'siteSearch', 'Search input could not regain focus at ' + width + 'px');
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type('zzq-a7-no-match-2026');
+    await page.waitForFunction(
+      () => document.querySelector('#searchStatus')?.textContent?.startsWith('No matches.'),
+      null,
+      { timeout: 10000 }
+    );
+    assert.equal(await page.locator('#searchResults a').count(), 0, 'Search no-match state retained result links at ' + width + 'px');
+    await checkLayout(page, width);
+
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type('calibration');
+    await page.waitForFunction(
+      () => document.querySelector('#searchStatus')?.textContent?.includes('result'),
+      null,
+      { timeout: 10000 }
+    );
+    assert.equal(await target.isVisible(), true, 'Search did not recover after editing the query at ' + width + 'px');
+    await assertVisibleFocus(page, 'Search input after recovery at ' + width + 'px');
+    const href = await target.getAttribute('href');
+    assert.equal(href, targetPath, 'Search result target changed at ' + width + 'px');
+    const navigation = page.waitForNavigation({ waitUntil: 'load', timeout: 15000 });
+    await target.click();
+    const destinationResponse = await navigation;
+    assert.ok(destinationResponse?.ok(), 'Search result destination HTTP status ' + destinationResponse?.status());
+    assert.equal(new URL(page.url()).pathname, targetPath, 'Search result opened an unexpected destination');
+    console.log('A7 Search ' + width + 'px: layout, keyboard focus, type filter, no-match recovery, and target navigation passed.');
+  } finally {
+    await page.close();
+  }
+}
+
+async function checkArticlesPage(context, origin, width) {
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(origin + '/articles.html', { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Articles page HTTP status ' + response?.status());
+    await page.waitForFunction(
+      () => document.querySelectorAll('[data-article-card]').length > 0 &&
+        document.querySelector('[data-article-status]')?.textContent,
+      null,
+      { timeout: 10000 }
+    );
+    await checkLayout(page, width);
+    await checkResponsiveNavigation(page, width, 'Articles');
+
+    const reachedSearch = await tabUntil(page, info => info.articleSearch);
+    assert.equal(reachedSearch, true, 'Tab could not reach Articles search input at ' + width + 'px');
+    await assertVisibleFocus(page, 'Articles search input at ' + width + 'px');
+    await page.keyboard.type('calibration');
+    await page.waitForFunction(
+      () => document.querySelector('[data-article-status]')?.textContent !== '',
+      null,
+      { timeout: 10000 }
+    );
+
+    const targetPath = '/articles/equipment-calibration-out-of-tolerance-investigation.html';
+    const targetHref = 'articles/equipment-calibration-out-of-tolerance-investigation.html';
+    const target = page.locator('[data-article-card][href="' + targetHref + '"]');
+    assert.equal(await target.isVisible(), true, 'Articles search does not surface the expected calibration guide at ' + width + 'px');
+    await page.keyboard.press('Tab');
+    assert.equal((await activeElementInfo(page)).articleCategory, true,
+      'Tab did not reach the Articles topic filter at ' + width + 'px');
+    await assertVisibleFocus(page, 'Articles topic filter at ' + width + 'px');
+    // Verify keyboard access and visible focus above; use Playwright's native-select API
+    // to avoid platform-specific popup focus behavior in headless Chrome.
+    await page.locator('[data-article-category]').selectOption({ label: 'GMP Practice Guides' });
+    await page.waitForFunction(
+      () => document.querySelector('[data-article-category]')?.value === 'GMP Practice Guides',
+      null,
+      { timeout: 5000 }
+    );
+    assert.equal(await target.isVisible(), true, 'GMP Practice Guides filter hid the expected calibration guide at ' + width + 'px');
+    const visibleCategories = await page.locator('[data-article-card]:visible').evaluateAll(cards =>
+      cards.map(card => card.dataset.category)
+    );
+    assert.ok(visibleCategories.length > 0 && visibleCategories.every(category => category === 'GMP Practice Guides'),
+      'Articles topic filter returned a different category at ' + width + 'px');
+    await checkLayout(page, width);
+
+    await page.locator('[data-article-search]').focus();
+    assert.equal((await activeElementInfo(page)).articleSearch, true,
+      'Articles search input could not regain focus at ' + width + 'px');
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type('zzq-a7-no-match-2026');
+    await page.waitForFunction(
+      () => document.querySelector('[data-article-status]')?.textContent === '0 articles',
+      null,
+      { timeout: 10000 }
+    );
+    assert.equal(await page.locator('[data-article-card]:visible').count(), 0,
+      'Articles no-match state retained cards at ' + width + 'px');
+    await checkLayout(page, width);
+
+    await page.keyboard.press('Control+A');
+    await page.keyboard.type('calibration');
+    await page.waitForFunction(
+      () => document.querySelector('[data-article-status]')?.textContent !== '0 articles',
+      null,
+      { timeout: 10000 }
+    );
+    assert.equal(await target.isVisible(), true, 'Articles did not recover after editing the query at ' + width + 'px');
+    await assertVisibleFocus(page, 'Articles search input after recovery at ' + width + 'px');
+    assert.equal(new URL(await target.getAttribute('href'), origin).pathname, targetPath,
+      'Articles target URL changed at ' + width + 'px');
+    const navigation = page.waitForNavigation({ waitUntil: 'load', timeout: 15000 });
+    await target.click();
+    const destinationResponse = await navigation;
+    assert.ok(destinationResponse?.ok(), 'Articles result destination HTTP status ' + destinationResponse?.status());
+    assert.equal(new URL(page.url()).pathname, targetPath, 'Articles opened an unexpected destination');
+    console.log('A7 Articles ' + width + 'px: layout, keyboard focus, topic filter, no-match recovery, and target navigation passed.');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -222,7 +396,9 @@ async function main() {
         await assertVisibleFocus(page, 'primary Articles link at desktop width');
       }
 
-      assert.deepEqual(externalRequests, [], 'homepage test attempted an external request');
+      await checkSearchPage(context, origin, width);
+      await checkArticlesPage(context, origin, width);
+      assert.deepEqual(externalRequests, [], 'A7 browser suite attempted an external request');
       console.log(
         'A7 viewport ' + width + 'px: layout fits; ' +
         (width <= 620 ? 'mobile menu Tab/Enter/Shift+Tab/Escape and focus checks passed.' :
