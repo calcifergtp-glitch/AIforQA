@@ -2,7 +2,7 @@
 
 **Status: draft internal operating record.** This file records checks against an identified source commit or deployment. It does not certify regulatory compliance, content approval, accessibility conformance, AdSense eligibility, or Google approval. The current A1–A17 implementation estimate remains **44%**, as last established by the work owner; this is not an AdSense approval probability. No full-register rescore was performed for this pass.
 
-**Repository state checked:** `main` at `6211b4deb2ab207d51023e8c3b8d2ffa9ad68564` (Dec 15, 2026).  
+**Repository state checked:** `main` at `0875b9861f56bc911b55bdbe820c831dfeaa53bc` (Dec 15, 2026).  
 **Scope:** internal release evidence and correction handling only. No public page, analytics, consent, advertising, account, or URL changed.
 
 ## Roles to assign for each release
@@ -44,6 +44,19 @@ Record a role, not an assumed person. The project owner can assign a named perso
 - **Test definition:** [scripts/test_search.cjs](https://github.com/calcifergtp-glitch/AIforQA/blob/main/scripts/test_search.cjs) checks 20 fixed first-three destination queries and filters; unique IDs and URLs; no-match status; deep links; partial and malformed data; unavailable-index fallback links; and one fetch of the index only (no query requests). This is source/test-suite evidence; it does not itself establish screen-reader speech or all browser behavior.
 - **Release distinction:** PR #134 is the first comprehensive candidate test/build pass and exposed a deploy-path defect. PR #135 is the corrective deployment. PR #136 is the second comprehensive candidate pass and the first Pages release whose workflow gates deployment on Search regression and index-parity checks. Do not count the earlier successful deployment by itself as a Search acceptance pass.
 
+### Read-only pull-request validation foundation
+
+- **PR #137:** [Docs: add release evidence and correction register](https://github.com/calcifergtp-glitch/AIforQA/pull/137), merged as `0875b9861f56bc911b55bdbe820c831dfeaa53bc`.
+- **Pull-request check:** [run 49597885191](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49597885191) completed successfully. The `validate` job passed “Build and verify public output” and “Verify Search rankings and public-index parity.”
+- **Pages deployment:** [run 49597998450](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49597998450) completed successfully for the merge. This is separate from the pull-request validation.
+### A7 homepage candidate check (draft PR #138)
+
+- **Purpose and scope:** test the built public homepage on loopback in Chromium at 320, 375, 412, and 1440 CSS pixels. The test checks HTML/body and header/main/footer widths, visible element bounds, responsive nav visibility, keyboard focus indicators, and the mobile menu's Tab/Enter/Shift+Tab/Escape path. External requests are blocked; there are no visitor inputs, consent interactions, real analytics events, secrets, or write token.
+- **First run:** [run 49611956652](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49611956652) found 320px document/header overflow to 342px and a main CTA extending to 323px. After the header correction, [run 49614655352](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49614655352) confirmed layout fit at 320px and reproduced keyboard focus remaining on the menu trigger after Enter.
+- **Passing candidate:** [run 49615167354](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49615167354), for draft PR #138, built 145 public files; Search passed 20/20; the browser reported Google Chrome 158.0.8127.88. It passed reflow at all four widths with HTML/body and header/main/footer scroll widths equal to the viewport. At 320/375/412, Tab reached the menu trigger, Enter opened the menu and focused Articles, Tab and Shift+Tab traversed adjacent links, Escape closed it and returned focus to the trigger; visible focus outlines were asserted. At 1440, the desktop nav was visible, the mobile button hidden, and keyboard focus reached Articles visibly.
+- **Candidate corrections:** at widths up to 360px, hide the redundant header “Read Articles” button and allow the standalone scoping CTA to wrap. On keyboard activation, focus the first nav link; retain the existing Escape focus return. These changes were initially tested in draft PR #138.
+- **Limit:** this is browser evidence against a locally built PR artifact, not a production deployment or a physical-device check. Native mobile, screen-reader, and assistive-technology behavior remain untested.
+
 ## Repeatable release record
 
 For each content or behavior change, append a record with:
@@ -59,7 +72,7 @@ For each content or behavior change, append a record with:
 | Privacy and ads | Confirm no unrequested change to analytics consent or ad loader/settings; never use real personal or regulated data in tests. |
 | Deployment and recovery | Actions run URL/result, deployed commit, production check, and rollback commit or recovery procedure. |
 
-The current Pages workflow is defined in [deploy.yml](https://github.com/calcifergtp-glitch/AIforQA/blob/main/.github/workflows/deploy.yml). At the checked main revision it triggers on pushes to `main` and manual dispatch; it is not a pull-request workflow. Its Search check runs in the Pages deployment job after a push. Therefore this check is post-merge protection against publishing a bad artifact, not a pre-merge check. This change adds a separate read-only validation job for pull requests to main. It runs the public build and Search checks without publishing Pages. Record its observed run separately; no repository branch-protection setting has changed.
+The repository has two separate workflows. [validate.yml](https://github.com/calcifergtp-glitch/AIforQA/blob/main/.github/workflows/validate.yml) runs on pull requests targeting `main`, grants only `contents: read`, checks out without persisted credentials, and runs the public build plus Search benchmark/index-parity checks. [deploy.yml](https://github.com/calcifergtp-glitch/AIforQA/blob/main/.github/workflows/deploy.yml) runs for pushes to `main` or manual dispatch and publishes Pages. The PR validation does not deploy. The current PR extends the existing read-only validation with a local Chromium viewport smoke test; the draft's build, Search, and Chromium checks passed in run 49615558071 before the targeted selector review. No repository branch-protection setting was changed.
 
 ## Regulatory-source review and review-due policy
 
@@ -81,8 +94,8 @@ This is a proposed internal editorial control, not a claim that regulations impo
 ## Open A17 actions
 
 - [ ] Assign actual role holders and accept or revise the proposed review-due interval.
-- [ ] Verify the new non-deploying pull-request validation for the public build, Search benchmark, and generated-index parity; keep Pages deployment restricted to the established release path.
+- [ ] Review the A7 browser-test and narrow-layout changes in draft PR #138 before any merge; the passing CI run is candidate evidence, not production verification.
 - [ ] Use this record for the next release and attach the exact build, reviewer, source, and live-path evidence.
-- [ ] Keep A7’s exact 320, 375, 412, and 1440 CSS-pixel homepage checks and mobile-menu keyboard test open. The prior 1363-pixel desktop check is not a substitute; no viewport/browser test is claimed by this register.
+- [ ] After any approved deployment of PR #138, verify production parity. Keep physical mobile-device, native screen-reader, and assistive-technology checks open; the automated Chromium run does not cover them.
 - [ ] Keep human review, participant testing, observation periods, account decisions, and any other owner-controlled gates explicitly open until performed by the responsible people.
 

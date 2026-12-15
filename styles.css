@@ -919,3 +919,15 @@ body{background:var(--bg);line-height:1.62;color:var(--ink)}
   .topbar .actions{ gap: .4rem; }
   .topbar .actions .btn{ padding-inline: .65rem; }
 }
+
+@media (max-width: 360px){
+  .topbar .actions > a.btn[href$="articles.html"]{ display:none; }
+}
+
+@media (max-width: 360px){
+  main [aria-labelledby="toolFeatureHeading"] > .btn{
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}

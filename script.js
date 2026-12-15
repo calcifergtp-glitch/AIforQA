@@ -14,10 +14,16 @@ const menuBtn = document.getElementById('menuBtn');
 const mainNav = document.getElementById('mainNav');
 
 if(menuBtn && mainNav){
-  menuBtn.addEventListener('click', ()=>{
+  menuBtn.addEventListener('click', (event)=>{
     const open = mainNav.classList.toggle('navOpen');
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+
+    // When keyboard activation opens the disclosure, continue focus into its links.
+    if(open && event.detail === 0){
+      const firstLink = mainNav.querySelector('a[href]');
+      if(firstLink) firstLink.focus();
+    }
   });
 
   // Close on outside click
