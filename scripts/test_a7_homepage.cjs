@@ -189,7 +189,8 @@ async function main() {
   });
   const address = server.address();
   const origin = 'http://127.0.0.1:' + address.port;
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({ headless: true, channel: 'chrome' });
+  console.log('A7 browser: Google Chrome ' + browser.version());
   try {
     for (const width of [320, 375, 412, 1440]) {
       const context = await browser.newContext({ viewport: { width, height: 900 } });
