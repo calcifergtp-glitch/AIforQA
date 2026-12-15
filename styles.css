@@ -923,3 +923,11 @@ body{background:var(--bg);line-height:1.62;color:var(--ink)}
 @media (max-width: 360px){
   .topbar .actions > .btn{ display:none; }
 }
+
+@media (max-width: 360px){
+  main .section.tight > .btn{
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
