@@ -9,6 +9,8 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
+from search_index import build_index
+
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_FILES = """
 404.html CNAME about.html ads.txt affiliate-disclosure.html articles.html
@@ -135,7 +137,8 @@ def build(output):
             raise ValueError(f"Sitemap URL missing from public output: {loc.text}")
     verify_links(output)
     verify_article_discovery(output)
-    print(f"Verified public output: {len(paths)} files")
+    build_index(output, SITE)
+    print(f"Verified public output: {len(paths) + 1} files")
 
 
 if __name__ == "__main__":
