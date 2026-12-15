@@ -1,0 +1,26 @@
+name: Validate public site
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and verify public output
+        run: python3 scripts/build_site.py "$RUNNER_TEMP/public"
+      - name: Verify Search rankings and public-index parity
+        run: |
+          node scripts/test_search.cjs "$RUNNER_TEMP/public"
+          if ! cmp -s data/search-index.json "$RUNNER_TEMP/public/data/search-index.json"; then
+            echo "::error::Generated Search index is out of date. Follow the README publishing steps."
+            exit 1
+          fi
