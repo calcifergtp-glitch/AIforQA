@@ -1,7 +1,9 @@
 """Copy public website assets and verify the Pages artifact."""
+import json
 import re
 import shutil
 import sys
+from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
@@ -67,6 +69,43 @@ def verify_links(output):
         raise ValueError("\n".join(missing))
 
 
+class ArticleCards(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.urls = Counter()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and "data-article-card" in attrs:
+            href = attrs.get("href")
+            if not href:
+                raise ValueError("Articles card is missing its link")
+            url = urlsplit(urljoin(SITE + "articles.html", href))
+            if url.hostname != urlsplit(SITE).hostname or url.query or url.fragment:
+                raise ValueError(f"Noncanonical Articles card link: {href}")
+            self.urls[unquote(url.path)] += 1
+
+
+def verify_article_discovery(output):
+    """Keep the static Articles directory in sync with Search's published list."""
+    posts = json.loads((output / "data/posts.json").read_text(encoding="utf-8"))
+    catalog = Counter(
+        f"/articles/{post['slug']}.html" for post in posts if post.get("published")
+    )
+    cards = ArticleCards()
+    cards.feed((output / "articles.html").read_text(encoding="utf-8"))
+    duplicates = sorted({url for counts in (catalog, cards.urls)
+                         for url, count in counts.items() if count > 1})
+    missing = sorted(catalog.keys() - cards.urls.keys())
+    extra = sorted(cards.urls.keys() - catalog.keys())
+    if duplicates or missing or extra:
+        raise ValueError(
+            f"Articles/Search mismatch: missing cards={missing}; "
+            f"cards not in published index={extra}; duplicates={duplicates}"
+        )
+    print(f"Verified Articles/Search parity: {len(catalog)} published articles")
+
+
 def build(output):
     output.mkdir()
     paths = [ROOT / name for name in ROOT_FILES]
@@ -95,6 +134,7 @@ def build(output):
         if url.hostname != "www.aiforqa.org" or not public_target(output, url).is_file():
             raise ValueError(f"Sitemap URL missing from public output: {loc.text}")
     verify_links(output)
+    verify_article_discovery(output)
     print(f"Verified public output: {len(paths)} files")
 
 
