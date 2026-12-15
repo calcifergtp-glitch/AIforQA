@@ -30,6 +30,26 @@ The original 85-row CSV remains unchanged. Row numbers below are its index value
 
 No consolidation or user-facing defect is supported by this sample. Last established overall implementation estimate remains approximately 40%; no full-register rescore was performed. Next A1 candidates: reconcile baseline rows 30–34, first checking existing validation, calibration, record-review, and impact-workflow evidence so prior work is not repeated; row 33 is the first candidate without a completed disposition identified in these passes.
 
+
+### A1 follow-up — December 12, 2026
+
+Reconciled inventory rows 77–80 and the final URL row 84 against the unchanged 85-URL baseline and prior worksheet evidence. Row 84 is the final inventory URL (the CSV index column runs 0–84). Evidence labels below distinguish fresh direct production checks from earlier interaction testing and unverified print output.
+
+| Baseline row / URL | Reader task and status | Evidence and open check |
+|---|---|---|
+| 77 — https://www.aiforqa.org/tools/ai-output-review-record.html | Keep as a deliberately blank-printable record for documenting an AI output review. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered fictional review values and observed labeled controls. Print-to-PDF/page-break acceptance remains unverified; earlier print UI did not surface a preview. |
+| 78 — https://www.aiforqa.org/tools/ai-test-case-matrix.html | Keep as a blank test-case worksheet for expected behavior, observed result, evidence, finding, and retest. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered fictional test-case values and observed labels/controls. Print-to-PDF/page-break acceptance remains unverified. |
+| 79 — https://www.aiforqa.org/tools/ai-change-impact-planner.html | Keep as a blank impact-planning worksheet for recording a proposed change, risks, review, and pending disposition. | Direct production HTTP 200 and page identity confirmed Dec 12. Earlier browser interaction entered a fictional supplier-change example and toggled checkboxes. Print-to-PDF/page-break acceptance remains unverified. |
+| 80 — https://www.aiforqa.org/tools/batch-review-exception-worksheet.html | Keep provisionally as a separate worksheet for practicing review of a missing completion timestamp in a batch record; it is not the AI output-review record or the test-case matrix. | Direct production HTTP 200 and page identity confirmed Dec 12; rendered-source inspection found the practice-case heading, six textareas, and a Print button. No runtime entry/keyboard or print-output check is recorded here. |
+| 84 — https://www.aiforqa.org/articles/gmp-packaging-deviation-evidence-exercise.html | Keep and extend. Existing exercise asks the reader to set batch scope, incorporate a late warehouse record, and use it in an impact assessment/CAPA. The missing decision is what to conclude and what evidence to seek when the controlled test does not reproduce the suspected failure. | Direct production HTTP 200 on Dec 12 still shows the original positive-reproduction branch. PR #126 is an unpublished draft alternate: preserve the observed event, leave cause unresolved, compare test conditions with the audit trail/configuration, and identify controlled follow-up evidence. Exact site build and print/rendered placement remain open; do not count it as shipped. |
+
+No baseline CSV changes. The three worksheet interaction checks are retained as functional evidence, not treated as print acceptance. Next test: with a working renderer, print blank and long-filled examples for rows 77–80 and inspect labels, values, writing space, and page breaks. Separately, recheck PR #126's head and run its exact build/link checks at the Dec 13 Eastern release gate. Overall implementation estimate remains approximately 40%; no full-register rescore.
+
+
+### Reader path check — December 12, 2026
+
+Supplier-evidence journey checked against current main (4a9058ee721797c0b3aadb9ab8a363c37bc066c9) and fresh production HTTP responses. The Articles index card for “Assessing AI Service Providers for GMP Use” exposes the article title, due-diligence summary, and “Open article” link; both index and article returned HTTP 200. In the article, “A practical first step” asks for a one-page scoping record covering intended use, information, impact, human reviewer, record impact, provider contacts, and open questions. There is no inline tool link in the body, but its Tools navigation leads to the Tools index, where the AI Use-Case Scoping Builder is described as organizing intended use, information, possible impact, and oversight questions. That tool and the GMP AI Risk Assessment Template both returned HTTP 200; the latter is a sensible follow-on for documenting risk questions and controls. This route is clear enough without an index promotion or extra link. Evidence is direct HTTP plus source/href inspection, not a browser-click or interactive tool test. No site change; PR #126 remains draft for the Dec 13 Eastern gate.
+
 ## Priorities and editorial queue
 
 1. Branch build verified all 143 public files and internal links. At 320 and 412 CSS pixels, the Articles filter and Explore decision link led to the exercise, Enter opened the answer, and the CSV target contained the two expected samples. Tags jumped to its topic and Search found the guide. Inventory row 52 reviewed in PR #106.
@@ -40,3 +60,42 @@ No consolidation or user-facing defect is supported by this sample. Last establi
 6. Keep A4/A5 open. The readiness gate requires original decision support on candidate content pages, accessible working navigation, evidence of editorial review, appropriate placement exclusions and verified consent by applicable region. Keep ads paused and the review on hold. Google decides approval. Test analytics without sending production events. Compare GA4 separately before and after December 9.
 
 Policy basis: [AdSense page readiness](https://support.google.com/adsense/answer/7299563) and [Publisher inventory policy](https://support.google.com/publisherpolicies/answer/11112688).
+
+### A4 AdSense surface preflight — December 12, 2026
+
+This is a conservative template proposal, not an account-setting report or a determination that any URL is approved for ads. A1's 85-URL inventory still requires human URL-level dispositions. Google's current guidance says sites need valuable content, good user experience and navigation; its publisher policy does not allow Google-served ads on screens used for navigation or other behavioral purposes, or on screens without publisher content/with low-value content. Do not impose a minimum URL, article, traffic or word-count threshold.
+
+| Template / representative URL | Conservative proposal | Evidence and boundary |
+|---|---|---|
+| Editorial article — https://www.aiforqa.org/articles/ai-and-audit-trail-review-data-integrity.html | Review later as a content-page candidate; determine value and placement page by page. | The page has original instructional prose, a fictional reconciliation exercise, a worked answer and a worksheet link. This is not blanket eligibility for all articles. |
+| Directory/navigation — https://www.aiforqa.org/articles.html; https://www.aiforqa.org/tags.html; https://www.aiforqa.org/learn.html; https://www.aiforqa.org/tools/index.html | Exclude conservatively from ad placements. | These pages primarily route readers to other resources. Their presence in the sitemap or usefulness as navigation does not make them ad inventory. |
+| Search/action — https://www.aiforqa.org/search.html | Exclude. | Live text extraction on Dec. 12 shows a search input, resource-type filter, loading/results region, and says search runs in the browser against public listings. Current main source has no AdSense publisher meta tag or loader on this page. This is a navigation/action screen. |
+| Interactive workflow — https://www.aiforqa.org/tools/ai-use-case-scoping-builder.html | Exclude conservatively pending separate review; this is an internal reader-protection choice, not a claim that Google categorically bans every tool page. | Current main describes a browser-based planning tool with form, build/clear actions and generated summary; it cautions that output is not an approval or compliance decision. Keep ads away from the controls and task output. |
+| Legal / policy utility — https://www.aiforqa.org/privacy-policy.html; https://www.aiforqa.org/cookie-policy.html; https://www.aiforqa.org/affiliate-disclosure.html | Exclude conservatively. | These pages serve policy/disclosure tasks rather than the editorial content visitors came to read. |
+| Reference library — https://www.aiforqa.org/references.html | Ambiguous; review the actual page and placement separately. | It curates primary-source links with explanatory text; do not assume either that a source index is original editorial content or that it is automatically disallowed. |
+| Static worksheet download — https://www.aiforqa.org/downloads/audit-trail-reconciliation.csv | Exclude; no HTML ad-placement surface. | This is a CSV resource linked from an article/tool journey, not an ad-bearing page template. |
+
+Code/source boundary: current main 4ae4b74 includes a build rule in scripts/build_site.py that strips the Google ad loader and raises an error if it remains in emitted HTML. Representative current-main content/directory pages contain the AdSense account meta tag but not the loader; Search and the scoping-builder page have neither. This describes repository build code only. It does not confirm what Auto ads or site-level settings are configured in the AdSense account, and no such account state was accessed or changed.
+
+**Preflight pass criterion before any future ad activation:** classify each inventory URL into a reviewed template and record its proposed eligibility; confirm every Search, directory/navigation, policy/utility, and interactive-action page remains excluded in the actual deployment and any applicable account-level placement configuration; inspect rendered placements on mobile and desktop for individually reviewed content-page candidates so ads do not touch navigation, forms, downloads, or decisions. Reconcile source/build evidence with account configuration without changing settings in this preflight. Because the loader remains paused, actual ad rendering/placement cannot be tested now. No AdSense settings, consent behavior, public site files, or baseline inventory rows changed. Overall implementation estimate remains approximately 40%; no full-register rescore.
+
+Official guidance checked Dec. 12:
+- Google AdSense site readiness: https://support.google.com/adsense/answer/7299563
+- What to do when a site is not ready: https://support.google.com/adsense/answer/12176698
+- Publisher policy for screens without publisher content: https://support.google.com/publisherpolicies/answer/11112688
+
+
+
+### A1 closeout evidence — December 13, 2026 (UTC)
+
+This checkpoint adds recent reader-path evidence; it does not mark the 85-URL A1 inventory complete.
+
+- **Audit-trail exercise — PR #129, merged at `a1fc79948a3d4395edbfd289d262dda6b9b8be80`.** Direct production browser/download verification confirmed the fiction labels on Articles, Explore, and beside the article download; the Explore fragment opened the intended reconciliation exercise, and the downloaded CSV remained unchanged. This confirms the labeling and route, not completion of the full URL inventory.
+- **About corrections route — PR #128, merged at `4ae4b74b145d010d547ad33fef7f027321eeb0fd`.** Direct production browser verification confirmed the disclosure explains the public GitHub Issues route, warns against including confidential or patient/company records, and the link reaches the AIforQA repository Issues page. The New issue path reaches GitHub sign-in; no issue was submitted.
+- **Site Search — `https://www.aiforqa.org/search.html`.** In a live browser, an unmatched query displayed the no-results status; keyboard clearing restored the prompt; searching “CAPA” returned results while focus stayed in the search field. This verifies visible feedback and keyboard recovery only. Screen-reader announcement of the changing status was not tested.
+
+**A1 coverage gap:** the acceptance target is a human disposition for each of the 85 inventory URLs, with the requested journey and evidence recorded. The existing register contains selected URL dispositions and release checks, but this checkpoint does not reconcile all 85 rows; completion and an exact remaining count are therefore unverified. Do not interpret these three reader-path checks as 85/85 approval or live testing.
+
+**Next test:** on the Search page, use a screen reader with keyboard-only input to test the same no-results → clear → “CAPA” recovery sequence. Confirm that each status change is announced once, understandable, and does not steal focus. Record the screen reader/browser combination and observed announcement; if it fails, capture the exact DOM/status behavior before proposing a fix. This closes a specific nonvisual recovery gap without repeating the already verified keyboard path.
+
+The overall implementation estimate remains approximately 40%; no full plan rescore was performed. PR #127 remains a documentation-only draft; this update touches only `.github/quality-work.md`. PR #126 remains unpublished pending its Dec 13 Eastern gate, and PR #124 remains draft pending narrow keyboard checks. No analytics, consent, privacy, ad setting, or AdSense review action was taken.
