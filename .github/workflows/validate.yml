@@ -10,7 +10,7 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -24,3 +24,14 @@ jobs:
             echo "::error::Generated Search index is out of date. Follow the README publishing steps."
             exit 1
           fi
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install pinned Playwright Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/a7-playwright" --no-save --no-package-lock playwright@1.66.0
+          "$RUNNER_TEMP/a7-playwright/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Check homepage reflow and mobile navigation
+        env:
+          NODE_PATH: ${{ runner.temp }}/a7-playwright/node_modules
+        run: node scripts/test_a7_homepage.cjs "$RUNNER_TEMP/public"
