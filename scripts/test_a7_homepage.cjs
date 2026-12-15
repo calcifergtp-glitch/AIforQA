@@ -103,6 +103,8 @@ async function checkLayout(page, width) {
         tag: el.tagName.toLowerCase(),
         id: el.id,
         className: typeof el.className === 'string' ? el.className : '',
+        text: (el.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 80),
+        parent: el.parentElement ? (typeof el.parentElement.className === 'string' ? el.parentElement.className : el.parentElement.tagName.toLowerCase()) : '',
         left: Math.round(el.getBoundingClientRect().left),
         right: Math.round(el.getBoundingClientRect().right),
       }))
