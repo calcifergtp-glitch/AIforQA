@@ -32,6 +32,14 @@ jobs:
       - name: Build and verify public output
         run: python3 scripts/build_site.py "$RUNNER_TEMP/public"
 
+      - name: Verify Search rankings and public-index parity
+        run: |
+          node scripts/test_search.cjs "$RUNNER_TEMP/public"
+          if ! cmp -s data/search-index.json "$RUNNER_TEMP/public/data/search-index.json"; then
+            echo "::error::Generated Search index is out of date. Follow the README publishing steps and commit data/search-index.json."
+            exit 1
+          fi
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
         with:

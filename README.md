@@ -40,6 +40,27 @@ Static website publishing practical content about artificial intelligence in pha
 5. Keep `tags.html` synchronized with published records in `data/posts.json`. Display only topics used by at least two published articles, and make sure each topic's count, section, and links match those records.
 5. If the article has a downloadable companion, place it under `tools/` and link it from the article. Do not add a broken download link.
 
+### Refresh and verify Search
+
+When you change the published article list, the Tools directory, or News,
+regenerate the public index from those source files. Do not edit its JSON by
+hand. The copy in Git supports branch-backed Pages builds; the custom Pages
+build regenerates the same bytes to catch stale copies.
+
+```sh
+build_dir="$(mktemp -d)/public"
+python3 scripts/build_site.py "$build_dir"
+node scripts/test_search.cjs "$build_dir"
+cp "$build_dir/data/search-index.json" data/search-index.json
+```
+
+Commit the generated index alongside the source changes. The custom Pages
+workflow checks the 20-query search benchmark, filters and load-failure behavior,
+and compares the committed index with the generated artifact before upload.
+After deployment, open the live Search page and verify one result per content
+type and one empty search. Keep release evidence separate from the public files.
+
+
 ## Publishing a downloadable tool
 
 1. Create a crawlable landing page under `/tools/<slug>.html`.
