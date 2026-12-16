@@ -395,6 +395,48 @@ async function checkChangeImpactPlanner(context, origin, width) {
   }
 }
 
+async function checkPlannerPrint(context, origin) {
+  const page = await context.newPage();
+  const folder = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'aiqa-print-'));
+  const { execFileSync } = require('node:child_process');
+  async function print(name) {
+    const output = path.join(folder, name + '.pdf');
+    await page.pdf({ path: output, format: 'A4', printBackground: true });
+    const opts = { encoding: 'utf8', timeout: 10000 };
+    const info = execFileSync('pdfinfo', [output], opts);
+    const pages = Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
+    assert.ok(pages >= 1 && pages <= 4, name + ': unexpected page count ' + pages);
+    const text = execFileSync('pdftotext', ['-layout', output, '-'], opts).replace(/\s+/g, ' ');
+    for (const label of ['Change reference and date', 'Impacted processes, records, and decisions',
+      'Risks, uncertainties, and evidence needed', 'Disposition under the approved change process']) {
+      assert.ok(text.includes(label), name + ': PDF lost the label ' + label);
+    }
+    assert.ok(!text.includes('Print or save as PDF') && !text.includes('Clear entries'), name + ': PDF included action buttons');
+    return { text, pages };
+  }
+  try {
+    const response = await page.goto(origin + '/tools/ai-change-impact-planner.html', { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Planner print page failed to load');
+    const blank = await print('blank');
+    assert.ok(!blank.text.includes('FIXTURE-IMPACT-01'), 'Blank PDF unexpectedly contained fixture text');
+    await page.locator('.worksheet input[type="text"]').fill('FIXTURE-IMPACT-01');
+    const areas = page.locator('.worksheet textarea');
+    assert.equal(await areas.count(), 9);
+    for (let i = 0; i < 9; i += 1) {
+      await areas.nth(i).fill('Fictional field F0' + (i + 1) + ' retained.');
+    }
+    const filled = await print('filled');
+    assert.ok(filled.text.includes('FIXTURE-IMPACT-01'), 'Filled PDF lost the reference');
+    for (let i = 1; i <= 9; i += 1) {
+      assert.ok(filled.text.includes('Fictional field F0' + i + ' retained.'), 'Filled PDF lost field ' + i);
+    }
+    console.log('Planner print text passed: blank ' + blank.pages + ' pages, filled ' + filled.pages + ' pages, 10 fictional values retained.');
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -436,6 +478,7 @@ async function main() {
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
       if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
+      if (!testLive && width === 1440) await checkPlannerPrint(context, origin);
       assert.deepEqual(externalRequests, [], 'A7 browser suite attempted an external request');
       console.log(
         'A7 viewport ' + width + 'px: layout fits; ' +
