@@ -31,7 +31,11 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/a7-playwright" --no-save --no-package-lock playwright@1.66.0
           google-chrome --version
-      - name: Check homepage reflow and mobile navigation
+      - name: Verify runner PDF utilities
+        run: |
+          pdfinfo -v
+          pdftotext -v
+      - name: Check responsive layout, keyboard interactions, and worksheet PDFs
         env:
           NODE_PATH: ${{ runner.temp }}/a7-playwright/node_modules
         run: node scripts/test_a7_homepage.cjs "$RUNNER_TEMP/public"
