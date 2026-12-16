@@ -29,7 +29,7 @@ Static website publishing practical content about artificial intelligence in pha
 └── .github/workflows/         # GitHub Pages deployment workflow
 ```
 
-`resources.html` is retained as a legacy redirect to `articles.html`; `/pdfs/` and `/posts/` are not current publishing directories. Article PDFs and tool PDF/DOCX downloads currently live under `/tools/`.
+`resources.html` is retained as a legacy redirect to `references.html`; `/pdfs/` and `/posts/` are not current publishing directories. Article PDFs and tool PDF/DOCX downloads currently live under `/tools/`.
 
 ## Adding an article
 
@@ -81,7 +81,7 @@ type and one empty search. Keep release evidence separate from the public files.
 
 - `post.html?p=<slug>` redirects to `/articles/<slug>.html`.
 - `best-of.html` redirects to `/articles.html`.
-- `/resources.html` redirects to `/articles.html`; it is not a resource directory.
+- `/resources.html` redirects to `/references.html`; it is not a resource directory.
 
 Keep legacy redirects only where they preserve useful existing links; do not introduce new links to the legacy route.
 
