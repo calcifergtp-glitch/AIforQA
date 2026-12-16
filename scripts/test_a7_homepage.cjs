@@ -412,6 +412,37 @@ async function checkPlannerPrint(context, origin) {
       assert.ok(text.includes(label), name + ': PDF lost the label ' + label);
     }
     assert.ok(!text.includes('Print or save as PDF') && !text.includes('Clear entries'), name + ': PDF included action buttons');
+    const labels = ['Change reference and date', 'System, supplier, model or release, and configuration',
+      'Change source: supplier notice, incident, monitoring, user request, or other', 'Current approved intended use',
+      'Impacted processes, records, and decisions', 'Risks, uncertainties, and evidence needed',
+      'Testing, review, monitoring, or rollback needed before use', 'Owner, approvers, due dates, and evidence references',
+      'Disposition under the approved change process', 'Post-implementation check and trigger to suspend or escalate'];
+    const perPage = [];
+    for (let i = 1; i <= pages; i += 1) {
+      const subset = ['-f', String(i), '-l', String(i)];
+      const pageText = execFileSync('pdftotext', ['-layout', ...subset, output, '-'], opts).replace(/\s+/g, ' ');
+      const bounds = execFileSync('pdftotext', ['-bbox-layout', ...subset, output, '-'], opts);
+      const height = Number(bounds.match(/<page[^>]*height="([\d.]+)"/)?.[1]);
+      const bottom = Math.max(0, ...Array.from(bounds.matchAll(/<word[^>]*yMax="([\d.]+)"/g), match => Number(match[1])));
+      perPage.push(pageText);
+      const fields = labels.map((label, index) => pageText.includes(label) ? index + 1 : null).filter(Boolean);
+      const ids = [...pageText.matchAll(/FIXTURE-IMPACT-01|F0[1-9]/g)].map(match => match[0]);
+      console.log('Planner PDF ' + name + ' page ' + i + '/' + pages + ': fields ' + fields.join(',') +
+        '; fixtures ' + ids.join(',') + '; last text ' + Math.round(bottom) + '/' + Math.round(height) + 'pt');
+    }
+    for (const [index, label] of labels.entries()) {
+      assert.ok(text.includes(label), name + ': missing label ' + label);
+      if (name === 'filled') {
+        const token = index === 0 ? 'FIXTURE-IMPACT-01' : 'F0' + index;
+        assert.ok(perPage.some(part => part.includes(label) && part.includes(token)),
+          name + ': field ' + (index + 1) + ' label and value are on different pages');
+      }
+    }
+    for (const phrase of ['AI Change Impact Planner', 'Your entries stay in this page',
+      'or approve a regulated activity', 'Assess a supplier model update',
+      'Guiding Principles of Good AI Practice in Drug Development', 'Quality Risk Management']) {
+      assert.ok(text.includes(phrase), name + ': missing explanatory, safety or reference text: ' + phrase);
+    }
     return { text, pages };
   }
   try {
