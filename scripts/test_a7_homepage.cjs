@@ -517,6 +517,38 @@ async function checkTestMatrixPrint(context, origin) {
   }
 }
 
+async function checkDeviationImpactHandoff(context, origin, width) {
+  const page = await context.newPage();
+  const target = '/articles/gmp-impact-assessment-workflow.html';
+  try {
+    const response = await page.goto(origin + '/articles/gmp-deviation-investigation-workflow.html',
+      { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Deviation guide failed to load');
+    const links = page.getByRole('link', { name: 'GMP impact assessment workflow', exact: true });
+    assert.equal(await links.count(), 1, 'Expected one named impact handoff');
+    assert.match(await links.evaluate(el => el.closest('li')?.textContent || ''), /Set the scope and assess impact/);
+    assert.equal(await links.evaluate(el => new URL(el.href).pathname), target);
+    // Existing evidence tables scroll within their own region. Check page width and the new inline link.
+    const fits = await links.evaluate(el => ({
+      page: document.documentElement.scrollWidth <= innerWidth + 1,
+      link: Array.from(el.getClientRects()).every(rect => rect.left >= -1 && rect.right <= innerWidth + 1),
+    }));
+    assert.deepEqual(fits, { page: true, link: true }, 'Impact handoff does not fit at ' + width + 'px');
+    assert.equal(await tabUntil(page, info => info.href === 'gmp-impact-assessment-workflow.html', 60), true,
+      'Tab could not reach the Step 5 impact handoff');
+    await assertVisibleFocus(page, 'Step 5 impact handoff');
+    await Promise.all([
+      page.waitForURL(origin + target, { waitUntil: 'load', timeout: 15000 }),
+      page.keyboard.press('Enter'),
+    ]);
+    assert.equal(await page.getByRole('heading', { level: 1 }).textContent(),
+      'How to Write a GMP Impact Assessment: A Practical Workflow');
+    console.log('Deviation-to-impact keyboard handoff passed at ' + width + 'px.');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -557,6 +589,7 @@ async function main() {
 
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
+      if (width === 320 || width === 1440) await checkDeviationImpactHandoff(context, origin, width);
       if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
       if (!testLive && width === 1440) {
         await checkPlannerPrint(context, origin);
