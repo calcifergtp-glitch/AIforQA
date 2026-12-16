@@ -23,10 +23,10 @@ class SitemapValidationTests(unittest.TestCase):
         self.temp.cleanup()
 
     def sitemap(self, loc=f"{SITE}/"):
-        return ElementTree.fromstring(
+        return ElementTree.ElementTree(ElementTree.fromstring(
             f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
             f'<url><loc>{loc}</loc></url></urlset>'
-        )
+        ))
 
     def test_accepts_directory_index_with_matching_canonical_and_no_robots_meta(self):
         verify_sitemap_pages(self.output, self.sitemap())
