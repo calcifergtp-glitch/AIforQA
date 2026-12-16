@@ -129,7 +129,7 @@ class SitemapPageMetadata(HTMLParser):
                 name == "robots" or name.endswith("bot")
                 or name.startswith("googlebot-") or name.startswith("bingbot-")
             )
-            if is_robots_meta and re.search(r"(?<![\\w-])noindex(?![\\w-])", content, re.I):
+            if is_robots_meta and re.search(r"(?<![\w-])noindex(?![\w-])", content, re.I):
                 self.noindex_directives.append((name, content))
 
 
