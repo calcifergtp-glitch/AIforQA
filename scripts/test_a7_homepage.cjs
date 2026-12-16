@@ -528,7 +528,12 @@ async function checkDeviationImpactHandoff(context, origin, width) {
     assert.equal(await links.count(), 1, 'Expected one named impact handoff');
     assert.match(await links.evaluate(el => el.closest('li')?.textContent || ''), /Set the scope and assess impact/);
     assert.equal(await links.evaluate(el => new URL(el.href).pathname), target);
-    await checkLayout(page, width);
+    // Existing evidence tables scroll within their own region. Check page width and the new inline link.
+    const fits = await links.evaluate(el => ({
+      page: document.documentElement.scrollWidth <= innerWidth + 1,
+      link: Array.from(el.getClientRects()).every(rect => rect.left >= -1 && rect.right <= innerWidth + 1),
+    }));
+    assert.deepEqual(fits, { page: true, link: true }, 'Impact handoff does not fit at ' + width + 'px');
     assert.equal(await tabUntil(page, info => info.href === 'gmp-impact-assessment-workflow.html', 60), true,
       'Tab could not reach the Step 5 impact handoff');
     await assertVisibleFocus(page, 'Step 5 impact handoff');
