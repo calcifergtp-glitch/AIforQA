@@ -438,6 +438,11 @@ async function checkPlannerPrint(context, origin) {
           name + ': field ' + (index + 1) + ' label and value are on different pages');
       }
     }
+    for (const phrase of ['AI Change Impact Planner', 'Your entries stay in this page',
+      'or approve a regulated activity', 'Assess a supplier model update',
+      'Guiding Principles of Good AI Practice in Drug Development', 'Quality Risk Management']) {
+      assert.ok(text.includes(phrase), name + ': missing explanatory, safety or reference text: ' + phrase);
+    }
     return { text, pages };
   }
   try {
