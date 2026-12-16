@@ -468,6 +468,55 @@ async function checkPlannerPrint(context, origin) {
   }
 }
 
+async function checkTestMatrixPrint(context, origin) {
+  const page = await context.newPage();
+  const folder = fs.mkdtempSync(path.join(require('node:os').tmpdir(), 'aiqa-matrix-'));
+  const { execFileSync } = require('node:child_process');
+  const labels = ["System, version, and configuration","Intended task and workflow boundary","Test objective and locally approved acceptance criteria","Reviewer or test owner","Case ID and input reference (do not paste confidential records)","Case type","Expected behavior and basis","Observed output reference and result","Error type, severity, and reviewer finding","Disposition, correction, or retest reference","Data set, environment, and date","Patterns, limitations, unresolved failures, and conclusions","Required approvals and next steps"];
+  const selected = 'Conflicting evidence';
+  const fixture = index => labels[index] === 'Case type' ? selected : 'MATRIX-F' + String(index + 1).padStart(2, '0');
+  async function print(name) {
+    const file = path.join(folder, name + '.pdf');
+    await page.pdf({ path: file, format: 'A4', printBackground: true });
+    const opts = { encoding: 'utf8', timeout: 10000 };
+    const info = execFileSync('pdfinfo', [file], opts);
+    const pages = Number(info.match(/^Pages:\s+(\d+)/m)?.[1]);
+    assert.ok(pages >= 1 && pages <= 6, name + ': unexpected matrix page count ' + pages);
+    const parts = Array.from({ length: pages }, (_, i) => execFileSync('pdftotext',
+      ['-layout', '-f', String(i + 1), '-l', String(i + 1), file, '-'], opts).replace(/\s+/g, ' '));
+    const all = parts.join(' ');
+    for (const phrase of ['AI Evaluation Test Case Matrix', 'Your entries stay in this page',
+      'or approve a regulated activity', 'Test whether the draft preserves uncertainty', 'Quality Risk Management']) {
+      assert.ok(all.includes(phrase), name + ': PDF lost ' + phrase);
+    }
+    assert.ok(!all.includes('Print or save as PDF') && !all.includes('Clear entries'), name + ': PDF printed action buttons');
+    for (const [i, label] of labels.entries()) {
+      assert.ok(parts.some(part => part.includes(label)), name + ': PDF lost the label ' + label);
+      if (name === 'filled') assert.ok(parts.some(part => part.includes(label) && part.includes(fixture(i))),
+        name + ': PDF did not retain value with label ' + label);
+    }
+    return pages;
+  }
+  try {
+    const response = await page.goto(origin + '/tools/ai-test-case-matrix.html', { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Matrix print page failed to load');
+    const blank = await print('blank');
+    const controls = page.locator('.worksheet input[type="text"], .worksheet textarea, .worksheet select');
+    assert.equal(await controls.count(), labels.length);
+    for (const [i, label] of labels.entries()) {
+      const control = controls.nth(i);
+      assert.equal(await control.evaluate(el => el.closest('label').firstChild.textContent.trim()), label);
+      if (label === 'Case type') await control.selectOption({ label: selected });
+      else await control.fill(fixture(i));
+    }
+    const filled = await print('filled');
+    console.log('Matrix PDF passed: blank ' + blank + ' pages; filled ' + filled + ' pages; 13 labels and values retained.');
+  } finally {
+    fs.rmSync(folder, { recursive: true, force: true });
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -509,7 +558,10 @@ async function main() {
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
       if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
-      if (!testLive && width === 1440) await checkPlannerPrint(context, origin);
+      if (!testLive && width === 1440) {
+        await checkPlannerPrint(context, origin);
+        await checkTestMatrixPrint(context, origin);
+      }
       assert.deepEqual(externalRequests, [], 'A7 browser suite attempted an external request');
       console.log(
         'A7 viewport ' + width + 'px: layout fits; ' +
