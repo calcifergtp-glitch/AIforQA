@@ -108,6 +108,62 @@ def verify_article_discovery(output):
     print(f"Verified Articles/Search parity: {len(catalog)} published articles")
 
 
+
+class SitemapPageMetadata(HTMLParser):
+    """Collect indexability metadata for a sitemap HTML page."""
+
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.noindex_directives = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = {key.lower(): value for key, value in attrs}
+        if tag.lower() == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
+            self.canonicals.append(attrs.get("href"))
+
+        if tag.lower() == "meta":
+            name = (attrs.get("name") or "").strip().lower()
+            content = attrs.get("content") or ""
+            is_robots_meta = (
+                name == "robots" or name.endswith("bot")
+                or name.startswith("googlebot-") or name.startswith("bingbot-")
+            )
+            if is_robots_meta and re.search(r"(?<![\w-])noindex(?![\w-])", content, re.I):
+                self.noindex_directives.append((name, content))
+
+
+def verify_sitemap_pages(output, sitemap):
+    """Ensure every listed page exists, self-canonicalizes, and is indexable."""
+    for loc in sitemap.getroot().findall(".//{*}loc"):
+        value = (loc.text or "").strip()
+        url = urlsplit(value)
+        if url.scheme != "https" or url.hostname != "www.aiforqa.org" or url.query or url.fragment:
+            raise ValueError(f"Invalid sitemap page URL: {value}")
+
+        target = public_target(output, url)
+        if not target.is_file():
+            raise ValueError(f"Sitemap URL missing from public output: {value}")
+        if target.suffix.lower() != ".html":
+            raise ValueError(f"Sitemap URL does not resolve to an HTML page: {value}")
+
+        page = SitemapPageMetadata()
+        page.feed(target.read_text(encoding="utf-8"))
+        if len(page.canonicals) != 1:
+            raise ValueError(
+                f"Sitemap page must have exactly one canonical: {value} "
+                f"(found {len(page.canonicals)})"
+            )
+        if page.canonicals[0] != value:
+            raise ValueError(
+                f"Sitemap/canonical mismatch: {value} declares {page.canonicals[0]!r}"
+            )
+        if page.noindex_directives:
+            raise ValueError(
+                f"Sitemap page has a noindex directive: {value} "
+                f"({page.noindex_directives})"
+            )
+
 def build(output):
     output.mkdir()
     paths = [ROOT / name for name in ROOT_FILES]
@@ -133,10 +189,7 @@ def build(output):
             shutil.copyfile(source, destination)
 
     sitemap = ElementTree.parse(output / "sitemap.xml")
-    for loc in sitemap.getroot().findall(".//{*}loc"):
-        url = urlsplit(loc.text)
-        if url.hostname != "www.aiforqa.org" or not public_target(output, url).is_file():
-            raise ValueError(f"Sitemap URL missing from public output: {loc.text}")
+    verify_sitemap_pages(output, sitemap)
     verify_links(output)
     verify_article_discovery(output)
     build_index(output, SITE)
