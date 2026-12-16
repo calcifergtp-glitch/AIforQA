@@ -549,6 +549,39 @@ async function checkDeviationImpactHandoff(context, origin, width) {
   }
 }
 
+async function checkLegacyRoutes(context, origin) {
+  const cases = [
+    ['/best-of.html', '/articles.html'],
+    ['/post.html?p=gmp-deviation-investigation-workflow', '/articles/gmp-deviation-investigation-workflow.html'],
+    ['/post.html', '/articles.html'],
+  ];
+  for (const [entry, destination] of cases) {
+    const page = await context.newPage();
+    try {
+      await page.goto(origin + entry, { waitUntil: 'commit', timeout: 12000 });
+      await page.waitForURL(origin + destination, { waitUntil: 'domcontentloaded', timeout: 12000 });
+      assert.equal(await page.locator('main h1').count(), 1, entry + ' did not reach a content page');
+      assert.equal(await page.locator('head link[rel="canonical"]').getAttribute('href'),
+        'https://www.aiforqa.org' + destination, entry + ' final canonical did not match');
+      console.log('Legacy route ' + entry + ' reached ' + destination);
+    } finally {
+      await page.close();
+    }
+  }
+  const page = await context.newPage();
+  try {
+    await page.goto(origin + '/resources.html', { waitUntil: 'commit', timeout: 12000 });
+    // Observe this route without treating either conflicting documented destination as correct.
+    await page.waitForURL(url => url.origin === origin && url.pathname !== '/resources.html',
+      { waitUntil: 'domcontentloaded', timeout: 4000 }).catch(error => {
+      if (error.name !== 'TimeoutError') throw error;
+    });
+    console.log('Legacy route /resources.html observed destination: ' + new URL(page.url()).pathname);
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -589,6 +622,7 @@ async function main() {
 
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
+      if (width === 1440) await checkLegacyRoutes(context, origin);
       if (width === 320 || width === 1440) await checkDeviationImpactHandoff(context, origin, width);
       if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
       if (!testLive && width === 1440) {
