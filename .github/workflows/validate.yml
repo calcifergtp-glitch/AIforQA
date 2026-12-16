@@ -17,6 +17,8 @@ jobs:
           persist-credentials: false
       - name: Build and verify public output
         run: python3 scripts/build_site.py "$RUNNER_TEMP/public"
+      - name: Test sitemap metadata validation
+        run: python3 scripts/test_sitemap.py
       - name: Verify Search rankings and public-index parity
         run: |
           node scripts/test_search.cjs "$RUNNER_TEMP/public"
