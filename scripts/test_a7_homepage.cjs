@@ -358,6 +358,43 @@ async function checkArticlesPage(context, origin, width) {
   }
 }
 
+async function checkChangeImpactPlanner(context, origin, width) {
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(origin + '/tools/ai-change-impact-planner.html', { waitUntil: 'load', timeout: 15000 });
+    assert.ok(response?.ok(), 'Change Impact Planner HTTP status ' + response?.status());
+    await checkLayout(page, width);
+    const ref = page.getByRole('textbox', { name: 'Change reference and date', exact: true });
+    const system = page.getByRole('textbox', { name: 'System, supplier, model or release, and configuration', exact: true });
+    const flag = page.getByRole('checkbox', { name: 'Intended use, users, or workflow step may change', exact: true });
+    const reset = page.getByRole('button', { name: 'Clear entries', exact: true });
+    async function reach(control, label) {
+      const reached = await tabUntil(page, () => control.evaluate(el => el === document.activeElement));
+      assert.equal(reached, true, 'Tab did not reach ' + label + ' at ' + width + 'px');
+      await assertVisibleFocus(page, label + ' at ' + width + 'px');
+    }
+    await reach(ref, 'Change reference');
+    await page.keyboard.type('CHG-TEST-01');
+    await reach(system, 'System and configuration');
+    await page.keyboard.type('Fictional test configuration');
+    await reach(flag, 'Change scope checkbox');
+    await page.keyboard.press('Space');
+    assert.equal(await ref.inputValue(), 'CHG-TEST-01');
+    assert.equal(await system.inputValue(), 'Fictional test configuration');
+    assert.equal(await flag.isChecked(), true);
+    await reach(reset, 'Clear entries');
+    await page.keyboard.press('Enter');
+    assert.equal(await ref.inputValue(), '');
+    assert.equal(await system.inputValue(), '');
+    assert.equal(await flag.isChecked(), false);
+    assert.equal(await page.getByText('Your entries stay in this page', { exact: false }).isVisible(), true);
+    assert.equal(await page.getByText('or approve a regulated activity', { exact: false }).isVisible(), true);
+    console.log('A17 Change Impact Planner ' + width + 'px: layout, keyboard entry, visible focus and clear passed.');
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   if (!testLive) await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -398,6 +435,7 @@ async function main() {
 
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
+      if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
       assert.deepEqual(externalRequests, [], 'A7 browser suite attempted an external request');
       console.log(
         'A7 viewport ' + width + 'px: layout fits; ' +
