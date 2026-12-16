@@ -1,9 +1,14 @@
 # AIforQA release evidence and correction register
 
-**Status: draft internal operating record.** This file records checks against an identified source commit or deployment. It does not certify regulatory compliance, content approval, accessibility conformance, AdSense eligibility, or Google approval. The current A1–A17 implementation estimate remains **44%**, as last established by the work owner; this is not an AdSense approval probability. No full-register rescore was performed for this pass.
+**Status: draft internal operating record.** This file records checks against an identified source commit or deployment. It does not certify regulatory compliance, content approval, accessibility conformance, AdSense eligibility, or Google approval. The current A1–A17 implementation estimate is **46% (775/1,700)**, as last established by the work owner; this is not an AdSense approval probability. No full-register rescore was performed for this pass.
 
 **Repository state checked:** `main` at `0875b9861f56bc911b55bdbe820c831dfeaa53bc` (Dec 15, 2026).  
 **Scope:** internal release evidence and correction handling only. No public page, analytics, consent, advertising, account, or URL changed.
+
+## Latest verified checkpoint (Dec 15, 2026)
+
+- [PR #143 deployment](https://github.com/calcifergtp-glitch/AIforQA/actions/runs/49697241932) verified the generated registry (52 articles, 17 tools, 7 news) and 21 fixed Search cases before deploy. Chromium smoke checked the live homepage, Search and Articles at 320, 375, 412 and 1440 CSS px.
+- These checks do not verify assistive-technology speech, physical devices, print output, consent configuration, or ad placement. Do not count this as a comprehensive A17 release.
 
 ## Roles to assign for each release
 
