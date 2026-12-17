@@ -568,22 +568,24 @@ async function checkArchiveRetrievalDrill(context, origin, width) {
 
     const log = page.locator('#archive-retrieval-drill + p + p + dl');
     assert.equal(await log.count(), 1, 'Archive drill retrieval log is missing');
-    const entries = await log.evaluate(dl => Array.from(dl.children).map(term => ({
-      term: term.tagName.toLowerCase(),
-      label: term.textContent.trim(),
-      next: term.nextElementSibling?.tagName.toLowerCase() || '',
-      detail: term.nextElementSibling?.textContent.trim() || '',
-    })));
-    assert.deepEqual(entries.map(entry => [entry.term, entry.label, entry.next]), [
-      ['dt', 'Requested', 'dd'],
-      ['dt', 'Retrieved', 'dd'],
-      ['dt', 'Unresolved', 'dd'],
-      ['dt', 'Follow-up', 'dd'],
-      ['dt', 'Retest', 'dd'],
-    ], 'Archive drill terms and definitions are not in the expected reading order');
-    assert.match(entries[1].detail, /approved archive/);
-    assert.match(entries[2].detail, /unverified/);
-    assert.match(entries[4].detail, /second reviewer/);
+    const entries = await log.evaluate(dl => {
+      const children = Array.from(dl.children);
+      return {
+        sequence: children.map(child => child.tagName.toLowerCase()),
+        items: children.filter(child => child.tagName.toLowerCase() === 'dt').map(term => ({
+          label: term.textContent.trim(),
+          detail: term.nextElementSibling?.textContent.trim() || '',
+        })),
+      };
+    });
+    assert.deepEqual(entries.sequence, ['dt', 'dd', 'dt', 'dd', 'dt', 'dd', 'dt', 'dd', 'dt', 'dd'],
+      'Archive drill definitions do not alternate terms and definitions');
+    assert.deepEqual(entries.items.map(entry => entry.label),
+      ['Requested', 'Retrieved', 'Unresolved', 'Follow-up', 'Retest'],
+      'Archive drill terms are not in the expected reading order');
+    assert.match(entries.items[1].detail, /approved archive/);
+    assert.match(entries.items[2].detail, /unverified/);
+    assert.match(entries.items[4].detail, /second reviewer/);
 
     const sources = [
       ['21 CFR 211.180(c)–(d)', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180'],
