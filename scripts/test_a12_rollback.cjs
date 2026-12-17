@@ -22,7 +22,7 @@ let activeRoot = roots.old;
 
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
-  const relative = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).replace(/^\\/+/, '');
+  const relative = pathname === '/' ? 'index.html' : decodeURIComponent(pathname).replace(/^\/+/, '');
   const file = path.resolve(activeRoot, relative);
   if (file !== activeRoot && !file.startsWith(activeRoot + path.sep)) {
     res.writeHead(400, {'cache-control': 'no-store'}).end('Bad path');
@@ -41,12 +41,12 @@ const server = http.createServer((req, res) => {
 });
 
 function getMeta(html) {
-  const tags = html.match(/<link\\b[^>]*>/gi) || [];
-  const canonicalTags = tags.filter(tag => /\\brel=["']canonical["']/i.test(tag));
+  const tags = html.match(/<link\b[^>]*>/gi) || [];
+  const canonicalTags = tags.filter(tag => /\brel=["']canonical["']/i.test(tag));
   const canonical = canonicalTags.length === 1
-    ? canonicalTags[0].match(/\\bhref=["']([^"']+)["']/i)?.[1]
+    ? canonicalTags[0].match(/\bhref=["']([^"']+)["']/i)?.[1]
     : null;
-  const title = html.match(/<title>([\\s\\S]*?)<\\/title>/i)?.[1]?.trim() || null;
+  const title = html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]?.trim() || null;
   return {canonical, title};
 }
 
@@ -88,10 +88,10 @@ async function checkPhase(label, release, expectDrill) {
   assert.equal(getMeta(body).title,
     'GMP Audit Readiness: A Practical Routine for Records and Follow-Up • AI for Pharmaceutical QA',
     label + ' audit-readiness title changed');
-  const anchors = body.match(/\\bid=["']archive-retrieval-drill["']/gi) || [];
+  const anchors = body.match(/\bid=["']archive-retrieval-drill["']/gi) || [];
   assert.equal(anchors.length, expectDrill ? 1 : 0, label + ' archive-drill anchor state');
   if (expectDrill) {
-    assert.match(body, /<h2\\b[^>]*id=["']archive-retrieval-drill["'][^>]*>Try a fictional archive retrieval drill<\\/h2>/i,
+    assert.match(body, /<h2\b[^>]*id=["']archive-retrieval-drill["'][^>]*>Try a fictional archive retrieval drill<\/h2>/i,
       label + ' anchor does not identify the expected drill heading');
   }
 
