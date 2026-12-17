@@ -549,6 +549,62 @@ async function checkDeviationImpactHandoff(context, origin, width) {
   }
 }
 
+async function checkArchiveRetrievalDrill(context, origin, width) {
+  const page = await context.newPage();
+  try {
+    const response = await page.goto(
+      origin + '/articles/gmp-audit-readiness-record-review.html#archive-retrieval-drill',
+      { waitUntil: 'load', timeout: 15000 }
+    );
+    assert.ok(response?.ok(), 'Audit-readiness guide HTTP status ' + response?.status());
+    await checkLayout(page, width);
+
+    const drill = page.locator('#archive-retrieval-drill');
+    assert.equal(await drill.count(), 1, 'Archive retrieval drill fragment is missing or duplicated');
+    assert.equal(await drill.textContent(), 'Try a fictional archive retrieval drill');
+    const heading = page.getByRole('heading', { level: 2, name: 'Try a fictional archive retrieval drill', exact: true });
+    assert.equal(await heading.count(), 1, 'Archive drill heading is not exposed as one level-two heading');
+    assert.equal(new URL(page.url()).hash, '#archive-retrieval-drill');
+
+    const log = page.locator('#archive-retrieval-drill + p + p + dl');
+    assert.equal(await log.count(), 1, 'Archive drill retrieval log is missing');
+    const entries = await log.evaluate(dl => {
+      const children = Array.from(dl.children);
+      return {
+        sequence: children.map(child => child.tagName.toLowerCase()),
+        items: children.filter(child => child.tagName.toLowerCase() === 'dt').map(term => ({
+          label: term.textContent.trim(),
+          detail: term.nextElementSibling?.textContent.trim() || '',
+        })),
+      };
+    });
+    assert.deepEqual(entries.sequence, ['dt', 'dd', 'dt', 'dd', 'dt', 'dd', 'dt', 'dd', 'dt', 'dd'],
+      'Archive drill definitions do not alternate terms and definitions');
+    assert.deepEqual(entries.items.map(entry => entry.label),
+      ['Requested', 'Retrieved', 'Unresolved', 'Follow-up', 'Retest'],
+      'Archive drill terms are not in the expected reading order');
+    assert.match(entries.items[1].detail, /approved archive/);
+    assert.match(entries.items[2].detail, /unverified/);
+    assert.match(entries.items[4].detail, /second reviewer/);
+
+    const sources = [
+      ['21 CFR 211.180(c)–(d)', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.180'],
+      ['21 CFR 211.188(b)(5)', 'https://www.ecfr.gov/current/title-21/chapter-I/subchapter-C/part-211/subpart-J/section-211.188'],
+    ];
+    for (const [label, href] of sources) {
+      const link = page.getByRole('link', { name: label, exact: true });
+      assert.equal(await link.count(), 1, 'Expected one primary-source link: ' + label);
+      assert.equal(await link.getAttribute('href'), href, 'Primary-source target changed: ' + label);
+      const reached = await tabUntil(page, info => info.href === href, 60);
+      assert.equal(reached, true, 'Tab could not reach primary-source link: ' + label + ' at ' + width + 'px');
+      await assertVisibleFocus(page, label + ' at ' + width + 'px');
+    }
+    console.log('A7 archive retrieval drill ' + width + 'px: fragment, heading, definition-list order, and keyboard source links passed.');
+  } finally {
+    await page.close();
+  }
+}
+
 async function checkLegacyRoutes(context, origin) {
   const cases = [
     ['/best-of.html', '/articles.html'],
@@ -622,6 +678,7 @@ async function main() {
 
       await checkSearchPage(context, origin, width);
       await checkArticlesPage(context, origin, width);
+      if (width === 320 || width === 1440) await checkArchiveRetrievalDrill(context, origin, width);
       if (width === 1440) await checkLegacyRoutes(context, origin);
       if (width === 320 || width === 1440) await checkDeviationImpactHandoff(context, origin, width);
       if (width === 320 || width === 1440) await checkChangeImpactPlanner(context, origin, width);
