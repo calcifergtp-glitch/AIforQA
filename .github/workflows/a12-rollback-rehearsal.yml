@@ -1,0 +1,49 @@
+name: A12 isolated rollback rehearsal
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/a12-rollback-rehearsal.yml
+      - scripts/test_a12_rollback.cjs
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-rollback:
+    name: Rehearse old-new-old-new without deployment
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out the test candidate
+        uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+
+      - name: Check out the last pre-drill release
+        uses: actions/checkout@v4
+        with:
+          ref: 3838ebedece6afadedcd600395f7eb96a1d1ad86
+          path: old-source
+          persist-credentials: false
+
+      - name: Check out the archive-drill release
+        uses: actions/checkout@v4
+        with:
+          ref: f983ee4dab9de30b3f329654c9041a7fca451066
+          path: new-source
+          persist-credentials: false
+
+      - name: Build both pinned public artifacts
+        run: |
+          mkdir -p "$RUNNER_TEMP/a12"
+          python3 old-source/scripts/build_site.py "$RUNNER_TEMP/a12/old-public"
+          python3 new-source/scripts/build_site.py "$RUNNER_TEMP/a12/new-public"
+
+      - name: Switch the local public origin old-new-old-new
+        run: |
+          node candidate/scripts/test_a12_rollback.cjs \
+            "$RUNNER_TEMP/a12/old-public" \
+            "$RUNNER_TEMP/a12/new-public"
