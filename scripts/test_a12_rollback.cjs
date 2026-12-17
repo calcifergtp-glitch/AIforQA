@@ -86,7 +86,7 @@ async function checkPhase(label, release, expectDrill) {
   assert.equal(response.status, 200, label + ' audit-readiness route status');
   assert.equal(getMeta(body).canonical, expectedCanonical, label + ' audit-readiness canonical changed');
   assert.equal(getMeta(body).title,
-    'GMP Audit Readiness: A Practical Routine for Records and Follow-Up',
+    'GMP Audit Readiness: A Practical Routine for Records and Follow-Up • AI for Pharmaceutical QA',
     label + ' audit-readiness title changed');
   const anchors = body.match(/\\bid=["']archive-retrieval-drill["']/gi) || [];
   assert.equal(anchors.length, expectDrill ? 1 : 0, label + ' archive-drill anchor state');
