@@ -1,4 +1,5 @@
 """Unit tests for sitemap page metadata validation."""
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,6 +65,28 @@ class SitemapValidationTests(unittest.TestCase):
                     encoding="utf-8",
                 )
                 with self.assertRaisesRegex(ValueError, "noindex directive"):
+                    verify_sitemap_pages(self.output, self.sitemap())
+
+    def test_validates_article_markup(self):
+        markup = {"@type": "Article", "headline": "Quality & review",
+                  "mainEntityOfPage": {"@id": f"{SITE}/"}}
+        for data, error in (
+            (json.dumps(markup), None),
+            ("{", "Invalid JSON-LD"),
+            (json.dumps({**markup, "headline": "Different"}), "visible H1"),
+            (json.dumps({**markup, "mainEntityOfPage": f"{SITE}/about.html"}), "its canonical"),
+        ):
+            with self.subTest(error=error):
+                (self.output / "index.html").write_text(
+                    f'<link rel="canonical" href="{SITE}/">'
+                    f'<script type="application/ld+json">{data}</script>'
+                    '<h1>Quality &amp; <span>review</span></h1>',
+                    encoding="utf-8",
+                )
+                if error:
+                    with self.assertRaisesRegex(ValueError, error):
+                        verify_sitemap_pages(self.output, self.sitemap())
+                else:
                     verify_sitemap_pages(self.output, self.sitemap())
 
 

@@ -116,11 +116,19 @@ class SitemapPageMetadata(HTMLParser):
         super().__init__()
         self.canonicals = []
         self.noindex_directives = []
+        self.headings = []
+        self.structured_data = []
+        self.capture = None
+        self.parts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = {key.lower(): value for key, value in attrs}
         if tag.lower() == "link" and "canonical" in (attrs.get("rel") or "").lower().split():
             self.canonicals.append(attrs.get("href"))
+
+        if tag == "h1" or (tag == "script" and attrs.get("type") == "application/ld+json"):
+            self.capture = tag
+            self.parts = []
 
         if tag.lower() == "meta":
             name = (attrs.get("name") or "").strip().lower()
@@ -131,6 +139,39 @@ class SitemapPageMetadata(HTMLParser):
             )
             if is_robots_meta and re.search(r"(?<![\w-])noindex(?![\w-])", content, re.I):
                 self.noindex_directives.append((name, content))
+
+
+    def handle_data(self, data):
+        if self.capture:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag != self.capture:
+            return
+        value = "".join(self.parts)
+        if tag == "h1":
+            self.headings.append(" ".join(value.split()))
+        else:
+            self.structured_data.append(value)
+        self.capture = None
+
+
+def verify_article_markup(page, url):
+    for source in page.structured_data:
+        try:
+            data = json.loads(source)
+        except json.JSONDecodeError as error:
+            raise ValueError(f"Invalid JSON-LD on {url}: {error}") from error
+        if not isinstance(data, dict) or data.get("@type") not in ("Article", "NewsArticle", "BlogPosting"):
+            continue
+        headline = data.get("headline")
+        if not isinstance(headline, str) or page.headings != [" ".join(headline.split())]:
+            raise ValueError(f"Article headline must match the visible H1: {url}")
+        entity = data.get("mainEntityOfPage")
+        if isinstance(entity, dict):
+            entity = entity.get("@id")
+        if entity is not None and entity != url:
+            raise ValueError(f"Article mainEntityOfPage must match its canonical: {url}")
 
 
 def verify_sitemap_pages(output, sitemap):
@@ -149,6 +190,7 @@ def verify_sitemap_pages(output, sitemap):
 
         page = SitemapPageMetadata()
         page.feed(target.read_text(encoding="utf-8"))
+        verify_article_markup(page, value)
         if len(page.canonicals) != 1:
             raise ValueError(
                 f"Sitemap page must have exactly one canonical: {value} "
